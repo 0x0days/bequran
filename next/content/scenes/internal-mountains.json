@@ -1,0 +1,1 @@
+{ "scene": "earth-interior", "params": { "variant": "internal", "internal": { "everest": 5.5, "peak": 40, "depth": 410, "unit": "mi", "everestLabel": "Mt. Everest", "peakLabel": "Internal peak", "color": "#f59e0b" } } }

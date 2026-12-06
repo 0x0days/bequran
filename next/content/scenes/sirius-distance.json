@@ -1,0 +1,5 @@
+{ "scene": "orbits", "params": {
+  "variant": "sirius",
+  "caption": "Sirius, the only star named in the Quran (53:49). Travel the gap: <b>861 letters</b> and <b>86 words</b>.",
+  "sirius": { "ly": 8.6, "err": 0.04, "letters": 861, "words": 86, "name": "Sirius · الشعرى" }
+} }

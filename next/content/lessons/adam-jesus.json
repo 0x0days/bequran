@@ -1,0 +1,394 @@
+{
+  "id": "adam-jesus",
+  "eyebrow": "Pattern 5 · Adam & Jesus",
+  "title": "The Quran compares Jesus directly to Adam. In one verse. Then the text encodes that pairing in every layer of its structure.",
+  "subtitle": "This isn't a researcher's observation. The Quran states the comparison itself the only time any two figures are explicitly paired this way. Both share one defining characteristic no other prophet in Islamic theology shares.",
+  "verses": [
+    {
+      "ref": "3:59",
+      "surah": "Al-Imran",
+      "ar": "إِنَّ مَثَلَ <mark>عِيسَىٰ</mark> عِندَ ٱللَّهِ كَمَثَلِ <mark>ءَادَمَ</mark> ۖ خَلَقَهُۥ مِن تُرَابٍ ثُمَّ قَالَ لَهُۥ كُن فَيَكُونُ",
+      "en": "\"Indeed, the example of <strong>Jesus</strong> to Allah is like that of <strong>Adam</strong>. He created him from dust; then He said to him, 'Be,' and he was.\""
+    }
+  ],
+  "claim": {
+    "label": "Adam & Jesus",
+    "html": "<span lang=\"ar\" dir=\"rtl\">آدم</span> Adam: <strong>No human father.</strong> Created from dust by divine command.<br><span lang=\"ar\" dir=\"rtl\">عيسى</span> Jesus: <strong>No human father.</strong> Born of a virgin by divine command."
+  },
+  "questions": [
+    {
+      "prompt": "How many times does the name <span lang=\"ar\" dir=\"rtl\">عيسى</span> (Jesus/Isa) appear in the entire Quran?",
+      "options": [
+        {
+          "text": "11"
+        },
+        {
+          "text": "18"
+        },
+        {
+          "text": "25",
+          "correct": true
+        },
+        {
+          "text": "36"
+        }
+      ],
+      "explain": "Jesus appears 25 times. Now watch what happens when you count Adam alongside him."
+    },
+    {
+      "prompt": "Adam's name <span lang=\"ar\" dir=\"rtl\">آدم</span> has 3 letters in Arabic. Surah 3 is about…",
+      "options": [
+        {
+          "text": "The laws of prayer and fasting",
+          "sub": "Worship practices and ritual obligations"
+        },
+        {
+          "text": "Family, lineage, and divine selection",
+          "sub": "Āl-ʿImrān \"The Family of Imran\"",
+          "correct": true
+        },
+        {
+          "text": "The afterlife and resurrection",
+          "sub": "Judgment day and what follows"
+        },
+        {
+          "text": "Stories of nations that were punished",
+          "sub": "Lessons from destroyed civilisations"
+        }
+      ],
+      "explain": "Adam's 3-letter name points to Surah 3 \"The Family of Imran\" which names Adam first among the chosen. Jesus's 4-letter name points to Surah 4 \"The Women\" for the prophet born of one."
+    }
+  ],
+  "lab": {
+    "kind": "count",
+    "prompt": "Now count both names together <span lang=\"ar\" dir=\"rtl\">آدم</span> and <span lang=\"ar\" dir=\"rtl\">عيسى</span> across the entire Quran.",
+    "caption": "No adjustments, no semantic roles just the raw proper name count. Watch what happens when you run both.",
+    "params": {
+      "mode": "equal",
+      "items": [
+        {
+          "label": "Adam",
+          "ar": "آدم",
+          "value": 25,
+          "color": "#34d399"
+        },
+        {
+          "label": "Jesus",
+          "ar": "عيسى",
+          "value": 25,
+          "color": "#818cf8"
+        }
+      ]
+    },
+    "result": {
+      "title": "Adam: 25. Jesus: 25.",
+      "html": "Exact match no adjustments, no filtering. The Quran pairs them in verse 3:59 and encodes that pairing in the count of their names."
+    }
+  },
+  "verdict": {
+    "title": "Adam: 25. Jesus: 25. The only prophets in the Quran with an exact matching count and the only two with no human father.",
+    "html": "Every major prophet checked. Only one pair matches:",
+    "table": {
+      "head": [
+        "Prophet",
+        "Arabic",
+        "Mentions",
+        "Unique pair?"
+      ],
+      "rows": [
+        [
+          "Moses",
+          "مُوسَى",
+          "136",
+          "—"
+        ],
+        [
+          "Abraham",
+          "إِبْرَٰهِيم",
+          "69",
+          "—"
+        ],
+        [
+          "Noah",
+          "نُوح",
+          "43",
+          "—"
+        ],
+        [
+          "Mariam",
+          "مَرْيَمَ",
+          "32",
+          "—"
+        ],
+        [
+          "Muhammad",
+          "مُحَمَّد",
+          "4",
+          "—"
+        ],
+        [
+          "Adam",
+          "آدَم",
+          "25",
+          "✓ The pair"
+        ],
+        [
+          "Jesus",
+          "عِيسَى",
+          "25",
+          "✓ The pair"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "Three independent layers. All point to the same pairing.",
+      "html": "Verse 3:59 states the comparison. The name counts confirm it 25:25, exact, no adjustments. Adam's 3 letters point to Surah 3 (family and lineage). Jesus's 4 letters point to Surah 4 (The Women for the prophet born of one). Both appear 25 times, and Surah 25 contains the verse about earthly origin (25:7) and celestial descent (25:25) one for each. The pairing the text announces is encoded in every layer of its structure."
+    }
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "Moses appears 136 times",
+      "html": "Moses appears <em>136</em> times. Abraham <em>69</em>. Noah <em>43</em>. No two major prophets share an identical count <strong>except Adam and Jesus</strong>. And they are the only two prophets in Islamic theology with no human father. The text encodes the theology."
+    },
+    {
+      "kind": "note",
+      "title": "Adam → Surah 3 · Āl-ʿImrān \"The Family of Imran\"",
+      "html": "<span lang=\"ar\" dir=\"rtl\">آدم</span> (3 letters). <strong>The connection:</strong> Adam is the father of all humanity. Surah 3 is about lineage, family, and divine selection. Its opening verse names Adam first among the chosen:<br><span lang=\"ar\" dir=\"rtl\">إِنَّ ٱللَّهَ ٱصْطَفَىٰٓ ءَادَمَ وَنُوحًا وَءَالَ إِبْرَٰهِيمَ وَءَالَ عِمْرَٰنَ عَلَى ٱلْعَـٰلَمِينَ</span><br>\"Allah chose Adam, Noah, the family of Abraham, and the family of Imran over the worlds.\" 3:33"
+    },
+    {
+      "kind": "note",
+      "title": "Jesus → Surah 4 · An-Nisāʾ \"The Women\"",
+      "html": "<span lang=\"ar\" dir=\"rtl\">عيسى</span> (4 letters). <strong>The connection:</strong> Jesus is the only prophet whose entire identity is defined by <strong>his mother</strong> always called \"Jesus, son of Mary.\" His name's letter count points to the chapter named after women. Surah 4's defining verse on Jesus:<br><span lang=\"ar\" dir=\"rtl\">إِنَّمَا ٱلْمَسِيحُ عِيسَى ٱبْنُ مَرْيَمَ رَسُولُ ٱللَّهِ وَكَلِمَتُهُۥٓ</span><br>\"The Messiah, Jesus son of Mary, was a messenger of Allah and His word which He directed to Mary.\" 4:171"
+    },
+    {
+      "kind": "note",
+      "title": "Probability of this exact match at specifically 25: ~1 in 18,800",
+      "html": "Prophet name frequency range in the Quran: 1 to 136 mentions.<br>Probability any two prophets share a count: ~1 in 137.<br>These two are the text's only explicit theological pair: Quran 3:59 stated directly.<br>They are the only fatherless-creation pair in Islam: Unique in all of Islamic theology.<br>Any other prophet pair matches? No only Adam & Jesus."
+    }
+  ],
+  "validator": {
+    "mode": "count",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Count every آدم (Adam) and عيسى (Jesus) in the Quran",
+    "groups": [
+      {
+        "id": "adam",
+        "label": "Adam",
+        "arabic": "آدم",
+        "color": "#34d399",
+        "occurrences": [
+          [
+            2,
+            31
+          ],
+          [
+            2,
+            33
+          ],
+          [
+            2,
+            34
+          ],
+          [
+            2,
+            35
+          ],
+          [
+            2,
+            37
+          ],
+          [
+            3,
+            33
+          ],
+          [
+            3,
+            59
+          ],
+          [
+            5,
+            27
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            19
+          ],
+          [
+            7,
+            26
+          ],
+          [
+            7,
+            27
+          ],
+          [
+            7,
+            31
+          ],
+          [
+            7,
+            35
+          ],
+          [
+            7,
+            172
+          ],
+          [
+            17,
+            61
+          ],
+          [
+            17,
+            70
+          ],
+          [
+            18,
+            50
+          ],
+          [
+            19,
+            58
+          ],
+          [
+            20,
+            115
+          ],
+          [
+            20,
+            116
+          ],
+          [
+            20,
+            117
+          ],
+          [
+            20,
+            120
+          ],
+          [
+            20,
+            121
+          ],
+          [
+            36,
+            60
+          ]
+        ]
+      },
+      {
+        "id": "jesus",
+        "label": "Jesus",
+        "arabic": "عيسى",
+        "color": "#818cf8",
+        "occurrences": [
+          [
+            2,
+            87
+          ],
+          [
+            2,
+            136
+          ],
+          [
+            2,
+            253
+          ],
+          [
+            3,
+            45
+          ],
+          [
+            3,
+            52
+          ],
+          [
+            3,
+            55
+          ],
+          [
+            3,
+            59
+          ],
+          [
+            3,
+            84
+          ],
+          [
+            4,
+            157
+          ],
+          [
+            4,
+            163
+          ],
+          [
+            4,
+            171
+          ],
+          [
+            5,
+            46
+          ],
+          [
+            5,
+            78
+          ],
+          [
+            5,
+            110
+          ],
+          [
+            5,
+            112
+          ],
+          [
+            5,
+            114
+          ],
+          [
+            5,
+            116
+          ],
+          [
+            6,
+            85
+          ],
+          [
+            19,
+            34
+          ],
+          [
+            33,
+            7
+          ],
+          [
+            42,
+            13
+          ],
+          [
+            43,
+            63
+          ],
+          [
+            57,
+            27
+          ],
+          [
+            61,
+            6
+          ],
+          [
+            61,
+            14
+          ]
+        ]
+      }
+    ],
+    "claimedRatio": "25 : 25 exact match"
+  }
+}

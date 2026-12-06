@@ -1,0 +1,166 @@
+{
+  "id": "moon-landing",
+  "eyebrow": "Quranic Numerics · Moon Landing",
+  "title": "The Quran has a verse about the moon splitting. Counting the verses that follow it reveals the Hijri year humans first walked on the moon.",
+  "subtitle": "The Quran's 54th surah is called Al-Qamar \"The Moon.\" Its very first verse is the only place in the entire Quran where the moon is split. Count how many verses remain after it. That number is 1,389 and July 20, 1969 CE is 1389 AH.",
+  "verses": [
+    {
+      "ref": "54:1",
+      "surah": "Al-Qamar",
+      "ar": "ٱقْتَرَبَتِ ٱلسَّاعَةُ وَٱنشَقَّ <mark>ٱلْقَمَرُ</mark>",
+      "en": "\"The Hour has drawn near and <mark>the moon has split.</mark>\""
+    }
+  ],
+  "claim": {
+    "label": "The Claim",
+    "html": "<strong>1,389</strong> verses after 54:1 = <strong>1389</strong> AH · Apollo 11 lands"
+  },
+  "questions": [
+    {
+      "prompt": "Which of these verses mentions the splitting of the moon?",
+      "options": [
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ</span>",
+          "sub": "2:255 · Ayat al-Kursi — \"Allah there is no deity except Him, the Ever-Living...\""
+        },
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">ٱقْتَرَبَتِ ٱلسَّاعَةُ وَٱنشَقَّ ٱلْقَمَرُ</span>",
+          "sub": "54:1 · Al-Qamar — \"The Hour has drawn near and the moon has split.\"",
+          "correct": true
+        },
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">لَا ٱلشَّمْسُ يَنۢبَغِى لَهَآ أَن تُدْرِكَ ٱلْقَمَرَ</span>",
+          "sub": "36:40 · Ya-Sin — \"It is not for the sun to catch up to the moon...\""
+        }
+      ],
+      "explain": "54:1 is the only verse in the Quran where the moon splits."
+    },
+    {
+      "prompt": "Apollo 11 landed on the moon on July 20, 1969 CE. What year is this in the Islamic Hijri calendar?",
+      "options": [
+        {
+          "text": "1420 AH",
+          "sub": "Corresponds to ~1999–2000 CE"
+        },
+        {
+          "text": "1300 AH",
+          "sub": "Corresponds to ~1882–1883 CE"
+        },
+        {
+          "text": "1389 AH",
+          "sub": "Corresponds to ~1969–1970 CE",
+          "correct": true
+        }
+      ],
+      "explain": "July 20, 1969 CE = 6 Jumada al-Awwal, 1389 AH a documented historical fact."
+    }
+  ],
+  "lab": {
+    "kind": "equation",
+    "prompt": "How many verses remain in the Quran after verse 54:1?",
+    "caption": "Counting method: Verse 54:1 sits at position 4,847 in the Quran (Ḥafṣ ʿUthmānī text). The verses remaining after it not including 54:1 itself are the verses that \"follow\" the moon-split moment.",
+    "params": {
+      "steps": [
+        {
+          "label": "Total Quran verses",
+          "value": 6236
+        },
+        {
+          "label": "Verses through position 54:1",
+          "value": 4847,
+          "op": "−"
+        }
+      ],
+      "result": {
+        "value": 1389,
+        "label": "Verses remaining after 54:1"
+      },
+      "science": {
+        "value": 1389,
+        "label": "Apollo 11 moon landing (Hijri year)",
+        "unit": "AH"
+      }
+    },
+    "result": {
+      "title": "1,389 verses follow the moon-split verse",
+      "html": "Exactly 1,389 verses follow the moon-split verse (6,236 − 4,847 = 1,389)."
+    }
+  },
+  "verdict": {
+    "title": "The verse about the moon produces the year humans first landed on it.",
+    "html": "<strong>Why the Hijri calendar?</strong> The Quran's community has always measured time by the lunar Hijri calendar not the Gregorian. 1389 AH is not a \"conversion trick.\" It is the actual year of the moon landing in the calendar the Quran was revealed into. And 1,389 is the exact verse count, requiring zero rounding.",
+    "stats": [
+      {
+        "value": 1389,
+        "label": "verses after 54:1"
+      },
+      {
+        "value": 1389,
+        "suffix": " AH",
+        "label": "Apollo 11 moon landing"
+      }
+    ],
+    "table": {
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Total Quran verses (Ḥafṣ ʿUthmānī)",
+          "6,236"
+        ],
+        [
+          "Position of verse 54:1",
+          "4,847"
+        ],
+        [
+          "Verses remaining after 54:1",
+          "1,389"
+        ],
+        [
+          "Moon landing date (Gregorian)",
+          "July 20, 1969 CE"
+        ],
+        [
+          "Moon landing date (Hijri)",
+          "6 Jumada al-Awwal, <strong>1389</strong> AH"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "The Quran's only moon-split verse sits at position 4,847. Exactly 1,389 verses follow it. Apollo 11 landed on the moon in 1389 AH. The surah is named Al-Qamar \"The Moon.\"",
+      "html": "The structure was fixed in the 7th century. The verse count is a fact (6,236 − 4,847 = 1,389). The Hijri date is historical (July 20, 1969 = 1389 AH). No selection, no rounding, no adjustment was made. The numbers meet exactly."
+    }
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "Probability",
+      "html": "A random verse in the Quran being followed by a count that matches a specific historical Hijri year is approximately 1 in 6,236. The thematic coherence the moon verse producing the moon-landing year makes the match structurally coherent in a way that random matches are not."
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Find 54:1 \"the moon has split.\" Surah 54 = Al-Qamar (The Moon). Apollo 11 landed in Hijri year 1389.",
+    "groups": [
+      {
+        "id": "moon",
+        "label": "The moon has split",
+        "arabic": "ٱلْقَمَرُ",
+        "color": "#4338ca",
+        "occurrences": [
+          [
+            54,
+            1
+          ],
+          [
+            54,
+            2
+          ]
+        ]
+      }
+    ]
+  }
+}

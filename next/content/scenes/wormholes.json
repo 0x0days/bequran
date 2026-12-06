@@ -1,0 +1,16 @@
+{
+ "scene": "cosmos",
+ "params": {
+  "variant": "wormhole",
+  "inside": {
+   "value": 1,
+   "label": "day"
+  },
+  "outside": {
+   "value": 50000,
+   "label": "years"
+  },
+  "topLabel": "Here",
+  "bottomLabel": "1,000 light-years away"
+ }
+}

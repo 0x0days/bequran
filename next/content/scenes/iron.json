@@ -1,0 +1,1 @@
+{ "scene": "earth-interior", "params": { "variant": "core", "core": { "depth": 5100, "unit": "km", "atomic": 26, "isotope": 57, "verses": 5100, "ref": "57:25" } } }

@@ -1,0 +1,14 @@
+{ "scene": "sky-layers", "params": {
+  "variant": "climb",
+  "caption": "<b>As if ascending to the sky</b> (6:125). Climb and watch the air thin and the chest tighten.",
+  "done": "<b>Death Zone</b>: above 8,000 m, below 356 mbar. Human life is unsustainable without oxygen. Everest's summit (8,849 m) sits inside it.",
+  "climb": {
+    "summit": 8849, "deathZone": 8000, "summitLabel": "Everest summit · 8,849 m",
+    "layers": [
+      { "alt": 0, "mbar": 1013, "value": "1,013 mbar", "label": "Sea level", "note": "Normal breathing, chest free", "color": "#22c55e" },
+      { "alt": 4000, "mbar": 617, "value": "~617 mbar", "label": "4,000 m", "note": "Shortness of breath begins", "color": "#eab308" },
+      { "alt": 6000, "mbar": 472, "value": "472 mbar", "label": "6,000 m", "color": "#f97316" },
+      { "alt": 8000, "mbar": 356, "value": "<356 mbar", "label": "8,000 m · Death Zone", "note": "Human life unsustainable without oxygen", "color": "#ef4444" }
+    ]
+  }
+} }

@@ -1,0 +1,22 @@
+{
+ "scene": "forge",
+ "params": {
+  "variant": "melt",
+  "metal": "silver",
+  "melt": 961.78,
+  "max": 1150,
+  "color": "#e3e6ec",
+  "paths": [
+   {
+    "label": "Path A · 3:14 → 9:34",
+    "value": 961,
+    "caption": "Path A: <b>961</b> verses, ending where gold and silver are hoarded (9:34). At 961 °C silver is still solid, 0.78° short."
+   },
+   {
+    "label": "Path B · 3:14 → 9:35",
+    "value": 962,
+    "caption": "Path B: <b>962</b> verses, ending where the metals are heated in fire (9:35). At 962 °C silver melts. <b>961 &lt; 961.78 &lt; 962</b>."
+   }
+  ]
+ }
+}

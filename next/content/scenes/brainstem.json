@@ -1,0 +1,15 @@
+{ "scene": "brain", "params": {
+  "variant": "brainstem",
+  "caption": "The <b>brainstem</b>: the stalk joining the spinal cord to the brain. One organ, two states.",
+  "brainstem": {
+    "label": "Brainstem",
+    "states": {
+      "awake": { "button": "Wake", "breathing": "regulated", "heart": "regulated", "mind": "awake",
+        "html": "Awake: the brainstem keeps <b>arousal, the sleep-wake cycle, the heart and breathing</b> running (Neurology, 2018)." },
+      "sleep": { "button": "Sleep", "breathing": "regulated", "heart": "regulated", "mind": "taken · returned",
+        "html": "<b>Sleep:</b> the brainstem dims consciousness every night, yet keeps breathing and heartbeat going. <i>“…and those that have not died during their sleep”</i> (39:42)." },
+      "death": { "button": "Brainstem death", "breathing": "stopped", "heart": "stopped", "mind": "lost permanently",
+        "html": "<b>Brainstem death</b> is legally certified as death in the UK, India and Trinidad &amp; Tobago. <i>“He retains those for whom He has decreed death.”</i> One organ, two states." }
+    }
+  }
+} }

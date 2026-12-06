@@ -220,7 +220,7 @@ CardCanvases['adam-jesus'] = function(cv) {
     vr.addColorStop(1, 'rgba(2,2,5,0.8)');
     ctx.fillStyle = vr; ctx.fillRect(W - 35, 0, 35, H);
 
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
   }
   rafId = requestAnimationFrame(frame);
   return { stop: function() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } } };
@@ -1692,7 +1692,7 @@ CardCanvases['gold-melting'] = function(cv) {
     vr.addColorStop(1, 'rgba(2,4,8,0.7)');
     ctx.fillStyle = vr; ctx.fillRect(W - 40, 0, 40, H);
 
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
   }
   rafId = requestAnimationFrame(frame);
   return { stop: function() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } } };
@@ -1994,7 +1994,7 @@ CardCanvases['hell-paradise'] = function(cv) {
     ctx.fillRect(W - 35, 0, 35, H);
 
     t += 0.02;
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
   }
   rafId = requestAnimationFrame(frame);
   return { stop: function() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } } };
@@ -2283,15 +2283,15 @@ CardCanvases['internal-mountains'] = function(cv) {
   if (!cv) return { stop: function() {} };
   var ctx = cv.getContext('2d');
 
-  var isMobile = false;
+  var isMobile = false, dpr = 1;
   function resize() {
-    var dpr = window.devicePixelRatio || 1;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
     var displayWidth = cv.offsetWidth || 640;
     var displayHeight = cv.offsetHeight || 200;
     
-    cv.width = displayWidth * dpr;
-    cv.height = displayHeight * dpr;
-    ctx.scale(dpr, dpr);
+    cv.width = Math.round(displayWidth * dpr);
+    cv.height = Math.round(displayHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     
     isMobile = displayWidth < 500;
   }
@@ -2326,8 +2326,8 @@ CardCanvases['internal-mountains'] = function(cv) {
 
   function frame() {
     time += 0.006;
-    var w = cv.width / (window.devicePixelRatio || 1);
-    var h = cv.height / (window.devicePixelRatio || 1);
+    var w = cv.width / dpr;
+    var h = cv.height / dpr;
 
     // Deep Earth Magma Core Background
     var bgGrad = ctx.createLinearGradient(0, 0, 0, h);
@@ -3744,7 +3744,7 @@ CardCanvases['sea-land'] = function(cv) {
     ctx.fillStyle = vR; ctx.fillRect(W * 0.965, 0, W * 0.035, H);
 
     t += 0.018;
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
   }
   rafId = requestAnimationFrame(frame);
   return { stop: function() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } } };
@@ -3957,7 +3957,7 @@ CardCanvases['silver-melting'] = function(cv) {
     vr.addColorStop(1, 'rgba(0,0,0,0.7)');
     ctx.fillStyle = vr; ctx.fillRect(W - 40, 0, 40, H);
 
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
   }
   rafId = requestAnimationFrame(frame);
   return { stop: function() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } } };
@@ -4900,7 +4900,7 @@ CardCanvases['camel-drinking'] = function(cv) {
     ctx.fillRect(0, 0, W, H);
 
     t++;
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
   }
 
   rafId = requestAnimationFrame(frame);
@@ -6083,7 +6083,7 @@ var t = 0;
     ctx.fillStyle = vR; ctx.fillRect(W * 0.97, 0, W * 0.03, H);
 
     t++;
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
   }
   rafId=requestAnimationFrame(frame);
   return {stop:function(){if(rafId){cancelAnimationFrame(rafId);rafId=null;}}};
@@ -6189,3 +6189,53 @@ CardCanvases['expanding-universe'] = function(cv) {
   rafId=requestAnimationFrame(frame);
   return { stop: function() { if(rafId){cancelAnimationFrame(rafId);rafId=null;} } };
 };
+
+/* ── Hardening wrapper (applies to every card animation) ─────────────
+   - a factory that throws (missing 2D context, bad canvas) can't break
+     the index page's IntersectionObserver loop;
+   - stop() is idempotent;
+   - prefers-reduced-motion: play briefly (<1.5s) then freeze on a frame
+     instead of animating forever.
+   (rAF loops already pause automatically in hidden tabs.)
+   The public shape is unchanged: CardCanvases[id](canvas) -> { stop }. */
+(function () {
+  function reduced() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+    catch (e) { return false; }
+  }
+  Object.keys(CardCanvases).forEach(function (id) {
+    var make = CardCanvases[id];
+    if (typeof make !== 'function' || make.__qnWrapped) return;
+    var wrapped = function (cv) {
+      var inner = null, stopped = false, freezeT = null;
+      function start() {
+        if (stopped) return;
+        try {
+          if (!cv || !cv.getContext || !cv.getContext('2d')) return;
+          inner = make(cv);
+        } catch (e) {
+          if (window.console) console.warn('[card-canvas] ' + id + ':', e && e.message);
+          inner = null;
+        }
+        if (inner && reduced()) {
+          freezeT = setTimeout(function () { if (inner && inner.stop) inner.stop(); }, 1200);
+        }
+      }
+      function halt() {
+        clearTimeout(freezeT);
+        if (inner && inner.stop) { try { inner.stop(); } catch (e) {} }
+        inner = null;
+      }
+      start();
+      return {
+        stop: function () {
+          if (stopped) return;
+          stopped = true;
+          halt();
+        }
+      };
+    };
+    wrapped.__qnWrapped = true;
+    CardCanvases[id] = wrapped;
+  });
+}());

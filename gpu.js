@@ -115,10 +115,62 @@ function lighten(rgb, amt) {
   return [Math.min(1,rgb[0]+amt), Math.min(1,rgb[1]+amt), Math.min(1,rgb[2]+amt)];
 }
 function getAccentHex() {
-  return (getComputedStyle(document.body).getPropertyValue('--accent')||'').trim() || '#f59e0b';
+  var el = document.body || document.documentElement;
+  var v = '';
+  try { v = (getComputedStyle(el).getPropertyValue('--accent') || '').trim(); } catch (e) {}
+  return /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v) ? v : '#f59e0b';
 }
 function getDark() {
   return document.documentElement.getAttribute('data-theme') === 'dark' ? 1.0 : 0.0;
+}
+function prefersReducedMotion() {
+  try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  catch (e) { return false; }
+}
+var NOOP_HANDLE = { stop: function(){}, resize: function(){} };
+
+var _webglOK = null;
+function webglSupported() {
+  if (_webglOK !== null) return _webglOK;
+  try {
+    var c = document.createElement('canvas');
+    var g = c.getContext('webgl') || c.getContext('experimental-webgl');
+    _webglOK = !!g;
+    if (g) { var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+  } catch (e) { _webglOK = false; }
+  return _webglOK;
+}
+function canvasLooksBlank(canvas) {
+  try {
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return false;
+    var w = canvas.width, h = canvas.height;
+    if (!w || !h) return true;
+    var pts = [[0.5,0.5],[0.25,0.5],[0.75,0.5],[0.5,0.25],[0.5,0.75]];
+    for (var i = 0; i < pts.length; i++) {
+      if (ctx.getImageData((w*pts[i][0])|0, (h*pts[i][1])|0, 1, 1).data[3] !== 0) return false;
+    }
+    return true;
+  } catch (e) { return false; }
+}
+
+/* Static 2D gradient used when WebGL is unavailable / fails to compile,
+   so the hero area never renders as an empty box. */
+function defaultFallback2d(canvas) {
+  try {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.max(1, Math.round((canvas.clientWidth || 640) * dpr));
+    var h = Math.max(1, Math.round((canvas.clientHeight || 130) * dpr));
+    canvas.width = w; canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var acc = hexToRgb(getAccentHex()), dark = getDark();
+    function rgb(c, k) { return 'rgb(' + ((c[0]*k*255)|0) + ',' + ((c[1]*k*255)|0) + ',' + ((c[2]*k*255)|0) + ')'; }
+    var g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, dark ? '#070b1a' : '#dbe7f5');
+    g.addColorStop(1, rgb(acc, dark ? 0.35 : 0.85));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  } catch (e) {}
 }
 
 /* ─────────────────────────────────────────────────
@@ -127,15 +179,18 @@ function getDark() {
 function buildProgram(gl, vert, frag) {
   function compile(type, src) {
     var s = gl.createShader(type);
+    if (!s) return null;
     gl.shaderSource(s, src);
     gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-      var log = gl.getShaderInfoLog(s);
+      if (gl.isContextLost && gl.isContextLost()) return null;
+      var log = gl.getShaderInfoLog(s) || '';
       console.error('[gpu.js] Shader compile error:\n', log);
       /* annotate error with line */
       var lines = src.split('\n');
       var m = log.match(/ERROR:\s*\d+:(\d+)/);
-      if (m) { var ln = parseInt(m[1])-1; console.error('  → line', m[1]+':', lines[ln]||''); }
+      if (m) { var ln = parseInt(m[1], 10)-1; console.error('  → line', m[1]+':', lines[ln]||''); }
+      gl.deleteShader(s);
       return null;
     }
     return s;
@@ -144,19 +199,31 @@ function buildProgram(gl, vert, frag) {
   var fs = compile(gl.FRAGMENT_SHADER, frag);
   if (!vs || !fs) return null;
   var p = gl.createProgram();
+  if (!p) return null;
   gl.attachShader(p, vs); gl.attachShader(p, fs);
   gl.linkProgram(p);
   if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
-    console.error('[gpu.js] Link error:', gl.getProgramInfoLog(p));
+    if (!(gl.isContextLost && gl.isContextLost()))
+      console.error('[gpu.js] Link error:', gl.getProgramInfoLog(p));
     return null;
   }
+  /* shaders can be flagged for deletion once linked */
+  gl.deleteShader(vs); gl.deleteShader(fs);
   return p;
 }
 
 function mount(canvas, scene, opts) {
   opts = opts || {};
-  var reduce = (opts.reduce != null) ? opts.reduce
-    : window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if (!canvas || typeof canvas.getContext !== 'function') {
+    console.warn('[gpu.js] mount: no canvas element');
+    return NOOP_HANDLE;
+  }
+  /* Re-mounting the same canvas: stop the previous instance first. */
+  if (canvas.__gpuHandle) { try { canvas.__gpuHandle.stop(); } catch (e) {} }
+
+  var forcedReduce = (opts.reduce != null);
+  var reduce = forcedReduce ? !!opts.reduce : prefersReducedMotion();
+  var fallback = typeof opts.fallback2d === 'function' ? opts.fallback2d : defaultFallback2d;
 
   /* resolve scene to GLSL render body */
   var renderBody;
@@ -164,14 +231,15 @@ function mount(canvas, scene, opts) {
     renderBody = G.GPU.Scenes[scene];
     if (!renderBody) {
       console.warn('[gpu.js] Scene not found:', scene);
-      return { stop: function(){}, resize: function(){} };
+      return NOOP_HANDLE;
     }
   } else if (scene && scene.glsl) {
     renderBody = scene.glsl;
   } else {
     console.warn('[gpu.js] Invalid scene arg');
-    return { stop: function(){}, resize: function(){} };
+    return NOOP_HANDLE;
   }
+  var fragSrc = FRAG_HEAD + '\n' + renderBody + '\n' + FRAG_TAIL;
 
   /* acquire WebGL context */
   var gl;
@@ -182,106 +250,212 @@ function mount(canvas, scene, opts) {
       || canvas.getContext('experimental-webgl', {antialias:true,alpha:true,preserveDrawingBuffer:true});
   } catch(e) { gl = null; }
   if (!gl) {
+    if (webglSupported()) {
+      /* WebGL works, so this canvas already holds another (2D) context -
+         the page is animating it itself. Leave it alone. */
+      console.warn('[gpu.js] canvas', canvas.id || canvas, 'already has a non-WebGL context; GPU scene skipped');
+      return NOOP_HANDLE;
+    }
     console.warn('[gpu.js] WebGL unavailable on', canvas.id || canvas);
-    if (opts.fallback2d) opts.fallback2d(canvas);
-    return { stop: function(){}, resize: function(){} };
+    if (opts.fallback2d) { try { opts.fallback2d(canvas); } catch (e) {} }
+    else {
+      /* Paint the static fallback only if nothing else has drawn on the
+         canvas shortly after mount (avoid clobbering a page's 2D hero). */
+      setTimeout(function () { if (canvasLooksBlank(canvas)) fallback(canvas); }, 300);
+    }
+    return NOOP_HANDLE;
   }
 
-  var fragSrc = FRAG_HEAD + '\n' + renderBody + '\n' + FRAG_TAIL;
-  var prog = buildProgram(gl, VERT, fragSrc);
-  if (!prog) return { stop: function(){}, resize: function(){} };
+  var prog = null, vbo = null, locs = null;
+  var lost = false, stopped = false;
 
-  /* fullscreen quad */
-  var vbo = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-  gl.bufferData(gl.ARRAY_BUFFER,
-    new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
-
-  /* uniform locations */
-  var locs = {
-    pos:     gl.getAttribLocation(prog, 'a_pos'),
-    res:     gl.getUniformLocation(prog, 'u_res'),
-    time:    gl.getUniformLocation(prog, 'u_time'),
-    accent:  gl.getUniformLocation(prog, 'u_accent'),
-    accent2: gl.getUniformLocation(prog, 'u_accent2'),
-    dark:    gl.getUniformLocation(prog, 'u_dark'),
-    mouse:   gl.getUniformLocation(prog, 'u_mouse'),
-    seed:    gl.getUniformLocation(prog, 'u_seed'),
-  };
+  /* (Re)create all GL resources - called at mount and after context restore. */
+  function initGL() {
+    prog = buildProgram(gl, VERT, fragSrc);
+    if (!prog) return false;
+    vbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+    gl.bufferData(gl.ARRAY_BUFFER,
+      new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+    locs = {
+      pos:     gl.getAttribLocation(prog, 'a_pos'),
+      res:     gl.getUniformLocation(prog, 'u_res'),
+      time:    gl.getUniformLocation(prog, 'u_time'),
+      accent:  gl.getUniformLocation(prog, 'u_accent'),
+      accent2: gl.getUniformLocation(prog, 'u_accent2'),
+      dark:    gl.getUniformLocation(prog, 'u_dark'),
+      mouse:   gl.getUniformLocation(prog, 'u_mouse'),
+      seed:    gl.getUniformLocation(prog, 'u_seed'),
+    };
+    return true;
+  }
+  if (!initGL()) {
+    /* Can't draw 2D on a canvas that already holds a webgl context; drop
+       the GL context so it won't count toward the browser's context limit. */
+    try { var ext = gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext(); } catch (e) {}
+    return NOOP_HANDLE;
+  }
 
   var seed = opts.seed != null ? opts.seed : (Math.random() * 100 | 0) / 100;
   var mouse = [0.5, 0.5];
-  if (opts.mouse) {
-    document.addEventListener('mousemove', function(e) {
-      var r = canvas.getBoundingClientRect();
-      mouse[0] = (e.clientX - r.left) / r.width;
-      mouse[1] = 1 - (e.clientY - r.top) / r.height;
-    });
+  function onMouse(e) {
+    var r = canvas.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    mouse[0] = (e.clientX - r.left) / r.width;
+    mouse[1] = 1 - (e.clientY - r.top) / r.height;
+  }
+  if (opts.mouse) document.addEventListener('mousemove', onMouse, { passive: true });
+
+  /* Theme-derived uniforms are cached and refreshed only when the theme
+     changes, instead of calling getComputedStyle every frame. */
+  var acc, acc2, dark;
+  function refreshTheme() {
+    acc = hexToRgb(getAccentHex());
+    acc2 = lighten(acc, 0.22);
+    dark = getDark();
+  }
+  refreshTheme();
+  var mo = null;
+  if ('MutationObserver' in window) {
+    mo = new MutationObserver(function() { refreshTheme(); if (!running()) drawNow(); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+    if (document.body) mo.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-theme'] });
   }
 
+  var cssW = 0, cssH = 0;
+  function measure() {
+    cssW = canvas.clientWidth || canvas.offsetWidth || 640;
+    cssH = canvas.clientHeight || canvas.offsetHeight || 130;
+  }
   function sizeCanvas() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var w = Math.round((canvas.clientWidth || canvas.offsetWidth || 640) * dpr);
-    var h = Math.round((canvas.clientHeight || canvas.offsetHeight || 130) * dpr);
+    var w = Math.max(1, Math.round(cssW * dpr));
+    var h = Math.max(1, Math.round(cssH * dpr));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w; canvas.height = h;
     }
     gl.viewport(0, 0, w, h);
   }
 
-  var t0 = null;
+  var t0 = null, elapsed = 0;
   function draw(ts) {
-    if (!t0) t0 = ts;
-    sizeCanvas();
-    var acc = hexToRgb(getAccentHex());
-    var acc2 = lighten(acc, 0.22);
+    if (lost || stopped || !prog) return;
+    if (t0 == null) t0 = ts;
+    elapsed = (ts - t0) / 1000;
     gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
     gl.enableVertexAttribArray(locs.pos);
     gl.vertexAttribPointer(locs.pos, 2, gl.FLOAT, false, 0, 0);
     gl.uniform2f(locs.res, canvas.width, canvas.height);
-    gl.uniform1f(locs.time, (ts - t0) / 1000);
+    gl.uniform1f(locs.time, elapsed);
     gl.uniform3f(locs.accent, acc[0], acc[1], acc[2]);
     gl.uniform3f(locs.accent2, acc2[0], acc2[1], acc2[2]);
-    gl.uniform1f(locs.dark, getDark());
+    gl.uniform1f(locs.dark, dark);
     gl.uniform2f(locs.mouse, mouse[0], mouse[1]);
     gl.uniform1f(locs.seed, seed);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }
+  function drawNow() {
+    if (lost || stopped) return;
+    measure(); sizeCanvas();
+    draw(t0 == null ? performance.now() : t0 + elapsed * 1000);
+  }
 
   /* initial frame (even under reduced-motion) */
-  sizeCanvas();
-  draw(performance.now()); t0 = performance.now();
+  measure(); sizeCanvas();
+  draw(performance.now());
 
-  var rafId = null, visible = true;
+  /* Animation loop runs only while: motion allowed, on-screen, tab visible,
+     context alive. Time is resumed (not jumped) after a pause. */
+  var rafId = null, onScreen = true;
+  function shouldRun() {
+    return !reduce && !stopped && !lost && onScreen && !document.hidden;
+  }
+  function running() { return rafId != null; }
   function loop(ts) {
-    if (visible) draw(ts);
+    rafId = null;
+    if (!shouldRun()) return;
+    draw(ts);
     rafId = requestAnimationFrame(loop);
   }
-  if (!reduce) rafId = requestAnimationFrame(loop);
+  function update() {
+    if (shouldRun()) {
+      if (rafId == null) {
+        /* shift t0 so the animation continues from where it paused */
+        t0 = performance.now() - elapsed * 1000;
+        rafId = requestAnimationFrame(loop);
+      }
+    } else if (rafId != null) {
+      cancelAnimationFrame(rafId); rafId = null;
+    }
+  }
 
   /* pause off-screen */
   var io = ('IntersectionObserver' in window)
-    ? new IntersectionObserver(function(e) { visible = e[0].isIntersecting; }, {threshold:0.01})
+    ? new IntersectionObserver(function(entries) {
+        onScreen = entries[entries.length - 1].isIntersecting;
+        update();
+      }, {threshold:0, rootMargin:'50px'})
     : null;
   if (io) io.observe(canvas);
+
+  /* pause in background tabs */
+  function onVis() { update(); }
+  document.addEventListener('visibilitychange', onVis);
+
+  /* live reduced-motion preference changes */
+  var mq = null;
+  function onMQ() { if (!forcedReduce) { reduce = prefersReducedMotion(); if (reduce) drawNow(); update(); } }
+  try {
+    mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq) { if (mq.addEventListener) mq.addEventListener('change', onMQ); else if (mq.addListener) mq.addListener(onMQ); }
+  } catch (e) { mq = null; }
+
+  /* WebGL context loss / restore */
+  function onLost(e) {
+    e.preventDefault();          /* signals we want a restore */
+    lost = true;
+    if (rafId != null) { cancelAnimationFrame(rafId); rafId = null; }
+  }
+  function onRestored() {
+    if (stopped) return;
+    lost = false;
+    if (!initGL()) { lost = true; return; }
+    drawNow();
+    update();
+  }
+  canvas.addEventListener('webglcontextlost', onLost, false);
+  canvas.addEventListener('webglcontextrestored', onRestored, false);
 
   /* resize debounce */
   var resizeTimer = null;
   function onResize() {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function() { sizeCanvas(); draw(performance.now()); }, 80);
+    resizeTimer = setTimeout(drawNow, 80);
   }
-  window.addEventListener('resize', onResize);
+  window.addEventListener('resize', onResize, { passive: true });
 
-  return {
+  update();
+
+  var handle = {
     stop: function() {
-      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      stopped = true;
+      if (rafId != null) { cancelAnimationFrame(rafId); rafId = null; }
+      clearTimeout(resizeTimer);
       if (io) io.disconnect();
+      if (mo) mo.disconnect();
+      document.removeEventListener('visibilitychange', onVis);
+      document.removeEventListener('mousemove', onMouse);
       window.removeEventListener('resize', onResize);
+      canvas.removeEventListener('webglcontextlost', onLost, false);
+      canvas.removeEventListener('webglcontextrestored', onRestored, false);
+      if (mq) { try { if (mq.removeEventListener) mq.removeEventListener('change', onMQ); else if (mq.removeListener) mq.removeListener(onMQ); } catch (e) {} }
+      if (canvas.__gpuHandle === handle) canvas.__gpuHandle = null;
     },
-    resize: function() { sizeCanvas(); draw(performance.now()); }
+    resize: function() { drawNow(); }
   };
+  canvas.__gpuHandle = handle;
+  return handle;
 }
 
 /* ─────────────────────────────────────────────────

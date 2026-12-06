@@ -1,0 +1,159 @@
+{
+  "id": "reading",
+  "eyebrow": "Quran 96:1–5 · Surah Al-Alaq First Revealed Verses",
+  "title": "Prewired at Birth",
+  "subtitle": "The very first word ever revealed in the Quran is <strong lang=\"ar\" dir=\"rtl\">اقْرَأْ</strong> \"Read.\" The passage describes creation from a leech (before birth), then immediately: taught to read by the pen. The sequence implies the capacity for reading was given before birth.",
+  "verses": [
+    {
+      "ref": "96:1–5",
+      "surah": "Al-Alaq",
+      "ar": "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ · خَلَقَ الْإِنْسَانَ مِنْ عَلَقٍ · اقْرَأْ وَرَبُّكَ الْأَكْرَمُ · الَّذِي عَلَّمَ بِالْقَلَمِ · عَلَّمَ الْإِنْسَانَ مَا لَمْ يَعْلَمْ",
+      "en": "\"<mark>Read</mark>: In the Name of your Lord who created. Created man from a leech. <mark>Read</mark>: And your Lord is the Most Generous. He who taught by the pen. <mark>Taught man what he never knew.</mark>\""
+    }
+  ],
+  "claim": {
+    "label": "Prewired at Birth",
+    "html": "The very first word ever revealed in the Quran is <strong lang=\"ar\" dir=\"rtl\">اقْرَأْ</strong> \"Read.\" The passage describes creation from a leech (before birth), then immediately: taught to read by the pen. The sequence implies the capacity for reading was given before birth.<br><br>For 1,400 years this seemed like a spiritual command. Then neuroscientists scanned newborn brains and found something extraordinary: the <strong>Visual Word Form Area (VWFA)</strong> the brain's reading center is already connected to the language network <em>at birth</em>, before any exposure to words. The human brain is born prewired to read."
+  },
+  "questions": [
+    {
+      "prompt": "What was the very first word ever revealed in the Quran the opening word of the first verse?",
+      "options": [
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">بِسْمِ</span>",
+          "sub": "\"In the name of\" opening of the Basmala"
+        },
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">اقْرَأْ</span>",
+          "sub": "96:1 · Surah Al-Alaq · First Revelation. \"Read\" the first word revealed to Muhammad (peace be upon him) in the Cave of Hira. Not \"believe,\" not \"worship\" but \"Read.\"",
+          "correct": true
+        },
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">الْحَمْدُ</span>",
+          "sub": "\"Praise\" opening of Surah Al-Fatiha"
+        }
+      ],
+      "explain": "اقْرَأْ \"Read\" was the first word revealed to Muhammad (peace be upon him) in the Cave of Hira. Not a command to pray or worship, but to read. This opening was not a coincidence the Quran had something to say about the human capacity for reading."
+    },
+    {
+      "prompt": "Neuroscientists scanned newborn brains. What did they find about the brain's reading center the Visual Word Form Area (VWFA)?",
+      "options": [
+        {
+          "text": "The VWFA is blank at birth and only develops connections to language after years of reading practice"
+        },
+        {
+          "text": "The VWFA does not exist at birth it forms entirely through education between ages 4 and 7"
+        },
+        {
+          "text": "The VWFA is already connected to the brain's language network at birth before any exposure to words. Newborns are born prewired to see and process written language.",
+          "sub": "Ohio State University · Scientific Reports · 2020",
+          "correct": true
+        }
+      ],
+      "explain": "Ohio State University (2020): \"Even at birth, the VWFA is more connected functionally to the language network of the brain than it is to other areas.\" The reading circuit is installed in the brain before the infant has ever seen a word."
+    },
+    {
+      "prompt": "Quran 96 says: \"Created man from a leech taught by the pen.\" What does the sequence of these phrases imply, in light of the VWFA discovery?",
+      "options": [
+        {
+          "text": "Nothing \"taught by the pen\" is a spiritual metaphor and has no connection to neurological prewiring"
+        },
+        {
+          "text": "The verse first describes creation at the embryonic stage (alaq = leech), then immediately states God taught reading by the pen implying reading capacity was built into humans at the point of creation, before birth. This matches the VWFA finding exactly.",
+          "sub": "<span lang=\"ar\" dir=\"rtl\">خَلَقَ الْإِنْسَانَ مِنْ عَلَقٍ · الَّذِي عَلَّمَ بِالْقَلَمِ</span> 96:2–4 · Created from leech → taught by the pen",
+          "correct": true
+        },
+        {
+          "text": "The verse describes two separate people one created from a leech, another person who was taught to read"
+        }
+      ],
+      "explain": "Quran 96:2–4 first mentions creation from alaq (embryonic stage, before birth), then immediately connects this to being taught to read by the pen. The reading capacity is placed at the creation stage precisely matching the VWFA finding that the reading brain is prewired at birth."
+    }
+  ],
+  "lab": {
+    "kind": "facts",
+    "prompt": "Neuroscientists scanned newborn brains. What did they find about the brain's reading center the Visual Word Form Area (VWFA)?",
+    "params": {
+      "items": [
+        {
+          "label": "Quran 96:2–4",
+          "value": "Created from leech → taught by the pen",
+          "html": "Creation at the embryonic stage (alaq = leech), then immediately: taught reading by the pen."
+        },
+        {
+          "label": "Visual Word Form Area (VWFA)",
+          "value": "Connected at birth",
+          "html": "Already connected to the brain's language network at birth, before any exposure to words. Ohio State University · Scientific Reports · 2020"
+        }
+      ]
+    },
+    "result": {
+      "title": "The reading circuit is installed before birth",
+      "html": "Ohio State University (2020): \"Even at birth, the VWFA is more connected functionally to the language network of the brain than it is to other areas.\""
+    }
+  },
+  "verdict": {
+    "title": "Years before neuroscience confirmed the prewired reading brain",
+    "html": "For 1,400 years, scholars read \"<span lang=\"ar\" dir=\"rtl\">اقْرَأْ</span> Read\" as a divine command. Nobody thought it said anything about biology. The conventional belief was that reading is a skill acquired years after birth a product of education, not nature.<br><br>In 2020, Ohio State University neuroscientists published MRI scans of newborn brains. They found the <strong>Visual Word Form Area</strong> the brain region responsible for reading is already functionally connected to the language network <em>at birth</em>. Before the infant has seen a single word. Before any language exposure. The reading circuit is installed before birth.<br><br>Quran 96 opens: \"Created man from a leech\" (embryonic stage) → \"taught by the pen\" (reading, before birth). The verse that commanded an illiterate man to \"Read\" described the neurological prewiring of the human brain 1,400 years before it was discovered.",
+    "stats": [
+      {
+        "value": 1400,
+        "label": "Years before neuroscience confirmed the prewired reading brain"
+      },
+      {
+        "value": 2020,
+        "label": "Year Ohio State study published"
+      },
+      {
+        "value": 1,
+        "label": "Word اقرأ first word in the Quran"
+      }
+    ]
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "Neuroscience News · Ohio State University · 2020",
+      "html": "\"Humans are born with a part of the brain that is prewired to be receptive to seeing words and letters, setting the stage at birth for people to learn how to read… Even at birth, the VWFA is more connected functionally to the language network of the brain than it is to other areas. It is an incredibly exciting finding.\" Zeynep Saygin, senior author"
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read the first revealed verses yourself",
+    "subtitle": "Find 96:1–5 the first word revealed was اقْرَأْ \"Read.\" The brain's reading circuit is prewired at birth confirmed OSU 2020.",
+    "groups": [
+      {
+        "id": "iqra",
+        "label": "Read (first word revealed)",
+        "arabic": "اقْرَأْ",
+        "color": "#e879f9",
+        "occurrences": [
+          [
+            96,
+            1
+          ],
+          [
+            96,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "qalam",
+        "label": "Taught by the pen",
+        "arabic": "بِالْقَلَمِ",
+        "color": "#a78bfa",
+        "occurrences": [
+          [
+            96,
+            4
+          ],
+          [
+            96,
+            5
+          ]
+        ]
+      }
+    ]
+  }
+}

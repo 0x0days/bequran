@@ -1,0 +1,18 @@
+{
+ "scene": "cosmos",
+ "params": {
+  "variant": "expansion",
+  "static": {
+   "year": 1916,
+   "label": "Einstein adds the cosmological constant λ to force a static universe. His \"biggest blunder\"."
+  },
+  "hubble": {
+   "year": 1929,
+   "label": "Hubble confirms it: every galaxy is moving away from every other galaxy. \"We are expanding it\" (51:47)."
+  },
+  "dark": {
+   "year": 1998,
+   "label": "Dark energy discovered: the expansion is accelerating."
+  }
+ }
+}

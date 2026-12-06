@@ -1,0 +1,15 @@
+{ "scene": "brain", "params": {
+  "variant": "functions",
+  "caption": "The <b>nāṣiyah</b>, the forelock, sits over the brain's front lobe. Tap a glowing region, or run the scan.",
+  "functions": {
+    "regions": [
+      { "key": "prefrontal", "label": "Prefrontal cortex", "color": "accent", "html": "<b>Prefrontal cortex</b>, directly behind the forehead: where deception is planned. Pathological liars have <b>23–36% more white matter</b> here (British Journal of Psychiatry, 2007)." },
+      { "key": "orbitofrontal", "label": "Orbitofrontal cortex", "color": "gold", "html": "<b>Orbitofrontal cortex</b>: the 2007 study found the extra white matter in liars' <b>orbitofrontal and prefrontal</b> cortex." },
+      { "key": "occipital", "label": "Occipital lobe · vision", "color": "#7aa2ff", "html": "<b>Occipital lobe</b>: the eyes are wired to the <b>back</b> of the brain, not the front. The forehead was never the seat of vision." }
+    ],
+    "scan": { "button": "Run deception scan", "html": "Scanning while a lie is planned…", "levels": { "occipital": 0.12, "orbitofrontal": 0.7, "prefrontal": 1 }, "focus": "prefrontal",
+      "result": "<b>Prefrontal cortex: highest activity.</b> The region behind the forehead, the Quran's <i>lying, sinful forelock</i> (96:16)." },
+    "vision": { "button": "Old belief: forehead = vision?", "html": "For centuries the forehead was assumed to control <b>vision</b>. In fact the optic tracts run from the eyes to the <b>occipital lobe</b> at the back." },
+    "matter": { "label": "Extra white matter (liars)", "min": 23, "max": 36, "html": "Pathological liars: <b>23–36% more white matter</b> in the prefrontal cortex, more connections to construct and sustain lies (2007)." }
+  }
+} }

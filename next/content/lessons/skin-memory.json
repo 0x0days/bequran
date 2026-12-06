@@ -1,0 +1,121 @@
+{
+ "id": "skin-memory",
+ "eyebrow": "Biology · 41:20-21",
+ "title": "Your Skin Remembers Everything",
+ "subtitle": "For centuries, critics said this verse was scientifically impossible. Memory only lives in neurons skin can't store anything. In 2024, New York University proved them wrong.",
+ "verses": [
+  {
+   "ref": "41:20–21",
+   "surah": "Fussilat",
+   "ar": "حَتَّىٰ إِذَا مَا جَاءُوهَا شَهِدَ عَلَيْهِمْ سَمْعُهُمْ وَأَبْصَارُهُمْ وَجُلُودُهُمْ بِمَا كَانُوا يَعْمَلُونَ وَقَالُوا لِجُلُودِهِمْ لِمَ شَهِدْتُمْ عَلَيْنَا ۖ قَالُوا أَنْطَقَنَا اللَّهُ الَّذِي أَنْطَقَ كُلَّ شَيْءٍ",
+   "en": "\"Their hearing, their sight, and <mark>their skins will testify against them</mark> regarding what they used to do. And they will say to their skins: 'Why did you testify against us?' They will say: 'Allah, Who made all things speak, made us speak.'\""
+  }
+ ],
+ "claim": {
+  "label": "The Logic",
+  "html": "For skin to <strong>testify</strong>, it must be able to <strong>remember</strong>. Testimony without memory is impossible. The Quran does not say the brain testifies it says the skin does. That is a precise, falsifiable claim. <strong>New York University, 2024: non-neural cells including skin can store and retrieve memories.</strong>"
+ },
+ "questions": [
+  {
+   "prompt": "The Quran says people will ask their skins: \"Why did you testify against us?\" For skin to give testimony, it logically requires what?",
+   "options": [
+    {
+     "text": "A vocal box and physical ability to produce speech",
+     "sub": "Testimony is about speaking, not remembering"
+    },
+    {
+     "text": "The ability to store and retrieve memories of past actions",
+     "sub": "You cannot testify about what you don't remember",
+     "correct": true
+    },
+    {
+     "text": "The ability to feel pain and temperature at the time of events",
+     "sub": "Sensing is enough for testimony"
+    }
+   ],
+   "explain": "Testimony requires memory. A witness who cannot recall cannot testify. The Quran's claim that skin testifies is a direct claim that skin stores memories."
+  },
+  {
+   "prompt": "NYU's 2024 study found that non-neural cells can store and retrieve memories. Which two organs were specifically reported as having this ability?",
+   "options": [
+    {
+     "text": "Heart and lungs"
+    },
+    {
+     "text": "Skin and liver",
+     "sub": "\"Can skin and liver remember?\" Times of India, 2024",
+     "correct": true
+    },
+    {
+     "text": "Kidneys and stomach"
+    }
+   ],
+   "explain": "The Times of India (2024) specifically asked: \"Can skin and liver remember?\" both named after a New York University study on non-neural memory."
+  },
+  {
+   "prompt": "Before 2024, what was the universal scientific consensus about where memories are stored?",
+   "options": [
+    {
+     "text": "Memory is stored in the heart and blood"
+    },
+    {
+     "text": "Memory is a specialized function of neural circuits in the brain no other cells were believed capable of storing memories",
+     "correct": true
+    },
+    {
+     "text": "Memory is distributed equally throughout every cell in the body"
+    }
+   ],
+   "explain": "The entire field agreed: memory = neurons = brain. No exceptions. The Quran named skin as a memory carrier 1,400 years before this was overturned in 2024."
+  }
+ ],
+ "verdict": {
+  "title": "The Skeptics Were Wrong",
+  "html": "<strong>The Quran stated in 624 CE that human skin stores memories of actions.</strong> Critics used this as evidence against the Quran for centuries \"skin can't remember, only neurons can.\" The entire field of neuroscience agreed with the critics.<br><br> In 2024, New York University researchers discovered that non-neural cells including skin and liver can store and retrieve memories. The Quran named skin specifically. The critics were not just wrong they were 1,400 years behind.",
+  "stats": [
+   {
+    "value": 1400,
+    "label": "Years Before Science"
+   },
+   {
+    "value": 2024,
+    "label": "Year Confirmed (NYU)"
+   }
+  ]
+ },
+ "validator": {
+  "mode": "locate",
+  "title": "Read it yourself in the Quran",
+  "subtitle": "Find 41:20 skin testifies against its owner. NYU 2024: non-neural cells including skin can store and retrieve memories.",
+  "groups": [
+   {
+    "id": "skin",
+    "label": "Skin testifies stores memory",
+    "arabic": "جُلُودُهُمْ",
+    "color": "#d946ef",
+    "occurrences": [
+     [
+      41,
+      20
+     ],
+     [
+      41,
+      21
+     ]
+    ]
+   }
+  ]
+ },
+ "extras": [
+  {
+   "kind": "note",
+   "title": "The Skeptic's Objection",
+   "html": "\"How can skin testify? Only the brain stores memories. Skin has no neurons, no synapses, no memory circuits. This verse is scientifically absurd.\""
+  },
+  {
+   "kind": "note",
+   "title": "Times of India · 2024",
+   "html": "\"For a long time, memory was thought to be a specialized function of the brain, with our neural circuits and brain cells handling all our memories. But recent research from New York University has turned this assumption on its head. According to this study, even cells outside the brain can store and retrieve memories, opening up a new view of how our entire body participates in memory process.\""
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "id": "big-bang",
+ "eyebrow": "Lesson · Cosmology",
+ "title": "Three 20th-Century Discoveries. One 7th-Century Sentence.",
+ "subtitle": "In 1927, Georges Lemaître proposed the Big Bang. In 1964, Penzias and Wilson confirmed it with cosmic microwave background radiation. In 1998, dark energy was discovered the force tearing the universe apart. The Quran described all three in a single sentence more than 1,000 years before the first of them was proposed.",
+ "verses": [
+  {
+   "ref": "21:30",
+   "surah": "Al-Anbiya",
+   "ar": "أَوَلَمْ يَرَ الَّذِينَ كَفَرُوا أَنَّ السَّمَاوَاتِ وَالْأَرْضَ كَانَتَا <mark>رَتْقًا فَفَتَقْنَاهُمَا</mark> ۖ وَجَعَلْنَا مِنَ <mark>الْمَاءِ كُلَّ شَيْءٍ حَيٍّ</mark>",
+   "en": "\"The heavens and the Earth were <mark>meshed together then We ripped them apart</mark>. And We made from <mark>water every living thing</mark>.\""
+  }
+ ],
+ "claim": {
+  "label": "The Discovery",
+  "html": "This lesson breaks down each word. <span lang=\"ar\" dir=\"rtl\">رَتْقًا</span> (ratq) describes the singularity. <span lang=\"ar\" dir=\"rtl\">فَتَقْنَاهُمَا</span> (fataqna) describes not an explosion but a tearing of fabric the precise mechanism of dark energy. <span lang=\"ar\" dir=\"rtl\">مِنَ الْمَاءِ</span> (from water) describes the basis of all biology."
+ },
+ "questions": [
+  {
+   "prompt": "What was the state of the universe described by <span lang=\"ar\" dir=\"rtl\">رَتْقًا</span> (ratq) before creation?",
+   "options": [
+    {
+     "text": "Extremely hot a fireball of energy",
+     "sub": "Heat is a property, not a description of how matter is arranged"
+    },
+    {
+     "text": "Tight and compact all matter sealed into a single compressed mass",
+     "sub": "Ratq is the Arabic word for stitched-shut, sealed fabric everything in one inseparable point. The Big Bang singularity.",
+     "correct": true
+    },
+    {
+     "text": "Spinning rapidly at high speed"
+    }
+   ],
+   "explain": "Ratq means sealed tight, compressed into one inseparable mass like fabric so tightly woven it forms a single unit. This is the Big Bang singularity: all matter and energy in one point before creation."
+  },
+  {
+   "prompt": "The word <span lang=\"ar\" dir=\"rtl\">فَتَقْنَاهُمَا</span> (fataqnahuma) best describes which force?",
+   "options": [
+    {
+     "text": "Gravity pulling matter together",
+     "sub": "Gravity does the opposite of fatq it compresses, not tears apart"
+    },
+    {
+     "text": "Dark Energy stretching the fabric of spacetime in all directions simultaneously",
+     "sub": "Every point in the universe moves away from every other. Not matter flying through space but space itself expanding. Exactly what fatq describes.",
+     "correct": true
+    },
+    {
+     "text": "Nuclear fusion energy radiating outward from a star"
+    }
+   ],
+   "explain": "Fatq specifically means tearing cloth by pulling its threads in opposite directions. Dark Energy does not push matter through space it stretches the fabric of spacetime itself so every point recedes from every other. The word matches the physics with precision that goes beyond coincidence."
+  }
+ ],
+ "lab": {
+  "kind": "timeline",
+  "prompt": "One Verse. Three Scientific Bombshells.",
+  "caption": "Quran 21:30 contains three distinct scientific discoveries each confirmed by a different field of science in a different century.",
+  "params": {
+   "unit": "CE",
+   "events": [
+    {
+     "year": 610,
+     "label": "Quran 21:30 revealed (~7th century): <span lang=\"ar\" dir=\"rtl\">كَانَتَا رَتْقًا فَفَتَقْنَاهُمَا</span>",
+     "side": "quran"
+    },
+    {
+     "year": 1927,
+     "label": "Georges Lemaître proposes the Big Bang (the singularity, <span lang=\"ar\" dir=\"rtl\">رَتْقًا</span>)",
+     "side": "science"
+    },
+    {
+     "year": 1929,
+     "label": "Hubble: expansion of the universe (<span lang=\"ar\" dir=\"rtl\">فَفَتَقْنَاهُمَا</span>)",
+     "side": "science"
+    },
+    {
+     "year": 1964,
+     "label": "Penzias & Wilson confirm the Big Bang with cosmic microwave background radiation",
+     "side": "science"
+    },
+    {
+     "year": 1998,
+     "label": "Accelerating expansion: Dark Energy discovered by Riess, Perlmutter, Schmidt (Nobel Prize Physics 2011)",
+     "side": "science"
+    }
+   ]
+  },
+  "result": {
+   "title": "Three discoveries, one verse",
+   "html": "<strong>1.</strong> <span lang=\"ar\" dir=\"rtl\">رَتْقًا</span> The Big Bang Singularity: the heavens and Earth were a single compressed mass. Confirmed: 1927 (Lemaître) · 1964 (Penzias & Wilson, CMB radiation). <strong>2.</strong> <span lang=\"ar\" dir=\"rtl\">فَفَتَقْنَاهُمَا</span> Dark Energy, spacetime tearing apart: fatq means tearing fabric by pulling in opposite directions not an explosion. Confirmed: 1929 (Hubble, expansion) · 1998 (accelerating expansion, Nobel Prize 2011). <strong>3.</strong> <span lang=\"ar\" dir=\"rtl\">مِنَ الْمَاءِ كُلَّ شَيْءٍ حَيٍّ</span> Water is the basis of all life: every living cell is primarily water. Confirmed: 19th–20th century (cellular biology, astrobiology)."
+  }
+ },
+ "verdict": {
+  "title": "<span lang=\"ar\" dir=\"rtl\">كَانَتَا رَتْقًا فَفَتَقْنَاهُمَا</span>",
+  "html": "<strong>The word fatq is not accidental:</strong> Arabic has simpler words for \"separation\" or \"opening.\" The Quran chose fatq the word specifically for tearing fabric by pulling its threads in opposite directions. This is not metaphor. This is the precise description of how Dark Energy works: it pulls the threads of spacetime apart. The word was chosen 1,400 years before physicists understood what it described.",
+  "stats": [
+   {
+    "value": 1964,
+    "label": "CE Big Bang confirmed (CMB radiation)"
+   },
+   {
+    "value": 1998,
+    "label": "CE Dark Energy confirmed (Nobel Prize 2011)"
+   }
+  ],
+  "table": {
+   "head": [
+    "Quranic word",
+    "Modern science"
+   ],
+   "rows": [
+    [
+     "<span lang=\"ar\" dir=\"rtl\">رَتْقًا</span> Ratq: tight, sealed, compressed into one",
+     "Big Bang Singularity: all matter in one infinitely dense point. Confirmed 1964"
+    ],
+    [
+     "<span lang=\"ar\" dir=\"rtl\">فَفَتَقْنَاهُمَا</span> Fataqna: tearing fabric by pulling in opposite directions",
+     "Dark Energy Expansion: spacetime fabric stretched apart. Confirmed 1998"
+    ],
+    [
+     "<span lang=\"ar\" dir=\"rtl\">مِنَ الْمَاءِ كُلَّ شَيْءٍ حَيٍّ</span> Min al-ma' kull shay' hay: from water every living thing",
+     "Water-Based Biology: all cells require liquid water. Confirmed 19th–20th c."
+    ]
+   ]
+  },
+  "takeaway": {
+   "title": "A 7th-century merchant who could neither read nor write described the singularity, the mechanism of Dark Energy, and the biochemical basis of life in a single sentence of 16 words.",
+   "html": "One Verse. Three Fields. Three Centuries."
+  }
+ },
+ "validator": {
+  "mode": "locate",
+  "title": "Read it yourself in the Quran",
+  "subtitle": "Find 21:30 singularity + Dark Energy + water-based life in one 7th-century sentence",
+  "groups": [
+   {
+    "id": "ratq",
+    "label": "Singularity (ratq)",
+    "arabic": "رَتْقًا",
+    "color": "#60a5fa",
+    "occurrences": [
+     [
+      21,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "fatq",
+    "label": "Dark Energy (fatq)",
+    "arabic": "فَفَتَقْنَاهُمَا",
+    "color": "#f87171",
+    "occurrences": [
+     [
+      21,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "water",
+    "label": "Water-based life",
+    "arabic": "الْمَاءِ",
+    "color": "#4ade80",
+    "occurrences": [
+     [
+      21,
+      30
+     ]
+    ]
+   }
+  ]
+ },
+ "extras": [
+  {
+   "kind": "note",
+   "title": "<span lang=\"ar\" dir=\"rtl\">فَتَقَ</span> Is Not \"Explosion.\" It Is \"Tearing Fabric.\"",
+   "html": "Arabic has many words for separation. The Quran chose <span lang=\"ar\" dir=\"rtl\">فَتَقَ</span> specifically the word for tearing cloth by pulling its threads in opposite directions. <strong>Why this matters:</strong> An explosion pushes matter through space. Dark Energy does not move matter it stretches the fabric of spacetime itself, so that every point moves away from every other point simultaneously. This is precisely what <span lang=\"ar\" dir=\"rtl\">فَتَقَ</span> describes: a tear where both sides are pulled apart, not a blast where fragments fly outward."
+  }
+ ]
+}

@@ -310,18 +310,20 @@
     /* ── KEYBOARD FOCUS (a11y) ── */
     '[role="slider"]:focus-visible{outline:2px solid var(--accent,var(--gold,#f59e0b));outline-offset:3px;border-radius:8px;}',
     '.pd-card:focus-visible{outline:2px solid var(--accent,var(--gold,#f59e0b));outline-offset:3px;}',
+    '.pd-mag-item:focus-visible,.predict-choice:focus-visible,.pd-npk:focus-visible,.pd-bc-btn:focus-visible,.predict-submit:focus-visible,.pr-continue:focus-visible,.cs-btn:focus-visible{outline:2px solid var(--accent,var(--gold,#f59e0b));outline-offset:3px;}',
+    '.pd-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;}',
     '.pd-card:focus-visible .pd-card-f,.pd-card:focus-visible .pd-card-b{border-color:var(--accent,var(--gold,#f59e0b));}',
 
     /* ── LIGHT MODE ── */
     'html[data-theme="light"] .predict-wrap{border-color:rgba(180,83,9,0.22);}',
     'html[data-theme="light"] .predict-slider{background:#d1d5db;}',
-    'html[data-theme="light"] .predict-choice,.html[data-theme="light"] .pd-mag-item{background:var(--surface2);}',
+    'html[data-theme="light"] .predict-choice,html[data-theme="light"] .pd-mag-item{background:var(--surface2);}',
     'html[data-theme="light"] .pd-npk{border-color:rgba(26,36,51,0.12);border-bottom-color:rgba(26,36,51,0.22);background:var(--surface);}',
     'html[data-theme="light"] .pd-npk:active{border-color:rgba(180,83,9,0.5);}',
     'html[data-theme="light"] .pd-tl-track{background:rgba(180,83,9,0.12);}',
     'html[data-theme="light"] .pd-bc-btn{background:var(--surface2);}',
-    'html[data-theme="light"] .pd-card-f,.html[data-theme="light"] .pd-card-b{border-color:rgba(180,83,9,0.18);}',
-    'html[data-theme="light"] .pd-card.sel .pd-card-f,.html[data-theme="light"] .pd-card.sel .pd-card-b{box-shadow:0 0 0 3px rgba(180,83,9,0.15),0 0 18px rgba(180,83,9,0.2);}',
+    'html[data-theme="light"] .pd-card-f,html[data-theme="light"] .pd-card-b{border-color:rgba(180,83,9,0.18);}',
+    'html[data-theme="light"] .pd-card.sel .pd-card-f,html[data-theme="light"] .pd-card.sel .pd-card-b{box-shadow:0 0 0 3px rgba(180,83,9,0.15),0 0 18px rgba(180,83,9,0.2);}',
   ].join('');
 
   var _cssInjected = false;
@@ -340,32 +342,89 @@
   function saveGuess(v) { try { localStorage.setItem(STORE_KEY, String(v)); } catch(e) {} }
   function loadGuess()  { try { return localStorage.getItem(STORE_KEY); } catch(e) { return null; } }
   function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+  /* attribute-safe escape (also quotes) */
+  function escA(s) { return esc(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+  /* saved numeric guess, validated - falls back to the range midpoint when
+     storage holds garbage (e.g. a text answer from an older config). */
+  function savedNum(def) {
+    var s = loadGuess(), n = s === null ? NaN : Number(s);
+    if (s === null || s === '' || !isFinite(n)) return def != null ? def : Math.round((cfg.min + cfg.max) / 2);
+    return clamp(n, Math.min(cfg.min, cfg.max), Math.max(cfg.min, cfg.max));
+  }
+  var PASSIVE = (function(){ var ok=false; try { var o=Object.defineProperty({},'passive',{get:function(){ ok=true; }});
+    window.addEventListener('qn-test', null, o); window.removeEventListener('qn-test', null, o); } catch(e){} return ok ? {passive:true} : false; })();
+  function pdOnUp(el, fn) { el.addEventListener('pointerup', fn); el.addEventListener('pointercancel', fn); }
+  function prefersReduce() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e){ return false; }
+  }
+
+  /* Animation scheduler for the canvas widgets.
+     Replaces a bare requestAnimationFrame so a loop only runs while its
+     canvas is on-screen and the tab is visible. Under reduced-motion the
+     loop parks after each frame and only redraws on interaction/resize. */
+  function pdSchedule(cv, fn) {
+    var st = cv.__pdLoop;
+    if (!st) {
+      st = cv.__pdLoop = { onScreen: true, parked: null, raf: null };
+      var wake = function(){
+        if (st.parked && st.raf == null && cv.isConnected) {
+          var f = st.parked; st.parked = null;
+          st.raf = requestAnimationFrame(function(ts){ st.raf = null; f(ts); });
+        }
+      };
+      if ('IntersectionObserver' in window) {
+        st.io = new IntersectionObserver(function(entries){
+          st.onScreen = entries[entries.length-1].isIntersecting;
+          if (!cv.isConnected) { st.io.disconnect(); return; }
+          if (st.onScreen) wake();
+        }, { rootMargin: '60px' });
+        st.io.observe(cv);
+      }
+      document.addEventListener('visibilitychange', function(){ if (!document.hidden) wake(); });
+      /* interaction / resize -> one fresh frame even when parked (reduced motion) */
+      ['pointerdown','pointermove','keydown','focus'].forEach(function(ev){ cv.addEventListener(ev, wake, PASSIVE); });
+      window.addEventListener('resize', function(){ setTimeout(wake, 0); }, PASSIVE);
+    }
+    if (!document.hidden && st.onScreen && !prefersReduce()) {
+      st.raf = requestAnimationFrame(function(ts){ st.raf = null; fn(ts); });
+      return st.raf;
+    }
+    st.parked = fn;
+    return null;
+  }
   /* round to the configured step without binary-float noise (e.g. 10.1 not 10.1000001) */
   function snap(v){ var st=cfg.step||1, r=Math.round(v/st)*st, d=(st%1!==0)?((String(st).split('.')[1]||'').length):0; return d?Number(r.toFixed(d)):Math.round(r); }
 
   /* keyboard + screen-reader support for any value widget (ARIA slider) */
-  function keyNav(el, get, set, label) {
+  function keyNav(el, get, set, label, o) {
     if (!el) return;
+    o = o || {};
+    var mn = o.min != null ? o.min : cfg.min, mx = o.max != null ? o.max : cfg.max;
+    var unit = o.unit != null ? o.unit : (cfg.unit || '');
     el.setAttribute('tabindex', '0');
     el.setAttribute('role', 'slider');
-    el.setAttribute('aria-valuemin', cfg.min);
-    el.setAttribute('aria-valuemax', cfg.max);
+    el.setAttribute('aria-valuemin', mn);
+    el.setAttribute('aria-valuemax', mx);
     if (label) el.setAttribute('aria-label', label);
-    function sync(){ var v=get(); el.setAttribute('aria-valuenow', v); el.setAttribute('aria-valuetext', v + (cfg.unit ? (' '+cfg.unit) : '')); }
+    function sync(){ var v=get(); if (v == null || !isFinite(Number(v))) return; el.setAttribute('aria-valuenow', v); el.setAttribute('aria-valuetext', v + (unit ? (' '+unit) : '')); }
     sync();
+    /* keep aria-valuenow current after pointer drags too */
+    pdOnUp(el, function(){ setTimeout(sync, 0); });
     el.addEventListener('keydown', function(e){
-      var st=cfg.step||1, big=Math.max(st, Math.round((cfg.max-cfg.min)/10)), v=Number(get()), nv;
+      var st=o.step||cfg.step||1, big=Math.max(st, Math.round((mx-mn)/10)), v=Number(get()), nv;
+      if (!isFinite(v)) v = (mn+mx)/2;
       switch(e.key){
         case 'ArrowUp': case 'ArrowRight': nv=v+st; break;
         case 'ArrowDown': case 'ArrowLeft': nv=v-st; break;
         case 'PageUp': nv=v+big; break;
         case 'PageDown': nv=v-big; break;
-        case 'Home': nv=cfg.min; break;
-        case 'End': nv=cfg.max; break;
+        case 'Home': nv=mn; break;
+        case 'End': nv=mx; break;
         default: return;
       }
       e.preventDefault();
-      set(clamp(snap(nv), cfg.min, cfg.max));
+      nv = o.step ? Math.round(nv/o.step)*o.step : snap(nv);
+      set(clamp(nv, mn, mx));
       sync();
     });
   }
@@ -383,7 +442,7 @@
   /* ── SLIDER ── */
   function buildSlider() {
     var saved = loadGuess();
-    var initVal = saved !== null ? Number(saved) : Math.round((cfg.min + cfg.max) / 2);
+    var initVal = savedNum();
     var pct = ((initVal - cfg.min) / (cfg.max - cfg.min)) * 100;
     return '<div class="predict-slider-wrap">'
       + '<div class="predict-val" id="pd-val">' + initVal + '</div>'
@@ -398,9 +457,9 @@
 
   /* ── CHOICE ── */
   function buildChoice() {
-    var s = '<div class="predict-choices" id="pd-choices">';
+    var s = '<div class="predict-choices" id="pd-choices" role="group" aria-label="Answer choices">';
     (cfg.choices || []).forEach(function(c) {
-      s += '<button class="predict-choice" data-val="'+esc(c)+'" onclick="Prediction._pc(this)">'+esc(c)+'</button>';
+      s += '<button type="button" class="predict-choice" aria-pressed="false" data-val="'+escA(c)+'" onclick="Prediction._pc(this)">'+esc(c)+'</button>';
     });
     return s + '</div>';
   }
@@ -410,23 +469,23 @@
     _drag.npVal = '';
     return '<div class="pd-np">'
       + '<div class="pd-npd" id="pd-npd">'
-      + '<div class="pd-npv empty" id="pd-npv">enter a number</div>'
+      + '<div class="pd-npv empty" id="pd-npv" aria-live="polite">enter a number</div>'
       + (cfg.unit ? '<div class="pd-npu">'+esc(cfg.unit)+'</div>' : '')
       + '</div>'
       + '<div class="pd-npkeys">'
       + [7,8,9,4,5,6,1,2,3].map(function(n){
-          return '<button class="pd-npk" onclick="Prediction._nk(\''+n+'\')">'+n+'</button>';
+          return '<button type="button" class="pd-npk" onclick="Prediction._nk(\''+n+'\')">'+n+'</button>';
         }).join('')
-      + '<button class="pd-npk sm" onclick="Prediction._nk(\'clr\')">CLR</button>'
-      + '<button class="pd-npk" onclick="Prediction._nk(\'0\')">0</button>'
-      + '<button class="pd-npk sm" onclick="Prediction._nk(\'del\')">⌫</button>'
+      + '<button type="button" class="pd-npk sm" aria-label="Clear" onclick="Prediction._nk(\'clr\')">CLR</button>'
+      + '<button type="button" class="pd-npk" onclick="Prediction._nk(\'0\')">0</button>'
+      + '<button type="button" class="pd-npk sm" aria-label="Delete last digit" onclick="Prediction._nk(\'del\')">⌫</button>'
       + '</div></div>';
   }
 
   /* ── DIAL ── */
   function buildDial() {
     var saved = loadGuess();
-    var initVal = saved !== null ? Number(saved) : Math.round((cfg.min + cfg.max) / 2);
+    var initVal = savedNum();
     _drag.dialVal = initVal;
     return '<div class="pd-dial">' + genDialSVG(initVal) + '<p class="pd-dial-hint">drag to set your prediction</p></div>';
   }
@@ -525,20 +584,21 @@
       if(hEl){ hEl.setAttribute('cx',hp.x.toFixed(2)); hEl.setAttribute('cy',hp.y.toFixed(2)); }
     }
     svg.addEventListener('pointerdown',function(e){
-      e.preventDefault(); dragging=true; svg.setPointerCapture(e.pointerId);
+      e.preventDefault(); dragging=true; try{svg.setPointerCapture(e.pointerId);}catch(_){}
       updateDialUI(degToVal(degFromEvent(e)));
     });
     svg.addEventListener('pointermove',function(e){
       if(!dragging) return; e.preventDefault();
       updateDialUI(degToVal(degFromEvent(e)));
     });
-    svg.addEventListener('pointerup',function(){ dragging=false; });
+    pdOnUp(svg,function(){ dragging=false; });
+    keyNav(svg, function(){ return _drag.dialVal; }, updateDialUI, cfg.question);
   }
 
   /* ── TIMELINE ── */
   function buildTimeline() {
     var saved = loadGuess();
-    var initVal = saved !== null ? Number(saved) : Math.round((cfg.min+cfg.max)/2);
+    var initVal = savedNum();
     _drag.tlVal = initVal;
     var ratio0 = ((initVal-cfg.min)/(cfg.max-cfg.min));
     var pct0 = ratio0*100;
@@ -561,8 +621,12 @@
       var pad = 16;
       var trackW = r.width - pad*2;
       var x = clamp(e.clientX - r.left - pad, 0, trackW);
-      var ratio = x / trackW;
-      var val = Math.round(cfg.min + ratio*(cfg.max-cfg.min));
+      var ratio = trackW > 0 ? x / trackW : 0;
+      applyTl(Math.round(cfg.min + ratio*(cfg.max-cfg.min)), ratio);
+    }
+    function applyTl(val, ratio) {
+      if (ratio == null) ratio = clamp((val-cfg.min)/((cfg.max-cfg.min)||1), 0, 1);
+      var pad = 16;
       _drag.tlVal = val;
       var pct = ratio*100;
       var left = 'calc('+pad+'px + (100% - '+(pad*2)+'px) * '+ratio.toFixed(4)+')';
@@ -574,22 +638,23 @@
       if(fill){ fill.style.width = pct+'%'; }
     }
     stage.addEventListener('pointerdown',function(e){
-      e.preventDefault(); dragging=true; stage.setPointerCapture(e.pointerId);
-      document.getElementById('pd-tl-pin').classList.add('dragging');
+      e.preventDefault(); dragging=true; try{stage.setPointerCapture(e.pointerId);}catch(_){}
+      var pin0=document.getElementById('pd-tl-pin'); if(pin0) pin0.classList.add('dragging');
       update(e);
     });
     stage.addEventListener('pointermove',function(e){ if(dragging){ e.preventDefault(); update(e); } });
-    stage.addEventListener('pointerup',function(){
+    pdOnUp(stage,function(){
       dragging=false;
       var pin=document.getElementById('pd-tl-pin');
       if(pin) pin.classList.remove('dragging');
     });
+    keyNav(stage, function(){ return _drag.tlVal; }, function(v){ applyTl(v); }, cfg.question);
   }
 
   /* ── SPLIT ── */
   function buildSplit() {
     var saved = loadGuess();
-    var initPct = saved !== null ? Number(saved) : 50;
+    var initPct = saved !== null ? clamp(savedNum(50), 2, 98) : 50;
     _drag.splitPct = initPct;
     var lc = cfg.leftColor || 'rgba(14,165,233,0.75)';
     var rc = cfg.rightColor || 'rgba(139,92,246,0.55)';
@@ -617,7 +682,10 @@
     var dragging = false;
     function update(e) {
       var r = stage.getBoundingClientRect();
-      var pct = clamp((e.clientX - r.left)/r.width*100, 2, 98);
+      if (!r.width) return;
+      applySplit(clamp((e.clientX - r.left)/r.width*100, 2, 98));
+    }
+    function applySplit(pct) {
       _drag.splitPct = pct;
       var sl=document.getElementById('pd-sl'), sr=document.getElementById('pd-sr');
       var div=document.getElementById('pd-sdiv');
@@ -629,16 +697,18 @@
       if(rp) rp.textContent = Math.round(100-pct)+'%';
     }
     stage.addEventListener('pointerdown',function(e){
-      e.preventDefault(); dragging=true; stage.setPointerCapture(e.pointerId); update(e);
+      e.preventDefault(); dragging=true; try{stage.setPointerCapture(e.pointerId);}catch(_){} update(e);
     });
     stage.addEventListener('pointermove',function(e){ if(dragging){ e.preventDefault(); update(e); } });
-    stage.addEventListener('pointerup',function(){ dragging=false; });
+    pdOnUp(stage,function(){ dragging=false; });
+    keyNav(stage, function(){ return Math.round(_drag.splitPct); }, applySplit,
+      (cfg.question||'') + (cfg.leftLabel ? (' - ' + cfg.leftLabel + ' share') : ''), { min:2, max:98, step:1, unit:'%' });
   }
 
   /* ── THERMOMETER ── */
   function buildThermometer() {
     var saved = loadGuess();
-    var initVal = saved !== null ? Number(saved) : Math.round((cfg.min+cfg.max)/2);
+    var initVal = savedNum();
     _drag.thermVal = initVal;
     var ratio = (initVal-cfg.min)/(cfg.max-cfg.min);
     var fillH = (ratio*100).toFixed(1)+'%';
@@ -673,9 +743,13 @@
       var tube = body.querySelector('.pd-therm-tube');
       if(!tube) return;
       var r = tube.getBoundingClientRect();
+      if (!r.height) return;
       var y = clamp(e.clientY - r.top, 0, r.height);
       var ratio = 1 - y/r.height;
-      var val = Math.round(cfg.min + ratio*(cfg.max-cfg.min));
+      applyTherm(Math.round(cfg.min + ratio*(cfg.max-cfg.min)), ratio);
+    }
+    function applyTherm(val, ratio) {
+      if (ratio == null) ratio = clamp((val-cfg.min)/((cfg.max-cfg.min)||1), 0, 1);
       _drag.thermVal = val;
       var fill = document.getElementById('pd-tf');
       var display = document.getElementById('pd-tv');
@@ -683,17 +757,18 @@
       if(display) display.textContent = val;
     }
     body.addEventListener('pointerdown',function(e){
-      e.preventDefault(); dragging=true; body.setPointerCapture(e.pointerId); update(e);
+      e.preventDefault(); dragging=true; try{body.setPointerCapture(e.pointerId);}catch(_){} update(e);
     });
     body.addEventListener('pointermove',function(e){ if(dragging){ e.preventDefault(); update(e); } });
-    body.addEventListener('pointerup',function(){ dragging=false; });
+    pdOnUp(body,function(){ dragging=false; });
+    keyNav(body, function(){ return _drag.thermVal; }, function(v){ applyTherm(v); }, cfg.question);
   }
 
   /* ── MAGNITUDE ── */
   function buildMagnitude() {
     var items = '';
     (cfg.magnitudes || []).forEach(function(m, i) {
-      items += '<div class="pd-mag-item" data-val="'+esc(String(m.value))+'" data-i="'+i+'" onclick="Prediction._mag(this)">'
+      items += '<div class="pd-mag-item" data-val="'+escA(String(m.value))+'" data-i="'+i+'" role="button" tabindex="0" aria-pressed="false" onclick="Prediction._mag(this)" onkeydown="Prediction._mk(event,this)">'
         + '<div class="pd-mag-pow">'+(m.power !== undefined ? ('10<sup>'+m.power+'</sup>') : (i+1))+'</div>'
         + '<div class="pd-mag-text"><div class="pd-mag-range">'+esc(m.label)+'</div>'
         + (m.sub ? '<div class="pd-mag-sub">'+esc(m.sub)+'</div>' : '')+'</div>'
@@ -719,8 +794,8 @@
         + '<div class="pd-bc-q" id="pd-bc-q'+n+'">'+qtext+'</div>'
         + (active
           ? '<div class="pd-bc-btns" id="pd-bc-b'+n+'">'
-            +'<button class="pd-bc-btn" onclick="Prediction._bc(true)">Yes</button>'
-            +'<button class="pd-bc-btn" onclick="Prediction._bc(false)">No</button>'
+            +'<button type="button" class="pd-bc-btn" onclick="Prediction._bc(true)">Yes</button>'
+            +'<button type="button" class="pd-bc-btn" onclick="Prediction._bc(false)">No</button>'
             +'</div>'
           : '<div class="pd-bc-btns" id="pd-bc-b'+n+'"></div>')
         + '</div>';
@@ -734,7 +809,7 @@
       + stepHTML(1, '…', false)
       + stepHTML(2, '…', false)
       + '</div>'
-      + '<div class="pd-bc-commit" id="pd-bc-commit"></div>'
+      + '<div class="pd-bc-commit" id="pd-bc-commit" aria-live="polite"></div>'
       + '</div>';
   }
 
@@ -742,7 +817,7 @@
   function buildCardFlip() {
     var cards = '';
     (cfg.choices || []).forEach(function(c, i) {
-      cards += '<div class="pd-card" data-val="'+esc(String(c))+'" id="pd-card-'+i+'" tabindex="0" role="button" aria-label="Predict '+esc(String(c))+(cfg.unit?(' '+esc(cfg.unit)):'')+'" onclick="Prediction._card('+i+')" onkeydown="Prediction._ck(event,'+i+')">'
+      cards += '<div class="pd-card" data-val="'+escA(String(c))+'" id="pd-card-'+i+'" tabindex="0" role="button" aria-pressed="false" aria-label="Predict '+escA(String(c))+(cfg.unit?(' '+escA(cfg.unit)):'')+'" onclick="Prediction._card('+i+')" onkeydown="Prediction._ck(event,'+i+')">'
         + '<div class="pd-card-i">'
         + '<div class="pd-card-f"><div class="pd-card-q">؟</div><div class="pd-card-qtip">tap to reveal</div></div>'
         + '<div class="pd-card-b"><div class="pd-card-num">'+esc(String(c))+'</div>'
@@ -759,7 +834,7 @@
   }
   function buildScaleBalance() {
     var saved = loadGuess();
-    var initVal = saved !== null ? Number(saved) : Math.round((cfg.min+cfg.max)/2);
+    var initVal = savedNum();
     _drag.balVal = initVal;
     var lc = Number(cfg.leftCount);
     var ang = balAngle(initVal, lc), ca = (-ang).toFixed(2);
@@ -769,7 +844,7 @@
       return '<div class="pd-bal-pan pan-'+side+'">'
         + '<div class="pd-bal-string"></div>'
         + '<div class="pd-bal-dish" id="pd-bal-d'+side+'" style="transform:translateX(-50%) rotate('+ca+'deg)">'
-        +   '<div class="pd-bal-ar">'+esc(ar)+'</div>'
+        +   '<div class="pd-bal-ar" lang="ar" dir="rtl">'+esc(ar)+'</div>'
         +   '<div class="pd-bal-cnt"'+(cntId?' id="'+cntId+'"':'')+'>'+cnt+'</div>'
         +   '<div class="pd-bal-nm">'+esc(nm)+'</div>'
         + '</div></div>';
@@ -819,14 +894,14 @@
     }
     track.addEventListener('pointerdown',function(e){ e.preventDefault(); dragging=true; try{track.setPointerCapture(e.pointerId);}catch(_){} update(e); });
     track.addEventListener('pointermove',function(e){ if(dragging){ e.preventDefault(); update(e); } });
-    track.addEventListener('pointerup',function(){ dragging=false; });
+    pdOnUp(track,function(){ dragging=false; });
     keyNav(track, function(){ return _drag.balVal; }, applyVal, cfg.question);
   }
 
   /* ── ORBIT ── (living orrery: drag a planet around its orbit to scrub a value) */
   function buildOrbit() {
     var saved = loadGuess();
-    var initVal = saved !== null ? Number(saved) : Math.round((cfg.min+cfg.max)/2);
+    var initVal = savedNum();
     _drag.orbitVal = initVal;
     return '<div class="pd-orbit">'
       + '<canvas class="pd-orbit-cv" id="pd-orbit-cv" height="300"></canvas>'
@@ -842,7 +917,7 @@
     var accent = (getComputedStyle(document.body).getPropertyValue('--accent')||'').trim() || '#7dd3fc';
     var dpr = Math.min(window.devicePixelRatio||1, 2), CH = 300;
     function size(){ var w=cv.offsetWidth||640; cv.width=w*dpr; cv.height=CH*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
-    size(); window.addEventListener('resize', size);
+    size(); window.addEventListener('resize', size, PASSIVE);
     var rng=(function(){var s=20260611;return function(){s=(s*1664525+1013904223)&0xffffffff;return (s>>>0)/0xffffffff;};})();
     var stars=[]; for(var i=0;i<78;i++) stars.push({x:rng(),y:rng(),r:rng()*1.3+0.3,p:rng()*6.28});
     var amb=[{rad:0.20,sp:0.55,sz:3,col:'#fcd34d',ph:0},{rad:0.40,sp:-0.32,sz:4.5,col:'#cbd5e1',ph:2.1}];
@@ -868,7 +943,7 @@
       ctx.fillStyle='#fff'; ctx.shadowColor=accent; ctx.shadowBlur=20; ctx.beginPath(); ctx.arc(mx,my,8,0,6.283); ctx.fill(); ctx.shadowBlur=0;
       ctx.strokeStyle=accent; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(mx,my,13,0,6.283); ctx.stroke();
     }
-    function frame(){ if(!cv.isConnected) return; if(cv.offsetParent!==null){ t+=0.016; draw(); } _drag.orbitRaf=requestAnimationFrame(frame); }
+    function frame(){ if(!cv.isConnected) return; if(cv.offsetParent!==null){ t+=0.016; draw(); } _drag.orbitRaf=pdSchedule(cv, frame); }
     var dragging=false;
     function setFromEvent(e){
       var r=cv.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2+8;
@@ -879,7 +954,7 @@
     }
     cv.addEventListener('pointerdown',function(e){ e.preventDefault(); dragging=true; try{cv.setPointerCapture(e.pointerId);}catch(_){} setFromEvent(e); });
     cv.addEventListener('pointermove',function(e){ if(dragging){ e.preventDefault(); setFromEvent(e); } });
-    cv.addEventListener('pointerup',function(){ dragging=false; });
+    pdOnUp(cv,function(){ dragging=false; });
     keyNav(cv, function(){ return _drag.orbitVal; }, function(v){ _drag.orbitVal=v; var ve=document.getElementById('pd-orbit-val'); if(ve) ve.textContent=v; }, cfg.question);
     frame();
   }
@@ -887,7 +962,7 @@
   /* ── FURNACE ── (glowing crucible: drag up to raise the heat) */
   function buildFurnace() {
     var saved = loadGuess();
-    var initVal = saved !== null ? Number(saved) : Math.round((cfg.min+cfg.max)/2);
+    var initVal = savedNum();
     _drag.furnVal = initVal;
     return '<div class="pd-furn">'
       + '<canvas class="pd-furn-cv" id="pd-furn-cv" height="280"></canvas>'
@@ -906,7 +981,7 @@
     var cv = document.getElementById('pd-furn-cv'); if(!cv) return;
     var ctx = cv.getContext('2d'); var dpr=Math.min(window.devicePixelRatio||1,2), CH=280;
     function size(){ var w=cv.offsetWidth||640; cv.width=w*dpr; cv.height=CH*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
-    size(); window.addEventListener('resize', size);
+    size(); window.addEventListener('resize', size, PASSIVE);
     var sparks=[], t=0;
     function ratio(){ return clamp((_drag.furnVal-cfg.min)/((cfg.max-cfg.min)||1),0,1); }
     function draw(){
@@ -933,7 +1008,7 @@
       ctx.globalAlpha=1; if(sparks.length>200) sparks.splice(0,sparks.length-200);
       var ve=document.getElementById('pd-furn-val'); if(ve){ ve.style.color=r>0.72?'#fff':col; ve.style.textShadow='0 0 30px '+col; }
     }
-    function frame(){ if(!cv.isConnected) return; if(cv.offsetParent!==null){ t+=0.05; draw(); } _drag.furnRaf=requestAnimationFrame(frame); }
+    function frame(){ if(!cv.isConnected) return; if(cv.offsetParent!==null){ t+=0.05; draw(); } _drag.furnRaf=pdSchedule(cv, frame); }
     var dragging=false;
     function setFromEvent(e){
       var rc=cv.getBoundingClientRect(); var y=clamp(e.clientY-rc.top,0,rc.height);
@@ -943,14 +1018,14 @@
     }
     cv.addEventListener('pointerdown',function(e){ e.preventDefault(); dragging=true; try{cv.setPointerCapture(e.pointerId);}catch(_){} setFromEvent(e); });
     cv.addEventListener('pointermove',function(e){ if(dragging){ e.preventDefault(); setFromEvent(e); } });
-    cv.addEventListener('pointerup',function(){ dragging=false; });
+    pdOnUp(cv,function(){ dragging=false; });
     keyNav(cv, function(){ return _drag.furnVal; }, function(v){ _drag.furnVal=v; var ve=document.getElementById('pd-furn-val'); if(ve) ve.textContent=v; }, cfg.question);
     frame();
   }
 
   /* ── EXCAVATE ── (torch-lit dig: sweep sand off a tablet to reveal a date) */
   function buildExcavate() {
-    var saved=loadGuess(), initVal=saved!==null?Number(saved):Math.round((cfg.min+cfg.max)/2);
+    var initVal=savedNum();
     _drag.excVal=initVal;
     return '<div class="pd-exc">'
       + '<canvas class="pd-exc-cv" id="pd-exc-cv" height="270"></canvas>'
@@ -964,7 +1039,7 @@
     var ctx=cv.getContext('2d'); var accent=(getComputedStyle(document.body).getPropertyValue('--accent')||'').trim()||'#fcd34d';
     var dpr=Math.min(window.devicePixelRatio||1,2), CH=270;
     function size(){ var w=cv.offsetWidth||640; cv.width=w*dpr; cv.height=CH*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
-    size(); window.addEventListener('resize',size);
+    size(); window.addEventListener('resize', size, PASSIVE);
     var rng=(function(){var s=84017;return function(){s=(s*1664525+1013904223)&0xffffffff;return (s>>>0)/0xffffffff;};})();
     var glyphs=[]; for(var i=0;i<28;i++) glyphs.push({gx:rng(),gy:rng(),k:Math.floor(rng()*4)});
     var motes=[]; for(var j=0;j<30;j++) motes.push({x:rng(),y:rng(),v:0.1+rng()*0.3,sw:rng()*6.28,r:0.5+rng()*1.4});
@@ -1001,7 +1076,7 @@
         ctx.fillStyle='#e7c873'; ctx.beginPath(); ctx.arc(mx,my,mo.r,0,6.283); ctx.fill(); }
       ctx.globalAlpha=1;
     }
-    function frame(){ if(!cv.isConnected) return; if(cv.offsetParent!==null){ t+=0.02; draw(); } _drag.excRaf=requestAnimationFrame(frame); }
+    function frame(){ if(!cv.isConnected) return; if(cv.offsetParent!==null){ t+=0.02; draw(); } _drag.excRaf=pdSchedule(cv, frame); }
     var dragging=false;
     function setFromEvent(e){ var rc=cv.getBoundingClientRect(); var w=rc.width, tx=w*0.08, tw=w*0.84;
       var x=clamp(e.clientX-rc.left-(tx+PAD*tw),0,(tw-2*PAD*tw)); var rr=x/((tw-2*PAD*tw)||1);
@@ -1009,14 +1084,14 @@
       _drag.excVal=val; var ve=document.getElementById('pd-exc-val'); if(ve) ve.textContent=val; }
     cv.addEventListener('pointerdown',function(e){ e.preventDefault(); dragging=true; try{cv.setPointerCapture(e.pointerId);}catch(_){} setFromEvent(e); });
     cv.addEventListener('pointermove',function(e){ if(dragging){ e.preventDefault(); setFromEvent(e); } });
-    cv.addEventListener('pointerup',function(){ dragging=false; });
+    pdOnUp(cv,function(){ dragging=false; });
     keyNav(cv, function(){ return _drag.excVal; }, function(v){ _drag.excVal=v; var ve=document.getElementById('pd-exc-val'); if(ve) ve.textContent=v; }, cfg.question);
     frame();
   }
 
   /* ── ERA ── (cinematic discovery timeline: scrub a glowing playhead, streaking stars) */
   function buildEra() {
-    var saved=loadGuess(), initVal=saved!==null?Number(saved):Math.round((cfg.min+cfg.max)/2);
+    var initVal=savedNum();
     _drag.eraVal=initVal;
     return '<div class="pd-era">'
       + '<canvas class="pd-era-cv" id="pd-era-cv" height="260"></canvas>'
@@ -1030,7 +1105,7 @@
     var ctx=cv.getContext('2d'); var accent=(getComputedStyle(document.body).getPropertyValue('--accent')||'').trim()||'#e879f9';
     var dpr=Math.min(window.devicePixelRatio||1,2), CH=260;
     function size(){ var w=cv.offsetWidth||640; cv.width=w*dpr; cv.height=CH*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
-    size(); window.addEventListener('resize',size);
+    size(); window.addEventListener('resize', size, PASSIVE);
     var rng=(function(){var s=550199;return function(){s=(s*1664525+1013904223)&0xffffffff;return (s>>>0)/0xffffffff;};})();
     var stars=[]; for(var i=0;i<90;i++) stars.push({x:rng(),y:rng(),z:0.3+rng()*0.7,r:rng()*1.4+0.3});
     function ratio(){ return clamp((_drag.eraVal-cfg.min)/((cfg.max-cfg.min)||1),0,1); }
@@ -1059,7 +1134,7 @@
       var pr=7+1.5*Math.sin(t*3); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(px,cy,pr,0,6.283); ctx.fill();
       ctx.strokeStyle=accent; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(px,cy,pr+5,0,6.283); ctx.stroke(); ctx.shadowBlur=0;
     }
-    function frame(){ if(!cv.isConnected) return; if(cv.offsetParent!==null){ t+=0.03; draw(); } _drag.eraRaf=requestAnimationFrame(frame); }
+    function frame(){ if(!cv.isConnected) return; if(cv.offsetParent!==null){ t+=0.03; draw(); } _drag.eraRaf=pdSchedule(cv, frame); }
     var dragging=false;
     function setFromEvent(e){ var rc=cv.getBoundingClientRect(); var w=rc.width;
       var x=clamp(e.clientX-rc.left-w*PAD,0,w*(1-2*PAD)); var rr=x/((w*(1-2*PAD))||1);
@@ -1067,14 +1142,14 @@
       _drag.eraVal=val; var ve=document.getElementById('pd-era-val'); if(ve) ve.textContent=val; }
     cv.addEventListener('pointerdown',function(e){ e.preventDefault(); dragging=true; try{cv.setPointerCapture(e.pointerId);}catch(_){} setFromEvent(e); });
     cv.addEventListener('pointermove',function(e){ if(dragging){ e.preventDefault(); setFromEvent(e); } });
-    cv.addEventListener('pointerup',function(){ dragging=false; });
+    pdOnUp(cv,function(){ dragging=false; });
     keyNav(cv, function(){ return _drag.eraVal; }, function(v){ _drag.eraVal=v; var ve=document.getElementById('pd-era-val'); if(ve) ve.textContent=v; }, cfg.question);
     frame();
   }
 
   /* shared cosmic widget shell + horizontal-drag wiring */
   function cosShell(id, hint) {
-    var s=loadGuess(), v=s!==null?Number(s):Math.round((cfg.min+cfg.max)/2);
+    var v=savedNum();
     _drag[id+'Val']=v;
     return '<div class="pd-cos"><canvas class="pd-cos-cv" id="pd-'+id+'-cv" height="270"></canvas>'
       + '<div class="pd-cos-readout"><span id="pd-'+id+'-val">'+v+'</span>'
@@ -1086,9 +1161,9 @@
     var cv=document.getElementById('pd-'+id+'-cv'); if(!cv) return;
     var ctx=cv.getContext('2d'), dpr=Math.min(window.devicePixelRatio||1,2), CH=270;
     function size(){ var w=cv.offsetWidth||640; cv.width=w*dpr; cv.height=CH*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
-    size(); window.addEventListener('resize',size);
+    size(); window.addEventListener('resize', size, PASSIVE);
     var t=0;
-    function frame(){ if(!cv.isConnected) return; if(cv.offsetParent!==null){ t+=0.02; drawFn(ctx, cv.width/dpr, cv.height/dpr, t); } _drag[id+'Raf']=requestAnimationFrame(frame); }
+    function frame(){ if(!cv.isConnected) return; if(cv.offsetParent!==null){ t+=0.02; drawFn(ctx, cv.width/dpr, cv.height/dpr, t); } _drag[id+'Raf']=pdSchedule(cv, frame); }
     /* relative drag: from where you grabbed, drag UP (or right) to increase,
        DOWN (or left) to decrease - feels like a camera zoom / scrub knob */
     var drag=false, sx=0, sy=0, sr=0;
@@ -1101,7 +1176,7 @@
     cv.addEventListener('pointerdown',function(e){ e.preventDefault(); drag=true; try{cv.setPointerCapture(e.pointerId);}catch(_){}
       sx=e.clientX; sy=e.clientY; sr=clamp((_drag[id+'Val']-cfg.min)/((cfg.max-cfg.min)||1),0,1); });
     cv.addEventListener('pointermove',function(e){ if(drag){ e.preventDefault(); setE(e); } });
-    cv.addEventListener('pointerup',function(){ drag=false; });
+    pdOnUp(cv,function(){ drag=false; });
     keyNav(cv, function(){ return _drag[id+'Val']; },
       function(v){ _drag[id+'Val']=v; var ve=document.getElementById('pd-'+id+'-val'); if(ve) ve.textContent=v; }, cfg.question);
     frame();
@@ -1300,7 +1375,7 @@
     var cv=document.getElementById('pd-wheel-cv'); if(!cv) return;
     var ctx=cv.getContext('2d'), accent=cosAccent('#f59e0b'), dpr=Math.min(window.devicePixelRatio||1,2), CH=270;
     function size(){ var w=cv.offsetWidth||640; cv.width=w*dpr; cv.height=CH*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
-    size(); window.addEventListener('resize',size); var t=0;
+    size(); window.addEventListener('resize', size, PASSIVE); var t=0;
     function draw(){
       var w=cv.width/dpr,h=cv.height/dpr,cx=w/2,cy=h*0.58,R=Math.min(w,h*1.1)*0.3,r=cosRatio('wheel');
       ctx.fillStyle='#08060f'; ctx.fillRect(0,0,w,h);
@@ -1316,7 +1391,7 @@
       var cg=ctx.createRadialGradient(cx,cy,0,cx,cy,R*0.4); cg.addColorStop(0,accent+'33'); cg.addColorStop(1,'rgba(0,0,0,0)');
       ctx.fillStyle=cg; ctx.beginPath(); ctx.arc(cx,cy,R*0.4,0,6.283); ctx.fill();
     }
-    function frame(){ if(!cv.isConnected) return; if(cv.offsetParent!==null){ t+=0.02; draw(); } _drag.wheelRaf=requestAnimationFrame(frame); }
+    function frame(){ if(!cv.isConnected) return; if(cv.offsetParent!==null){ t+=0.02; draw(); } _drag.wheelRaf=pdSchedule(cv, frame); }
     var drag=false;
     function setE(e){ var rc=cv.getBoundingClientRect(), cx=rc.left+rc.width/2, cy=rc.top+rc.height*0.58;
       var ft=Math.atan2(e.clientY-cy,e.clientX-cx)+Math.PI/2; if(ft<0)ft+=6.283;
@@ -1324,7 +1399,7 @@
       _drag.wheelVal=val; var ve=document.getElementById('pd-wheel-val'); if(ve) ve.textContent=val; }
     cv.addEventListener('pointerdown',function(e){ e.preventDefault(); drag=true; try{cv.setPointerCapture(e.pointerId);}catch(_){} setE(e); });
     cv.addEventListener('pointermove',function(e){ if(drag){ e.preventDefault(); setE(e); } });
-    cv.addEventListener('pointerup',function(){ drag=false; });
+    pdOnUp(cv,function(){ drag=false; });
     keyNav(cv, function(){ return _drag.wheelVal; }, function(v){ _drag.wheelVal=v; var ve=document.getElementById('pd-wheel-val'); if(ve) ve.textContent=v; }, cfg.question);
     frame();
   }
@@ -1397,7 +1472,7 @@
     else if (type==='mirror')   inner += buildMirror();
     else inner += buildSlider(); /* fallback */
 
-    inner += '<button class="predict-submit" id="pd-submit"'
+    inner += '<button type="button" class="predict-submit" id="pd-submit"'
       + (needsDisabled ? ' disabled' : '')
       + ' onclick="Prediction.submit()">Lock in my answer →</button>'
       + '</div>';
@@ -1492,7 +1567,30 @@
       + gapBlock
       + '</div>'
       + '<p class="pr-reaction">'+esc(reactionText(guess, cfg.correct))+'</p>'
-      + (fresh ? '<button class="pr-continue" onclick="Prediction.continueToLesson()">'+continueLabel+'</button>' : '');
+      + (fresh ? '<button type="button" class="pr-continue" onclick="Prediction.continueToLesson()">'+continueLabel+'</button>' : '');
+
+    if (fresh) {
+      announce('Your guess: ' + guess + (isNumeric && cfg.unit ? ' ' + cfg.unit : '') + '. The answer: '
+        + (cfg.correctLabel || String(cfg.correct)) + '. ' + (isMatch ? 'Correct. ' : '') + reactionText(guess, cfg.correct));
+      var cb = container.querySelector('.pr-continue');
+      if (cb) setTimeout(function(){ try { cb.focus({ preventScroll: true }); } catch(e) { try { cb.focus(); } catch(_){} } }, 60);
+    }
+  }
+
+  /* polite live region for screen-reader feedback (created lazily) */
+  var _live = null;
+  function announce(msg) {
+    if (!document.body) return;
+    if (!_live || !_live.isConnected) {
+      _live = document.createElement('div');
+      _live.className = 'pd-sr-only';
+      _live.setAttribute('role', 'status');
+      _live.setAttribute('aria-live', 'polite');
+      _live.setAttribute('aria-atomic', 'true');
+      document.body.appendChild(_live);
+    }
+    _live.textContent = '';
+    setTimeout(function(){ if (_live) _live.textContent = msg; }, 50);
   }
 
   /* ─────────────────────────────────────────────────────────────
@@ -1504,13 +1602,13 @@
     var seed = cfg.curiositySeed;
     c.innerHTML = '<div class="curiosity-seed">'
       + '<div class="cs-eyebrow">Before you go —</div>'
-      + '<div class="cs-question">'+esc(seed.question)+'</div>'
+      + '<div class="cs-question" dir="auto"'+(/[\u0600-\u06FF]/.test(seed.question||'')?' lang="ar"':'')+'>'+esc(seed.question)+'</div>'
       + '<div class="cs-choices">'
-      + '<button class="cs-btn" onclick="Prediction._sc(\''+esc(seed.nextUrl||'')+'\')">Yes, probably</button>'
-      + '<button class="cs-btn" onclick="Prediction._sc(\''+esc(seed.nextUrl||'')+'\')">Doubt it</button>'
-      + '<button class="cs-btn" onclick="Prediction._sc(\''+esc(seed.nextUrl||'')+'\')">No idea</button>'
+      + '<button type="button" class="cs-btn" data-url="'+escA(seed.nextUrl||'')+'" onclick="Prediction._sc(this.getAttribute(\'data-url\'))">Yes, probably</button>'
+      + '<button type="button" class="cs-btn" data-url="'+escA(seed.nextUrl||'')+'" onclick="Prediction._sc(this.getAttribute(\'data-url\'))">Doubt it</button>'
+      + '<button type="button" class="cs-btn" data-url="'+escA(seed.nextUrl||'')+'" onclick="Prediction._sc(this.getAttribute(\'data-url\'))">No idea</button>'
       + '</div>'
-      + (seed.nextUrl ? '<a href="'+esc(seed.nextUrl)+'" class="cs-next-link">Find out in the next lesson →</a>' : '')
+      + (seed.nextUrl ? '<a href="'+escA(seed.nextUrl)+'" class="cs-next-link">Find out in the next lesson →</a>' : '')
       + '</div>';
   }
 
@@ -1520,7 +1618,10 @@
   G.Prediction = {
 
     init: function(config) {
+      if (!config || typeof config !== 'object') { if (G.console) console.warn('[prediction.js] init: missing config'); return; }
       cfg = config;
+      cfg.min = Number(cfg.min); if (!isFinite(cfg.min)) cfg.min = 0;
+      cfg.max = Number(cfg.max); if (!isFinite(cfg.max)) cfg.max = 100;
       STORE_KEY = 'qn_pred_'+(cfg.lessonId||'default');
       injectCSS();
       buildSp();
@@ -1533,6 +1634,7 @@
     },
 
     submit: function() {
+      if (!cfg) return;
       var guess;
       var type = cfg.inputType || 'slider';
       if (type==='choice') {
@@ -1569,6 +1671,7 @@
       } else {
         var sl=document.getElementById('pd-slider'); if(!sl) return; guess=sl.value;
       }
+      if (guess == null || guess === 'undefined' || guess === 'NaN') return;
       saveGuess(guess);
       var sp=document.getElementById('sp'), s0=document.getElementById('s0');
       if(sp) sp.classList.remove('active');
@@ -1584,8 +1687,12 @@
       /* Hero canvas was initialised while s0 was hidden (getBoundingClientRect → 0×0).
          Reset the guard and re-run now that the canvas is visible. */
       var hc=document.getElementById('heroCanvas');
-      if(hc){ hc._hcInit=false; }
-      if(typeof initHeroCanvas==='function') setTimeout(initHeroCanvas,20);
+      /* Only re-run the 2D fallback when the WebGL hero (gpu.js) is not active on this canvas;
+         a canvas holding a WebGL context cannot hand out a 2D context. */
+      if(hc && !hc.__gpuHandle){
+        hc._hcInit=false;
+        if(typeof initHeroCanvas==='function') setTimeout(initHeroCanvas,20);
+      }
       window.scrollTo(0,0);
     },
 
@@ -1616,8 +1723,9 @@
 
     /* Choice */
     _pc: function(el) {
-      document.querySelectorAll('.predict-choice').forEach(function(b){ b.classList.remove('selected'); });
-      el.classList.add('selected');
+      var all=document.querySelectorAll('.predict-choice');
+      for(var i=0;i<all.length;i++){ all[i].classList.remove('selected'); all[i].setAttribute('aria-pressed','false'); }
+      el.classList.add('selected'); el.setAttribute('aria-pressed','true');
       var s=document.getElementById('pd-submit'); if(s) s.disabled=false;
     },
 
@@ -1647,10 +1755,13 @@
 
     /* Magnitude */
     _mag: function(el) {
-      document.querySelectorAll('.pd-mag-item').forEach(function(m){ m.classList.remove('sel'); });
-      el.classList.add('sel');
+      var all=document.querySelectorAll('.pd-mag-item');
+      for(var i=0;i<all.length;i++){ all[i].classList.remove('sel'); all[i].setAttribute('aria-pressed','false'); }
+      el.classList.add('sel'); el.setAttribute('aria-pressed','true');
       var s=document.getElementById('pd-submit'); if(s) s.disabled=false;
     },
+    /* magnitude keyboard activate */
+    _mk: function(e, el) { if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){ e.preventDefault(); this._mag(el); } },
 
     /* Binary chain */
     _bc: function(yes) {
@@ -1686,25 +1797,28 @@
         if(nextStep) nextStep.classList.add('active');
         if(nextQ) nextQ.textContent='Is it more than '+nextPivot+(cfg.unit||'')+'?';
         if(nextBtns) nextBtns.innerHTML=
-          '<button class="pd-bc-btn" onclick="Prediction._bc(true)">Yes</button>'
-          +'<button class="pd-bc-btn" onclick="Prediction._bc(false)">No</button>';
+          '<button type="button" class="pd-bc-btn" onclick="Prediction._bc(true)">Yes</button>'
+          +'<button type="button" class="pd-bc-btn" onclick="Prediction._bc(false)">No</button>';
+        /* the focused button was just replaced - keep keyboard focus in the flow */
+        if(nextBtns){ var nb=nextBtns.querySelector('button'); if(nb){ try{ nb.focus({preventScroll:true}); }catch(e){ nb.focus(); } } }
       } else {
         /* done */
         var mid=Math.round((state.lo+state.hi)/2);
         _drag.bcVal=mid;
         var commit=document.getElementById('pd-bc-commit');
         if(commit) commit.innerHTML='Your prediction<b>'+mid+(cfg.unit||'')+'</b>';
-        var sub=document.getElementById('pd-submit'); if(sub) sub.disabled=false;
+        var sub=document.getElementById('pd-submit'); if(sub){ sub.disabled=false; try{ sub.focus({preventScroll:true}); }catch(e){} }
       }
     },
 
     /* Card flip */
     _card: function(idx) {
       var cards=document.querySelectorAll('.pd-card');
-      cards.forEach(function(c,i){
+      Array.prototype.forEach.call(cards, function(c,i){
         c.classList.remove('sel','faded');
         if(i===idx){ c.classList.add('flip','sel'); }
         else { c.classList.add('faded'); }
+        c.setAttribute('aria-pressed', i===idx ? 'true' : 'false');
       });
       var s=document.getElementById('pd-submit'); if(s) s.disabled=false;
     },

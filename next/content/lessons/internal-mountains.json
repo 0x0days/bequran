@@ -1,0 +1,169 @@
+{
+  "id": "internal-mountains",
+  "eyebrow": "Quranic Numerics · Geology",
+  "title": "400 miles beneath your feet, there are mountains taller than Everest. The Quran said they were <em>inside</em> the Earth using a word that means exactly that.",
+  "subtitle": "For most of history, people assumed Quranic mountains meant surface mountains the kind you can see. But the Arabic word chosen is <strong lang=\"ar\" dir=\"rtl\">فِي</strong> (fee), meaning <strong>inside</strong>. In 1994, seismic wave scanning revealed a massive mountain range buried 410 miles inside Earth's mantle up to 7 times taller than Everest.",
+  "verses": [
+    {
+      "ref": "21:31",
+      "surah": "Al-Anbiya",
+      "ar": "وَجَعَلْنَا <mark>فِي</mark> الْأَرْضِ رَوَاسِيَ أَن تَمِيدَ بِهِمْ",
+      "en": "And We placed <mark>inside</mark> the Earth firm mountains, lest it sway with them."
+    }
+  ],
+  "claim": {
+    "label": "Depth → Peak Height",
+    "html": "<strong>410</strong> miles inside Earth → <strong>40</strong> miles tall (7× Everest). Quran stated <strong>1,400</strong> years before discovery; science confirmed in <strong>1994</strong>."
+  },
+  "questions": [
+    {
+      "prompt": "The Arabic word <span lang=\"ar\" dir=\"rtl\">فِي</span> (fee) in verse 21:31 means…",
+      "hint": "Arabic has two prepositions for location. Which one does the Quran choose for Earth's mountains?",
+      "options": [
+        {
+          "text": "On top of the surface",
+          "sub": "The word <span lang=\"ar\" dir=\"rtl\">عَلَى</span> (aala) would be used for this meaning"
+        },
+        {
+          "text": "Inside / within the Earth",
+          "sub": "<span lang=\"ar\" dir=\"rtl\">فِي</span> is the standard Arabic preposition for \"inside\" or \"within\"",
+          "correct": true
+        },
+        {
+          "text": "Beneath the ocean floor",
+          "sub": "A more specific phrase would be required for this location"
+        }
+      ],
+      "explain": "فِي (fee) = inside. The Quran chose this word precisely and 1,400 years later, geologists found mountains inside the earth at exactly 400+ miles depth."
+    },
+    {
+      "prompt": "The Quran says these internal mountains prevent Earth from \"swaying.\" What do modern geologists say they actually do?",
+      "options": [
+        {
+          "text": "Generate earthquakes on the surface",
+          "sub": "Earthquakes are caused by tectonic plate movement, not the deep mantle range"
+        },
+        {
+          "text": "Anchor and slow the ductile layer above stabilizing the mantle",
+          "sub": "The 410-mile boundary anchors mantle flow and prevents large-scale convective instability",
+          "correct": true
+        },
+        {
+          "text": "Generate Earth's magnetic field",
+          "sub": "The magnetic field is produced by the liquid outer core, ~1,800 miles deep"
+        }
+      ],
+      "explain": "They anchor the ductile layer above the Quran's \"lest it sways\" maps precisely to this stabilizing function discovered by modern geoscience."
+    }
+  ],
+  "lab": {
+    "kind": "scale",
+    "prompt": "Scientists use seismic waves to see inside Earth the same way doctors use ultrasound. Press Scan Earth to find the hidden mountains.",
+    "params": {
+      "unit": "miles",
+      "log": false,
+      "items": [
+        {
+          "label": "Mt. Everest (Surface)",
+          "value": 5.5,
+          "color": "#94a3b8"
+        },
+        {
+          "label": "Internal mountain peak height (~40 mi)",
+          "value": 40,
+          "color": "#f59e0b"
+        },
+        {
+          "label": "Depth of mountain range",
+          "value": 410,
+          "color": "#a78bfa"
+        }
+      ],
+      "marker": {
+        "value": 410,
+        "label": "410 mi depth of mountain range"
+      }
+    },
+    "result": {
+      "title": "7× Taller than Everest",
+      "html": "These internal mountains are up to <strong>7× taller than Everest</strong> yet nobody knew they existed until seismic scanning technology was developed. The Quran named them 1,400 years earlier."
+    }
+  },
+  "verdict": {
+    "title": "The Quran used the word <em>inside</em> 1,400 years before scientists found what was inside.",
+    "stats": [
+      {
+        "value": 1400,
+        "label": "years before discovery"
+      },
+      {
+        "value": 410,
+        "label": "miles depth confirmed"
+      }
+    ],
+    "table": {
+      "head": [
+        "Finding",
+        "Quran (7th c.)",
+        "Science (1994)"
+      ],
+      "rows": [
+        [
+          "Mountains inside Earth",
+          "✓ <span lang=\"ar\" dir=\"rtl\">فِي الْأَرْضِ</span>",
+          "✓ Confirmed"
+        ],
+        [
+          "Depth (~400 mi)",
+          "—",
+          "410 mi"
+        ],
+        [
+          "Stabilizing function",
+          "✓ \"lest it sways\"",
+          "✓ Anchors mantle"
+        ],
+        [
+          "Taller than Everest",
+          "—",
+          "Up to 7×"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "\"And We placed inside the Earth firm mountains, lest it sway with them.\" Quran 21:31",
+      "html": "One word. One preposition. One claim that every geologist in the 7th century would have called impossible and that seismology in 1994 confirmed in full."
+    }
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "Word choice matters.",
+      "html": "The Quran did not say mountains <em>on</em> the Earth (<span lang=\"ar\" dir=\"rtl\">عَلَى</span>) it said mountains <em lang=\"ar\" dir=\"rtl\">فِي</em> (inside). That single preposition distinguishes a folk observation from a precise geological claim made 14 centuries before it could be verified."
+    },
+    {
+      "kind": "note",
+      "title": "Function confirmed.",
+      "html": "The Quran's phrase <em>\"lest it sways\"</em> directly maps to the modern discovery that the 410-mile boundary zone anchors the viscous upper mantle, preventing large-scale convective instability a stabilizing role invisible from the surface."
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Find 21:31 \"We placed INSIDE (فِي) the Earth firm mountains.\" Not \"on\" inside.",
+    "groups": [
+      {
+        "id": "inside",
+        "label": "Inside the Earth",
+        "arabic": "رَوَاسِيَ",
+        "color": "#f472b6",
+        "occurrences": [
+          [
+            21,
+            31
+          ]
+        ]
+      }
+    ]
+  }
+}

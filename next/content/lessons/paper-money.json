@@ -1,0 +1,167 @@
+{
+  "id": "paper-money",
+  "eyebrow": "Quran 18:19 · Surah Al-Kahf · 610 CE",
+  "title": "A 1,400-year-old verse casually mentions a monetary concept the entire world had yet to adopt.",
+  "verses": [
+    {
+      "ref": "18:19",
+      "surah": "Al-Kahf",
+      "ar": "فَابْعَثُوا أَحَدَكُمْ <mark>بِوَرِقِكُمْ هَٰذِهِ</mark> إِلَى الْمَدِينَةِ فَلْيَنْظُرْ أَيُّهَا أَزْكَىٰ طَعَامًا",
+      "en": "\"Send one of you to the city with <strong>this paper money of yours</strong>, and let him see which food is most suitable and bring you provision from it.\""
+    }
+  ],
+  "claim": {
+    "label": "Why this single word is extraordinary",
+    "html": "The Arabic word <strong lang=\"ar\" dir=\"rtl\">وَرِقِكُمْ</strong> (warikukum) comes from the root <strong lang=\"ar\" dir=\"rtl\">وَرَق</strong> (waraq) - meaning <em>paper, leaf, sheet</em>. It is the same root used in Arabic today: <span lang=\"ar\" dir=\"rtl\">ورقة</span> means \"a piece of paper.\"<br><br>The Quran does not say <span lang=\"ar\" dir=\"rtl\">فضة</span> (silver) or <span lang=\"ar\" dir=\"rtl\">دينار</span> (gold coin). It says <strong>paper money</strong> - as if the characters already know exactly what it is. This detail is narrated without explanation, without introduction. It is taken for granted as ordinary.<br><br><strong>Historians record the first documented paper currency - the Chinese Jiaozi - as appearing in the 11th century CE, roughly 400 years after this verse was revealed.</strong> Yet the Quran spoke of it as a known reality."
+  },
+  "questions": [
+    {
+      "prompt": "In 7th-century Arabia, every merchant paid with metal coins. What is the precise Arabic word the Quran uses in 18:19 for the means of payment - and what does it mean?",
+      "options": [
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">فِضَّة</span> (fiḍḍa) - silver, the most common medium of exchange in 7th-century Arabia and the surrounding world"
+        },
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">دِينَار</span> (dīnār) - the gold coin used across Arabia, Persia, and Byzantium; the universal trading currency of the era"
+        },
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">وَرِق · بِوَرِقِكُمْ هَٰذِهِ</span>",
+          "sub": "Root: <span lang=\"ar\" dir=\"rtl\">و-ر-ق</span> · Arabic lexicon: paper, leaf, sheet. Wariq - the word the Quran uses. Not a coin word. Not a metal word. Its root literally means paper or leaf - the same root as <span lang=\"ar\" dir=\"rtl\">ورقة</span> (a piece of paper) in modern Arabic. No 7th-century merchant would use this word for a transaction. It simply was not in the monetary vocabulary of the time.",
+          "correct": true
+        }
+      ],
+      "explain": "The Arabic root و-ر-ق (W-R-Q) means paper or leaf. The word ورقة (waraqa) is the standard modern Arabic word for a piece of paper. The Quran uses this root in 18:19 not the word for silver (فضة) or gold (ذهب)."
+    },
+    {
+      "prompt": "The Quran mentions paper money as if already known. Historians record the Jiaozi as the first documented paper currency. What does this gap tell us?",
+      "options": [
+        {
+          "text": "The Quran borrowed the concept from China - Arab traders had long-distance trade routes that may have introduced the idea"
+        },
+        {
+          "text": "It was a coincidence - wariq could simply mean silver coins, and scholars misread the translation"
+        },
+        {
+          "text": "The Quran refers to paper money as an already-known reality 400 years before the world's first documented example - indicating knowledge that could not have come from 7th-century Arabia's economic environment",
+          "sub": "<span lang=\"ar\" dir=\"rtl\">وَرَق</span> = paper in every Arabic dictionary · not a variant word for silver or coin",
+          "correct": true
+        }
+      ],
+      "explain": "The Jiaozi appeared in Chengdu, China around the 11th century CE approximately 400 years after the Quran used the word \"paper money\" in Surah Al-Kahf. No paper money existed anywhere in Arabia in 610 CE."
+    },
+    {
+      "prompt": "The Bible's Book of Chronicles (1 Chr 29:7) says King David collected \"10,000 gold darics\" for Solomon's temple. Why is this significant when compared to the Quran's reference to paper money?",
+      "options": [
+        {
+          "text": "Both books made the same kind of error - using monetary terms from their own era carelessly, proving both are human compositions"
+        },
+        {
+          "text": "The Bible's anachronism proves its authors had historical knowledge gaps, but the Quran's paper money reference was just a lucky guess"
+        },
+        {
+          "text": "The Bible's error shows a human pattern: authors accidentally insert the currency of their own time into past events. The Quran does the opposite - it inserts a monetary concept 400 years ahead of its own time, something no human author would do. One shows human limitation. The other shows knowledge beyond the era.",
+          "sub": "1 Chronicles 29:7 · daric anachronism · documented by historians",
+          "correct": true
+        }
+      ],
+      "explain": "The Quran describes people from before the 7th century carrying paper money a technology that did not exist in 7th-century Arabia. The specific word وَرِق (paper) was chosen, not any Arabic word for coins or metal currency."
+    }
+  ],
+  "lab": {
+    "kind": "timeline",
+    "prompt": "The Quran mentions paper money as if already known. Historians record the Jiaozi as the first documented paper currency. What does this gap tell us?",
+    "caption": "The Jiaozi · First Documented Paper Money in History",
+    "params": {
+      "unit": "CE",
+      "events": [
+        {
+          "year": 610,
+          "label": "Quran speaks of it as a known, ordinary reality",
+          "side": "quran"
+        },
+        {
+          "year": 1000,
+          "label": "World first documents it · Song Dynasty · China",
+          "side": "science"
+        }
+      ]
+    },
+    "result": {
+      "title": "▼ 400 years of silence ▼",
+      "html": "<strong>Jiaozi banknote · Song Dynasty China (960–1279 CE).</strong> Numismatists regard this as the first documented paper currency in history - emerging from Chengdu, Sichuan. It postdates the Quranic verse by approximately 400 years."
+    }
+  },
+  "verdict": {
+    "title": "Years the Quran preceded the world's first documented paper money",
+    "html": "Revealed in 610 CE, the Quran narrates the story of the People of the Cave (Surah Al-Kahf 18:19). When they wake and send someone to buy food, they say <strong>\"take this paper money of yours\"</strong> - using the Arabic word <span lang=\"ar\" dir=\"rtl\">وَرِق</span> (wariq), rooted in <span lang=\"ar\" dir=\"rtl\">وَرَق</span> meaning paper. The same root is used in modern Arabic for \"a sheet of paper\" today.<br><br>This matters because historians regard the Chinese Jiaozi (Song Dynasty, ~11th century CE) as the first documented paper currency in history - emerging roughly <strong>400 years after this verse</strong>. The concept of paper as money was unimaginable to any merchant, scholar, or ruler in 7th-century Arabia. There was no model to copy, no trade route that carried the idea, no precedent anywhere in the known world.<br><br>Compare this with the Bible's Book of Chronicles (1 Chr 29:7), which attributes gold darics to King David - a coin that did not exist until 400 years after David's era. Human authors unconsciously insert the currency of their own time. The Quran does the opposite: it inserts a monetary concept its own era had never seen. <strong>Not an error of time. A window into knowledge that transcends it.</strong>",
+    "stats": [
+      {
+        "value": 400,
+        "label": "Years the Quran preceded the world's first documented paper money"
+      },
+      {
+        "value": 1000,
+        "suffix": " CE",
+        "label": "CE - Jiaozi, first documented paper currency"
+      }
+    ],
+    "table": {
+      "head": [
+        "Human authors (Bible)",
+        "The Quran"
+      ],
+      "rows": [
+        [
+          "Insert currency of <em>their own era</em> into past events → anachronism (darics in David's time)",
+          "Mentions a concept <em>400 years ahead</em> of its time, casually, without explanation → precision beyond the era"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "The pattern that separates human writing from divine",
+      "html": "Human authors (Bible) insert currency of their own era into past events. The Quran mentions a concept 400 years ahead of its time, casually, without explanation."
+    }
+  },
+  "extras": [
+    {
+      "kind": "image",
+      "src": "pics/paper-money.webp",
+      "alt": "Ancient Chinese Jiaozi banknote from the Song Dynasty",
+      "caption": "Jiaozi banknote · Song Dynasty China (960–1279 CE). Numismatists regard this as the first documented paper currency in history - emerging from Chengdu, Sichuan. It postdates the Quranic verse by approximately 400 years."
+    },
+    {
+      "kind": "note",
+      "title": "Currency words in 7th-century Arabic",
+      "html": "<span lang=\"ar\" dir=\"rtl\">فِضَّة</span> silver · <span lang=\"ar\" dir=\"rtl\">دِينَار</span> gold coin · <span lang=\"ar\" dir=\"rtl\">وَرِق</span> Quran 18:19"
+    },
+    {
+      "kind": "note",
+      "title": "The Biblical daric problem",
+      "html": "The daric was a gold coin first minted under <strong>King Darius I of Persia</strong>, who reigned from 522–486 BCE. Yet 1 Chronicles attributes it to <strong>King David</strong>, who lived approximately <strong>400–500 years earlier</strong>. Historians call this an anachronism - the author used the currency of their own era to describe events from a distant past."
+    },
+    {
+      "kind": "note",
+      "title": "Wikipedia · Jiaozi (currency)",
+      "html": "\"Jiaozi was a form of promissory banknote which appeared around the 11th century in the Sichuan capital of Chengdu, China. Numismatists regard it as the first paper money in history, a development of the Chinese Song Dynasty (960–1279 CE).\""
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Find 18:19 بِوَرِقِكُمْ \"with this paper of yours.\" Root وَرَق = paper. First paper money appeared ~400 years after this verse.",
+    "groups": [
+      {
+        "id": "wariq",
+        "label": "Paper (wariq) not silver, not coin",
+        "arabic": "بِوَرِقِكُمْ",
+        "color": "#67e8f9",
+        "occurrences": [
+          [
+            18,
+            19
+          ]
+        ]
+      }
+    ]
+  }
+}

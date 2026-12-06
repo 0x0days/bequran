@@ -1,0 +1,152 @@
+{
+  "id": "haman",
+  "title": "Haman in Egypt",
+  "verses": [
+    {
+      "ref": "28:38",
+      "surah": "Al-Qasas",
+      "ar": "وَقَالَ فِرْعَوْنُ يَا هَامَانُ ابْنِ لِي صَرْحًا لَعَلِّي أَبْلُغُ الْأَسْبَابَ",
+      "en": "\"And Pharaoh said: 'O Haman, build me a tower that I may reach the pathways.'\""
+    }
+  ],
+  "claim": {
+    "label": "The Supposed Error",
+    "html": "Haman appears in the <em>Bible's Book of Esther</em> as an official in the court of the Persian King Ahasuerus centuries after Moses and thousands of miles from Egypt. Skeptics argued the Quran's author copied the name but placed Haman in completely the wrong time and country.<br><br>Then Egyptologists deciphered the hieroglyphs. They found <strong>the name Haman</strong> in ancient Egyptian inscriptions alongside his exact job title. The Quran was not wrong. The Bible placed Haman in Persia. The Quran placed him in Egypt. Only one was confirmed by archaeology."
+  },
+  "questions": [
+    {
+      "prompt": "In the Bible, who is Haman and where does he live?",
+      "options": [
+        {
+          "text": "An Egyptian official who served under Pharaoh during the time of Moses"
+        },
+        {
+          "text": "An official in the court of King Ahasuerus of Persia many centuries after Moses, in a completely different country",
+          "sub": "Book of Esther · Persian Empire. The Bible's Haman is an Agagite nobleman in Persia. The Quran's Haman is in Egypt, contemporary with Moses. Two different eras, two different countries.",
+          "correct": true
+        },
+        {
+          "text": "A Babylonian king who ruled Egypt after defeating Pharaoh"
+        }
+      ],
+      "explain": "In the Bible, Haman is a Persian official in the Book of Esther far removed from Moses in time and place. The Quran places Haman in Egypt alongside Pharaoh and Moses. Two completely different figures with the same name or one is wrong."
+    },
+    {
+      "prompt": "What did Egyptologists discover in ancient hieroglyphic inscriptions about a person named Haman?",
+      "options": [
+        {
+          "text": "A Persian nobleman serving the King of Persia confirming the Bible's account"
+        },
+        {
+          "text": "An Egyptian scribe responsible for writing royal decrees for Pharaoh"
+        },
+        {
+          "text": "An Egyptian official with the title \"Overseer of the stone-quarry workers\" exactly matching the Quran's claim that Haman was in Egypt and ordered to construct a building",
+          "sub": "Rienisch · Miramar · New Kingdom Egypt",
+          "correct": true
+        }
+      ],
+      "explain": "Egyptologist Leo Rienisch found \"Haman\" in hieroglyphic steles with the title \"Vorsteher der Steinbrucharbeiter\" Overseer of the stone-quarry workers. An Egyptian construction official, exactly as the Quran described."
+    },
+    {
+      "prompt": "The Quran says Pharaoh told Haman: \"Bake clay and build me a tower.\" What does Haman's Egyptian title reveal about this command?",
+      "options": [
+        {
+          "text": "Nothing Haman's Egyptian title had nothing to do with construction, so it is a coincidence of names"
+        },
+        {
+          "text": "Perfect alignment \"Overseer of the stone-quarry workers\" is a construction foreman. The Quran's order to build a tower is exactly the kind of command this official would receive",
+          "sub": "<span lang=\"ar\" dir=\"rtl\">فَأَوْقِدْ لِي يَا هَامَانُ عَلَى الطِّينِ فَاجْعَلْ لِي صَرْحًا</span> 28:38 · Surah Al-Qasas \"…light me a fire to bake clay and build me a rise high enough…\"",
+          "correct": true
+        },
+        {
+          "text": "A contradiction stone-quarry workers would not use clay bricks, proving the Quran got the details wrong"
+        }
+      ],
+      "explain": "The Quran says Pharaoh commanded Haman to bake clay and build a tower. Haman's Egyptian title is \"Overseer of stone-quarry workers\" a construction manager. This is the exact job that would receive such a command. The name, the country, the job all match."
+    }
+  ],
+  "lab": {
+    "kind": "facts",
+    "prompt": "What did Egyptologists discover in ancient hieroglyphic inscriptions about a person named Haman?",
+    "caption": "Bible (Persia) vs Quran + Egyptology (Egypt)",
+    "params": {
+      "items": [
+        {
+          "label": "Bible · Book of Esther",
+          "value": "Haman in Persia · centuries after Moses",
+          "html": "King Ahasuerus · Persian Empire"
+        },
+        {
+          "label": "Quran + Egyptology",
+          "value": "Haman in Egypt · contemporary of Moses",
+          "html": "\"Overseer of stone-quarry workers\" · Rienisch · New Kingdom hieroglyphs"
+        }
+      ]
+    },
+    "result": {
+      "title": "Two sources. Two countries. Two eras.",
+      "html": "The Bible says Haman was in Persia. The Quran says Egypt. Archaeology confirmed Egypt."
+    }
+  },
+  "verdict": {
+    "title": "Years ago the Quran named Haman in Egypt",
+    "html": "The name Haman appears in the Bible but placed in Persia, centuries after Moses. Skeptics said whoever wrote the Quran copied this name and made a mistake, putting Haman in Egypt during Moses's lifetime.<br><br>Then Egyptologists deciphered ancient hieroglyphic steles and found <strong>the name Haman</strong> in New Kingdom Egypt with the title <em>\"Overseer of the stone-quarry workers\"</em> a construction supervisor, exactly consistent with Pharaoh ordering him to build a tower. This is published in \"Die aegyptischen Denkmaeler in Miramar\" by the German Egyptologist Leo Rienisch.",
+    "stats": [
+      {
+        "value": 1400,
+        "label": "Years ago the Quran named Haman in Egypt"
+      },
+      {
+        "value": 3300,
+        "label": "Years New Kingdom Egypt when Haman lived"
+      },
+      {
+        "value": 1,
+        "label": "Name found confirmed by Egyptology"
+      }
+    ],
+    "takeaway": {
+      "title": "Summary and recap.",
+      "html": "Two sources. Two countries. Two eras. The Bible says Haman was in Persia. The Quran says Egypt. Archaeology confirmed Egypt. An illiterate man in 7th-century Arabia could not have known this from the Bible and could not have guessed it."
+    }
+  },
+  "extras": [
+    {
+      "kind": "image",
+      "src": "pics/4.haman.webp",
+      "alt": "Hieroglyphic inscriptions containing Haman's name, with red box highlighting",
+      "caption": "<strong>Hieroglyphic stele panels B & A</strong> Egyptologists identified the name \"Haman\" in these columns. The red box marks the specific hieroglyphic sequence spelling his name and title."
+    },
+    {
+      "kind": "image",
+      "src": "pics/haman1.webp",
+      "alt": "German Egyptologist Rienisch's annotation of Haman's title",
+      "caption": "<strong>Leo Rienisch, \"Die aegyptischen Denkmaeler in Miramar\"</strong> The annotation reads: <em>\"Vorsteher der Steinbrucharbeiter\"</em> Overseer of the stone-quarry workers. Published scholarly record of the discovery."
+    },
+    {
+      "kind": "note",
+      "title": "Leo Rienisch · \"Die aegyptischen Denkmaeler in Miramar\" (Egyptian Monuments in Miramar)",
+      "html": "\"Name und Titel: … Anmerkung: Vorsteher der Steinbrucharbeiter\" Translation of hieroglyphs from stele panels, identifying the official named Haman as Overseer of the stone-quarry workers. New Kingdom period."
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Find 28:38 Pharaoh says \"O Haman, build me a tower.\" Hieroglyphics confirmed this name in Egyptian construction records.",
+    "groups": [
+      {
+        "id": "haman",
+        "label": "Haman Egyptian construction overseer",
+        "arabic": "هَامَانُ",
+        "color": "#4ade80",
+        "occurrences": [
+          [
+            28,
+            38
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "id": "mountains",
+  "eyebrow": "Quranic Numerics · Mountains as Pegs",
+  "title": "The Quran called mountains \"pegs\" a word implying deep underground roots 1,400 years before geologists discovered that mountains extend hundreds of kilometres below ground.",
+  "subtitle": "A peg is an anchor: a small visible tip above ground and a much longer shaft driven deep below. The Quran chose this exact word for mountains. Geologists in 2010 confirmed that the Indian plate was forced 250 km down into the mantle beneath the Himalayas roots more than 28 times deeper than Everest is tall. The word <span lang=\"ar\" dir=\"rtl\">أوتادًا</span> captures this structure precisely.",
+  "verses": [
+    {
+      "ref": "78:6–7",
+      "surah": "An-Naba'",
+      "ar": "أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا ۝ وَالْجِبَالَ <mark>أَوْتَادًا</mark>",
+      "en": "\"Have We not made the Earth a resting place, and the mountains as <mark>pegs?</mark>\""
+    }
+  ],
+  "claim": {
+    "label": "Pegs = deep roots",
+    "html": "<span lang=\"ar\" dir=\"rtl\">أَوْتَادًا</span> (awtādān pegs / stakes driven into the ground) = <strong>250</strong> km deep Himalayan mountain roots (2010 study)"
+  },
+  "questions": [
+    {
+      "prompt": "The Arabic word <span lang=\"ar\" dir=\"rtl\">أَوْتَادًا</span> (awtādān) means pegs or stakes. When you drive a tent peg into the ground, where is most of its length?",
+      "hint": "See how the peg analogy changes our picture of what a mountain is.",
+      "options": [
+        {
+          "text": "Visible above the surface",
+          "sub": "The peg's main structure is the part you can see"
+        },
+        {
+          "text": "Driven below the surface",
+          "sub": "Most of a peg's length is underground that's what anchors it",
+          "correct": true
+        },
+        {
+          "text": "Evenly split above and below",
+          "sub": "Half above ground, half below balanced for stability"
+        }
+      ],
+      "explain": "A peg's primary function is its underground length that's what provides the grip. The Quran chose this word precisely because mountains also have most of their mass hidden below the surface."
+    },
+    {
+      "prompt": "Why do mountains have such deep roots? What geological process creates them?",
+      "options": [
+        {
+          "text": "Underground rivers carve cavities that mountains sink into",
+          "sub": "Erosion creates hollow spaces below mountain bases"
+        },
+        {
+          "text": "The mountain's mass depresses the crust into the mantle below",
+          "sub": "Heavy crust sinks into the denser, softer mantle like an iceberg floating, most of the mass is submerged",
+          "correct": true
+        },
+        {
+          "text": "Volcanic pipes bring molten rock up, forming pillars below",
+          "sub": "Magma channels harden into deep columns under mountain bases"
+        }
+      ],
+      "explain": "This principle is called isostasy heavier crust sinks deeper into the mantle, like an iceberg mostly submerged. The heavier the mountain, the deeper its root must be to stay in equilibrium."
+    }
+  ],
+  "lab": {
+    "kind": "layers",
+    "prompt": "Mount Everest stands 8.8 km above sea level. Watch how deep its root goes.",
+    "params": {
+      "direction": "down",
+      "layers": [
+        {
+          "label": "Above surface",
+          "value": "8.8 km",
+          "html": "Mount Everest's height above sea level.",
+          "color": "#94a3b8"
+        },
+        {
+          "label": "Root below surface",
+          "value": "250 km",
+          "html": "≈ 28× deeper than Everest is tall.",
+          "color": "#67e8f9"
+        }
+      ]
+    },
+    "result": {
+      "title": "8.8 km above · 250 km root · 28× deeper than it is tall",
+      "html": "Live Science (2010): \"The larger Asian plate forced the Indian plate deep into the mantle sinking it at least <strong>155 miles (250 km) down under the surface.</strong>\" This is exactly what a peg looks like a small tip visible, the structure driven deep below."
+    }
+  },
+  "verdict": {
+    "title": "Mountains extend up to 250 km below the surface exactly like pegs. The Quran used that word 1,400 years before geologists had instruments to verify it.",
+    "stats": [
+      {
+        "value": 250,
+        "label": "km depth of Himalayan mountain roots"
+      },
+      {
+        "value": 1400,
+        "label": "years before the discovery"
+      }
+    ],
+    "table": {
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Quranic word for mountains in 78:7",
+          "<span lang=\"ar\" dir=\"rtl\">أَوْتَادًا</span>"
+        ],
+        [
+          "Translation of <span lang=\"ar\" dir=\"rtl\">أوتادًا</span>",
+          "Pegs / stakes"
+        ],
+        [
+          "Mount Everest height above sea level",
+          "8.8 km"
+        ],
+        [
+          "Himalayan root depth (journal Geology, 2010)",
+          "<strong>250 km</strong>"
+        ],
+        [
+          "Ratio: root depth to mountain height",
+          "≈ 28×"
+        ],
+        [
+          "Mechanism",
+          "Isostasy (crust floating on mantle)"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "\"And the mountains as pegs\" the single most accurate description of mountain structure in any 7th-century text.",
+      "html": "A tent peg is mostly underground. A mountain's root can be 28 times deeper than its visible height. No ancient geographer, cartographer, or natural philosopher described mountains this way because they had no way to know."
+    }
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "The precision of the word:",
+      "html": "Arabic has many words for mountain. The Quran specifically chose <span lang=\"ar\" dir=\"rtl\">أوتاد</span> pegs. This word is only accurate if mountains have a large hidden structure below the surface, which was completely unknown in the 7th century. Seismology and the theory of isostasy only emerged in the 20th century."
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Find 78:6–7 \"the mountains as pegs (أَوْتَادًا).\" Geology confirmed mountains have deep roots like pegs.",
+    "groups": [
+      {
+        "id": "pegs",
+        "label": "Mountains as pegs",
+        "arabic": "أَوْتَادًا",
+        "color": "#34d399",
+        "occurrences": [
+          [
+            78,
+            6
+          ],
+          [
+            78,
+            7
+          ]
+        ]
+      }
+    ]
+  }
+}

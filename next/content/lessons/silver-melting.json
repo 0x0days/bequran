@@ -1,0 +1,186 @@
+{
+  "id": "silver-melting",
+  "eyebrow": "Quranic Numerics · Silver Melting Point",
+  "title": "Silver melts at 961.78°C. The Quran provides both 961 and 962 as verse gaps between its silver passages trapping the melting point between them.",
+  "subtitle": "From the Quran's first mention of gold and silver (3:14) to the second (9:34) is exactly 961 verses. From that same start to the very next verse where those metals are heated in fire (9:35) is exactly 962 verses. Silver's melting point is 961.78°C precisely between these two consecutive counts.",
+  "claim": {
+    "label": "The bracket",
+    "html": "961 (Path A) &lt; 961.78°C (silver melting point) &lt; 962 (Path B)"
+  },
+  "questions": [
+    {
+      "prompt": "Gold and silver appear together in the Quran for the first time in one specific verse. Which verse is this anchor?",
+      "options": [
+        {
+          "text": "2:186",
+          "sub": "A verse about supplication"
+        },
+        {
+          "text": "3:14",
+          "sub": "\"Beautified for people is love of… gold and silver\"",
+          "correct": true
+        },
+        {
+          "text": "9:34",
+          "sub": "About hoarding gold and silver"
+        }
+      ],
+      "explain": "3:14 \"Beautified for people is the love of what they desire: of women, offspring, and heaped-up sums of gold and silver.\" This verse becomes the starting anchor for two verse-counting paths."
+    },
+    {
+      "prompt": "Path A spans 961 exclusive verses from 3:14 to 9:34. That number matches a physical property of a metal. What melts at exactly 961.78°C?",
+      "options": [
+        {
+          "text": "Gold (Au)",
+          "sub": "Melts at 1,064°C"
+        },
+        {
+          "text": "Copper (Cu)",
+          "sub": "Melts at 1,085°C"
+        },
+        {
+          "text": "Silver (Ag)",
+          "sub": "Melts at exactly 961.78°C",
+          "correct": true
+        }
+      ],
+      "explain": "Silver (Ag) melts at 961.78°C and the verse path from 3:14 to 9:34 spans exactly 961 exclusive verses. The verse is about those who \"hoard gold and silver.\""
+    }
+  ],
+  "lab": {
+    "kind": "scale",
+    "prompt": "Click each path to count the verses. Watch where they land.",
+    "caption": "Both paths start at 3:14. The endpoints are consecutive verses in the same passage one naming gold and silver, the next describing them being heated in fire.",
+    "params": {
+      "unit": "",
+      "log": false,
+      "items": [
+        {
+          "label": "Path A · 3:14 → 9:34 (verses, exclusive)",
+          "value": 961,
+          "color": "#cbd5e1"
+        },
+        {
+          "label": "Path B · 3:14 → 9:35 (verses, exclusive)",
+          "value": 962,
+          "color": "#fb923c"
+        }
+      ],
+      "marker": {
+        "value": 961.78,
+        "label": "Silver melting point 961.78°C"
+      }
+    },
+    "result": {
+      "title": "Path A = 961. Path B = 962.",
+      "html": "Path A = 961 (ending at 9:34 hoarders of gold and silver). Path B = 962 (ending at 9:35 heated in Hell's fire). Silver melts at 961.78°C."
+    }
+  },
+  "verdict": {
+    "title": "961.78°C was not known until thermometry developed over 1,000 years after the Quran.",
+    "html": "Silver melts at 961.78°C",
+    "stats": [
+      {
+        "value": 961,
+        "label": "Path A · 3:14 → 9:34"
+      },
+      {
+        "value": 962,
+        "label": "Path B · 3:14 → 9:35"
+      }
+    ],
+    "table": {
+      "head": [
+        "Scientific requirement",
+        "Developed",
+        "Gap from 610 CE"
+      ],
+      "rows": [
+        [
+          "Reliable thermometry (Fahrenheit scale)",
+          "1714",
+          "~1,100 years later"
+        ],
+        [
+          "Celsius/centigrade scale standardized",
+          "1742",
+          "~1,130 years later"
+        ],
+        [
+          "Precise metal melting point measurement",
+          "18th–19th c.",
+          "~1,200 years later"
+        ],
+        [
+          "Silver melting point established at 961.78°C",
+          "Modern",
+          "~1,300 years later"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "Silver's melting point 961.78°C falls precisely between two consecutive verse gaps. One gap ends where gold and silver are named. The next ends where they are being heated. Both numbers are exact. The science was not measurable for over a thousand years.",
+      "html": "Neither path was selected from many options. 3:14 is the first gold-and-silver verse. 9:34 is the second. 9:35 is the immediate continuation where those metals are described in fire. The numbers 961 and 962 are facts. The temperature 961.78°C sits between them."
+    }
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "7th century Arabia 610 CE",
+      "html": "The Quran is revealed. Verse 3:14 names gold and silver among the things people desire. Verses 9:34–9:35 warn against hoarding them and describe the metals being heated in fire on Judgment Day. Ancient smiths knew silver melts before gold but the exact temperature (961.78°C) was completely unknown."
+    },
+    {
+      "kind": "note",
+      "title": "Modern laboratory physics",
+      "html": "Precise thermometry establishes silver's melting point at 961.78°C. Corpus linguistics tools confirm: the exclusive verse count from 3:14 to 9:34 is 961. From 3:14 to 9:35 is 962. The melting point sits between both, to two decimal places. Verified: Tanzil Ḥafṣ/Uthmānī text · path counts independently reproducible"
+    },
+    {
+      "kind": "note",
+      "title": "The verse that describes metal being heated (9:35) is 962 verses from the first gold-and-silver verse (3:14).",
+      "html": "Silver the lower-melting of the two metals named melts at 961.78°C, rounded to 962. The Quran does not name a temperature. It provides two verse counts that bracket it."
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read the anchor verses yourself",
+    "subtitle": "3:14 is the start (first gold+silver). 9:34 = 961 verses away. 9:35 = 962 verses away. Silver melts at 961.78°C between them.",
+    "groups": [
+      {
+        "id": "start",
+        "label": "Start first gold & silver verse",
+        "arabic": "الذَّهَبَ وَالْفِضَّةَ",
+        "color": "#94a3b8",
+        "occurrences": [
+          [
+            3,
+            14
+          ]
+        ]
+      },
+      {
+        "id": "path-a",
+        "label": "Path A end second gold & silver",
+        "arabic": "الذَّهَبَ",
+        "color": "#cbd5e1",
+        "occurrences": [
+          [
+            9,
+            34
+          ]
+        ]
+      },
+      {
+        "id": "path-b",
+        "label": "Path B end metals heated in fire",
+        "arabic": "فَتُكْوَىٰ",
+        "color": "#fb923c",
+        "occurrences": [
+          [
+            9,
+            35
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found · BeQuran</title>
+  <meta name="theme-color" content="#0b1622" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f1ea" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script>!function(){var t='system';try{t=localStorage.getItem('qn_theme')||'system'}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme','system'===t?d?'dark':'light':t)}();</script>
+  <style>
+    :root{--bg:#0b1622;--surface:#111e2e;--border:rgba(255,255,255,.09);--text:#e2ddd4;--muted:#8da0b3;--gold:#f59e0b;--gold-lt:#fcd34d}
+    html[data-theme="light"]{--bg:#f5f1ea;--surface:#fffdf8;--border:rgba(0,0,0,.1);--text:#1c2533;--muted:#5b6878;--gold:#b45309;--gold-lt:#92400e}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px;line-height:1.55}
+    main{max-width:520px;width:100%;text-align:center}
+    .ar{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:40px;color:var(--gold-lt);margin-bottom:8px}
+    .code{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+    h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,6vw,40px);margin:10px 0 12px;line-height:1.15}
+    p{color:var(--muted)}
+    .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+    a.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+    a.primary{background:var(--gold);color:#1a0c00}
+    a.ghost{border:1px solid var(--border);color:var(--text)}
+    a.btn:focus-visible{outline:3px solid var(--gold-lt);outline-offset:3px}
+    #suggest{margin-top:28px;display:none;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px}
+    #suggest h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+    #suggest ul{list-style:none}
+    #suggest a{display:block;padding:8px 0;color:var(--text);text-decoration:none;border-top:1px solid var(--border)}
+    #suggest li:first-child a{border-top:0}
+    #suggest a:hover,#suggest a:focus-visible{color:var(--gold)}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="ar" lang="ar" dir="rtl" aria-hidden="true">ضَلَّ</div>
+    <div class="code">Error 404</div>
+    <h1>This page wandered off the path</h1>
+    <p>The link may be outdated or mistyped. Every lesson is still one click away.</p>
+    <div class="actions">
+      <a class="btn primary" href="/">Go to all lessons</a>
+      <a class="btn ghost" href="/#lessons" id="searchLink">Browse discoveries</a>
+    </div>
+    <section id="suggest" aria-live="polite">
+      <h2>Were you looking for</h2>
+      <ul id="suggestList"></ul>
+    </section>
+  </main>
+  <script>
+  (function () {
+    var path = decodeURIComponent(location.pathname).toLowerCase().replace(/\.html?$/, '').replace(/^\/+|\/+$/g, '');
+    if (!path) return;
+    var words = path.replace(/^quran-/, '').split(/[^a-z0-9]+/).filter(function (w) { return w.length > 1; });
+    if (!words.length || !window.fetch) return;
+    fetch('/api/lessons.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+      if (!data || !data.lessons) return;
+      var scored = data.lessons.map(function (l) {
+        var hay = (l.slug + ' ' + l.title + ' ' + (l.primary_keyword || '')).toLowerCase();
+        var s = 0;
+        words.forEach(function (w) { if (hay.indexOf(w) !== -1) s += w.length; });
+        return { l: l, s: s };
+      }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 4);
+      if (!scored.length) return;
+      var ul = document.getElementById('suggestList');
+      scored.forEach(function (x) {
+        var li = document.createElement('li'), a = document.createElement('a');
+        a.href = '/' + x.l.slug + '.html';
+        a.textContent = x.l.title.replace(/\s+-\s+.*$/, '');
+        li.appendChild(a); ul.appendChild(li);
+      });
+      document.getElementById('suggest').style.display = 'block';
+    }).catch(function () {});
+  })();
+  </script>
+</body>
+</html>

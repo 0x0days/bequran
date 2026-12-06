@@ -1,0 +1,11 @@
+{ "scene": "brain", "params": {
+  "variant": "reading",
+  "caption": "The first word revealed: <b>اقْرَأْ</b>, “Read.” Watch the word travel through the brain.",
+  "reading": {
+    "word": "اقْرَأْ",
+    "labels": { "visual": "Visual cortex", "vwfa": "Visual Word Form Area", "language": "Language network" },
+    "read": { "button": "Read اقْرَأْ", "html": "Eyes → visual cortex → the <b>Visual Word Form Area</b>, the brain's reading center → the <b>language network</b>." },
+    "newborn": { "button": "Newborn scan", "readoutLabel": "VWFA ↔ language", "readout": "connected at birth",
+      "html": "Ohio State University (2020): <i>“Even at birth, the VWFA is more connected functionally to the language network of the brain than it is to other areas.”</i> Prewired before a single word is seen." }
+  }
+} }

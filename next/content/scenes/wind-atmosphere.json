@@ -1,0 +1,6 @@
+{ "scene": "sky-layers", "params": {
+  "variant": "karman",
+  "caption": "Winds and clouds, <b>between the sky and the earth</b> (2:164). Rise and find where the wind stops.",
+  "done": "Above the <b>Kármán line, 100 km</b>, there is no air to move: no wind. The ISS orbits at ~400 km in silence.",
+  "karman": { "line": 100, "iss": 400 }
+} }

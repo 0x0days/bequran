@@ -1,0 +1,183 @@
+{
+ "id": "red-giant",
+ "eyebrow": "Quranic Numerics · Astrophysics",
+ "title": "The Quran says the sun and moon will be joined together. Science confirms the sun will expand and swallow both.",
+ "subtitle": "In approximately 5 billion years the sun will exhaust its hydrogen fuel and swell into a red giant expanding to 200 times its current size. At that scale it will consume Mercury, Venus, and Earth. The Moon, which orbits Earth, will be swallowed with it. The sun and the moon will be inside the same body joined together, exactly as the Quran states.",
+ "verses": [
+  {
+   "ref": "75:9",
+   "surah": "Al-Qiyamah",
+   "ar": "<mark>وَجُمِعَ الشَّمْسُ وَالْقَمَرُ</mark>",
+   "en": "\"<mark>And the sun and the moon are joined together.</mark>\""
+  }
+ ],
+ "claim": {
+  "label": "The Discovery",
+  "html": "In approximately 5 billion years the sun will swell into a red giant expanding to 200 times its current size, engulfing Earth and the Moon inside the same body, exactly as the Quran states."
+ },
+ "questions": [
+  {
+   "prompt": "What is a red giant star?",
+   "options": [
+    {
+     "text": "A newly forming star, red from the heat of its birth",
+     "sub": "Still gathering gas and dust from a nebula"
+    },
+    {
+     "text": "A dying star that has expanded to hundreds of times its original size",
+     "sub": "Our sun will become one in ~5 billion years, engulfing the inner planets",
+     "correct": true
+    },
+    {
+     "text": "A star that has exploded in a supernova",
+     "sub": "The remnant glows red from the shockwave"
+    }
+   ],
+   "explain": "A red giant is a dying star in expansion. Our sun will become one and its surface will extend past Earth's current orbit."
+  },
+  {
+   "prompt": "The Arabic word <span lang=\"ar\" dir=\"rtl\">وَجُمِعَ</span> (wajumi'a) in Quran 75:9 means \"joined together.\" Which event does this precisely describe?",
+   "options": [
+    {
+     "text": "A solar eclipse",
+     "sub": "The moon briefly passes in front of the sun as seen from Earth"
+    },
+    {
+     "text": "The sun expanding into a red giant and engulfing Earth and the Moon",
+     "sub": "All three become one body permanently joined, not a brief alignment",
+     "correct": true
+    },
+    {
+     "text": "The sun and moon rising at the same time",
+     "sub": "Appearing together in the sky at sunrise or sunset"
+    }
+   ],
+   "explain": "An eclipse is a temporary alignment. <span lang=\"ar\" dir=\"rtl\">وَجُمِعَ</span> means a permanent joining the red giant engulfment is the only event where all three bodies become one."
+  }
+ ],
+ "lab": {
+  "kind": "scale",
+  "prompt": "Reveal the three facts then see what the Quran said about it 1,400 years ago.",
+  "caption": "The sun today: diameter about 109 Earths wide. Surface temperature: 5,778 K.",
+  "params": {
+   "unit": "million km",
+   "log": false,
+   "items": [
+    {
+     "label": "Sun today (diameter)",
+     "value": 1.4,
+     "color": "#fbbf24"
+    },
+    {
+     "label": "Earth's orbit (distance from the sun's center)",
+     "value": 150,
+     "color": "#38bdf8"
+    },
+    {
+     "label": "Sun as red giant (radius ~200 solar radii)",
+     "value": 280,
+     "color": "#ef4444"
+    }
+   ],
+   "marker": {
+    "value": 150,
+    "label": "Earth's orbit"
+   }
+  },
+  "result": {
+   "title": "Earth and Moon engulfed",
+   "html": "Radius expands to ~200 solar radii roughly 280 million km. Earth's orbit is only 150 million km out. The sun's surface extends past Earth. Earth and the Moon will be pulled inside the expanded sun. They will literally exist inside the same star joined with the sun, just as Quran 75:9 states. The sun will expand to 200× its size, placing Earth and Moon inside it permanently joined with the sun."
+  }
+ },
+ "verdict": {
+  "title": "The Quran said the sun and moon will be joined. Science confirmed the sun will swallow both ~5 billion years from now.",
+  "html": "<strong>Why a solar eclipse doesn't fit:</strong> An eclipse is brief and the moon never touches the sun it only appears aligned from Earth's perspective. The word <span lang=\"ar\" dir=\"rtl\">وَجُمِعَ</span> describes a permanent gathering, not a visual coincidence. The red giant engulfment is the only event in physics where the sun and moon are literally brought into the same body.",
+  "stats": [
+   {
+    "value": 200,
+    "suffix": "×",
+    "label": "sun's current size"
+   },
+   {
+    "value": 1400,
+    "prefix": "~",
+    "label": "years between Quran and scientific confirmation"
+   }
+  ],
+  "table": {
+   "head": [
+    "Event",
+    "When"
+   ],
+   "rows": [
+    [
+     "Quran 75:9 revealed \"sun and moon joined\"",
+     "~610 CE"
+    ],
+    [
+     "Red giant concept understood by science",
+     "20th century"
+    ],
+    [
+     "Sun begins expanding toward red giant",
+     "~5 billion years"
+    ],
+    [
+     "Earth and Moon engulfed inside the sun",
+     "~7.5 billion years"
+    ],
+    [
+     "Gap between Quran and scientific confirmation",
+     "~1,400 years"
+    ]
+   ]
+  },
+  "takeaway": {
+   "title": "\"The sun and the moon are joined together.\" Five words. Written in the 7th century. Confirmed by 20th-century astrophysics. The sun will expand 200 times and swallow both.",
+   "html": "Red giant stellar evolution was not understood until the 20th century. No human in 7th-century Arabia had any basis for predicting that the sun would eventually grow large enough to consume the planets around it. The statement in Quran 75:9 describes the precise end-state: sun and moon in one body."
+  }
+ },
+ "validator": {
+  "mode": "locate",
+  "title": "Read it yourself in the Quran",
+  "subtitle": "Find 75:9 \"And the sun and the moon are joined together\" written 1,400 years before red giant science",
+  "groups": [
+   {
+    "id": "sun",
+    "label": "Sun",
+    "arabic": "الشَّمْسُ",
+    "color": "#fb923c",
+    "occurrences": [
+     [
+      75,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "moon",
+    "label": "Moon",
+    "arabic": "الْقَمَرُ",
+    "color": "#94a3b8",
+    "occurrences": [
+     [
+      75,
+      9
+     ]
+    ]
+   }
+  ]
+ },
+ "extras": [
+  {
+   "kind": "note",
+   "title": "Supporting Hadith · Sahih Muslim 2864",
+   "html": "<span lang=\"ar\" dir=\"rtl\">تُدْنَى الشَّمْسُ يَوْمَ الْقِيَامَةِ مِنَ الْخَلْقِ</span><br>\"On the Day of Judgment, the sun will be brought close to the people until it is only a Mīl away from them.\" Narrated by Al-Miqdād ibn al-Aswad. Sahih Muslim 2864 · Also narrated in Tirmidhi"
+  },
+  {
+   "kind": "note",
+   "title": "The Hadith and the red giant",
+   "html": "The Prophet's statement that \"the sun will be brought within one Mīl of people\" is an additional description of extreme solar proximity. In the context of the red giant, the sun's surface extends to where Earth currently is far closer than any human experience."
+  }
+ ]
+}

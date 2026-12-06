@@ -1,0 +1,137 @@
+{
+  "id": "spider-web",
+  "eyebrow": "Zoology · Arachnology",
+  "title": "Spider Web",
+  "subtitle": "The Quran uses the female verb form for who builds the spider's web and calls it the most fragile of houses. Science confirmed both facts 1,400 years later.",
+  "verses": [
+    {
+      "ref": "29:41",
+      "surah": "Al-Ankabut",
+      "ar": "مَثَلُ الَّذِينَ اتَّخَذُوا مِنْ دُونِ اللَّهِ أَوْلِيَاءَ كَمَثَلِ الْعَنْكَبُوتِ <mark>اتَّخَذَتْ</mark> بَيْتًا ۖ وَإِنَّ أَوْهَنَ الْبُيُوتِ لَبَيْتُ الْعَنْكَبُوتِ ۖ لَوْ كَانُوا يَعْلَمُونَ",
+      "en": "\"The likeness of those who take protectors other than Allah is that of the spider. <mark>She builds a house.</mark> But the most fragile of houses is the spider's house. If they only knew.\""
+    }
+  ],
+  "claim": {
+    "label": "The Discovery",
+    "html": "The verb <strong><span lang=\"ar\" dir=\"rtl\">اتَّخَذَتْ</span></strong> (ittakhathat) is the female form the male would be <span lang=\"ar\" dir=\"rtl\">اتَّخَذَ</span> (ittakhadha). Arachnology confirms: <strong>adult female spiders build typical webs; adult males do not.</strong> Males reserve their silk for mating alone. Furthermore, the web is damaged by wind, rain, dust, and every captured prey requiring up to <strong>20 meters of silk to rebuild each night.</strong>"
+  },
+  "questions": [
+    {
+      "prompt": "What does the verb form in 29:41 specifically reveal?",
+      "options": [
+        {
+          "text": "The verb has no gender it could be either male or female",
+          "sub": "Arabic verbs do carry gender markers"
+        },
+        {
+          "text": "It uses the female form, indicating the female spider builds the web",
+          "sub": "<span lang=\"ar\" dir=\"rtl\">اتَّخَذَتْ</span> carries the female <span lang=\"ar\" dir=\"rtl\">تْ</span> marker",
+          "correct": true
+        },
+        {
+          "text": "It uses the male form, meaning male spiders build webs",
+          "sub": "The male form would be <span lang=\"ar\" dir=\"rtl\">اتَّخَذَ</span> without the <span lang=\"ar\" dir=\"rtl\">تْ</span>"
+        }
+      ],
+      "explain": "The <span lang=\"ar\" dir=\"rtl\">تْ</span> at the end of <span lang=\"ar\" dir=\"rtl\">اتَّخَذَتْ</span> is the female marker. The Quran specifically identified the female as the builder matching what arachnology only confirmed recently."
+    },
+    {
+      "prompt": "Why is the spider's web described as \"the most fragile of houses\" in 29:41?",
+      "options": [
+        {
+          "text": "Because spiders are small, weak creatures",
+          "sub": "Size of the builder is not the same as fragility of the structure"
+        },
+        {
+          "text": "It is destroyed each time it catches prey and must be rebuilt nightly with 20 m of silk",
+          "sub": "No other creature's home is destroyed by doing its job",
+          "correct": true
+        },
+        {
+          "text": "Because spiders build their webs only once and never return",
+          "sub": "They actually rebuild them frequently"
+        }
+      ],
+      "explain": "No other creature's home is destroyed every time it works. The spider must produce 20 meters of silk and rebuild nightly the most fragile of houses."
+    }
+  ],
+  "lab": {
+    "kind": "facts",
+    "prompt": "Watch how easily a spider's web is destroyed and how much work rebuilding takes.",
+    "caption": "Wind, rain, dust, and every caught insect damage the structure. The spider rebuilds it regularly.",
+    "params": {
+      "items": [
+        {
+          "label": "Silk per rebuild",
+          "value": "20 meters"
+        },
+        {
+          "label": "Rebuild frequency",
+          "value": "Nightly",
+          "html": "often every night"
+        }
+      ]
+    },
+    "result": {
+      "title": "20 meters of silk, rebuilt every night",
+      "html": "It is the only structure on Earth that gets destroyed every time it fulfills its purpose catching food. The Quran: <em>\"the most fragile of houses.\"</em>"
+    }
+  },
+  "verdict": {
+    "title": "The Quran used the female verb and called the web the most fragile house.",
+    "html": "The verse could have used the male verb form <span lang=\"ar\" dir=\"rtl\">اتَّخَذَ</span> it would still be understood as \"the spider built.\" Instead it used <span lang=\"ar\" dir=\"rtl\">اتَّخَذَتْ</span>, the female form, precisely matching the biological fact that only female spiders build typical webs. Combined with the description of the web as \"the most fragile of houses\" a structure destroyed by wind, rain, dust, and every single catch, requiring 20 meters of fresh silk each night this is not a guess. It is knowledge.",
+    "stats": [
+      {
+        "value": 20,
+        "label": "meters of silk per rebuild"
+      },
+      {
+        "value": 1400,
+        "label": "years before science confirmed it"
+      }
+    ],
+    "table": {
+      "head": [
+        "Statement in Quran 29:41",
+        "Modern science confirms"
+      ],
+      "rows": [
+        [
+          "Uses female verb <span lang=\"ar\" dir=\"rtl\">اتَّخَذَتْ</span> for the builder",
+          "Adult female spiders build typical webs; males do not"
+        ],
+        [
+          "Describes the web as \"the most fragile of houses\"",
+          "Destroyed by wind, rain, dust, and every prey capture"
+        ],
+        [
+          "Implies constant rebuilding",
+          "Webs are rebuilt every night 20 meters of silk each time"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "\"The most fragile of houses\" a biological fact hidden in a verb ending.",
+      "html": "A single letter <span lang=\"ar\" dir=\"rtl\">تْ</span> carries the entire scientific claim. Without it, the verse would say \"the spider built\" with no gender specified, and the precision would be lost. With it, the verse states that the female builds the web a fact no one in the 7th century had any method to verify. No ancient text mentions this distinction. Only the Quran does."
+    }
+  },
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Find 29:41 اتَّخَذَتْ \"SHE built a house.\" The feminine تْ ending means the web-builder is female confirmed by zoology.",
+    "groups": [
+      {
+        "id": "spider",
+        "label": "She builds (female verb)",
+        "arabic": "الْعَنْكَبُوتِ",
+        "color": "#a8a29e",
+        "occurrences": [
+          [
+            29,
+            41
+          ]
+        ]
+      }
+    ]
+  }
+}

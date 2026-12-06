@@ -1,0 +1,137 @@
+{
+  "id": "moving-mountains",
+  "eyebrow": "Geology · Plate Tectonics",
+  "title": "Moving Mountains",
+  "subtitle": "For centuries, the idea that mountains could move was dismissed as a scientific blunder. The Quran stated it plainly 1,400 years before geologists proved it.",
+  "verses": [
+    {
+      "ref": "27:88",
+      "surah": "An-Naml",
+      "ar": "وَتَرَى الْجِبَالَ تَحْسَبُهَا جَامِدَةً <mark>وَهِيَ تَمُرُّ مَرَّ السَّحَابِ</mark> ۚ صُنْعَ اللَّهِ الَّذِي أَتْقَنَ كُلَّ شَيْءٍ",
+      "en": "\"You see the mountains and think them firmly fixed <mark>but they are moving like clouds.</mark> Such is the artistry of God, who perfects all things.\""
+    }
+  ],
+  "claim": {
+    "label": "The Discovery",
+    "html": "Mountains <em>appear</em> fixed the verse uses the word <span lang=\"ar\" dir=\"rtl\">جَامِدَة</span>, meaning \"frozen in place,\" to describe that appearance. Then it immediately corrects it: <strong>they are moving.</strong> Plate tectonics, discovered in the 1960s, confirmed every mountain on Earth rides a drifting plate up to 100 mm per year."
+  },
+  "questions": [
+    {
+      "prompt": "What does Quran 27:88 specifically say about mountains?",
+      "options": [
+        {
+          "text": "They contain deep roots that hold the Earth firm",
+          "sub": "Their peg-like structure stabilises the crust"
+        },
+        {
+          "text": "They appear fixed but are actually moving like clouds",
+          "sub": "The verse uses <span lang=\"ar\" dir=\"rtl\">جَامِدَة</span> (\"frozen\") only to deny it",
+          "correct": true
+        },
+        {
+          "text": "They are the oldest permanent structures on Earth",
+          "sub": "Never changed since creation"
+        }
+      ],
+      "explain": "The verse uses <span lang=\"ar\" dir=\"rtl\">جَامِدَة</span> (\"frozen\") only to deny it then confirms movement. This is the scientific structure of the claim."
+    },
+    {
+      "prompt": "Which field of science, confirmed in the 1960s, proved that mountains and continents are constantly in motion?",
+      "options": [
+        {
+          "text": "Meteorology",
+          "sub": "The scientific study of weather and atmosphere"
+        },
+        {
+          "text": "Plate Tectonics",
+          "sub": "Earth's lithosphere is divided into moving plates",
+          "correct": true
+        },
+        {
+          "text": "Vulcanology",
+          "sub": "The scientific study of volcanoes and lava"
+        }
+      ],
+      "explain": "Plate tectonics confirmed in the 1960s shows Earth's lithosphere is broken into 7–8 major plates that constantly drift, carrying mountains with them."
+    }
+  ],
+  "lab": {
+    "kind": "facts",
+    "prompt": "Watch the plates drift and see how fast.",
+    "caption": "The animation compresses geological time so the movement is visible. In reality this happens at the speed you grow a fingernail.",
+    "params": {
+      "items": [
+        {
+          "label": "Max plate drift",
+          "value": "100 mm per year"
+        },
+        {
+          "label": "Major tectonic plates",
+          "value": "7–8",
+          "html": "covering Earth's crust"
+        }
+      ]
+    },
+    "result": {
+      "title": "Up to 100 mm every year",
+      "html": "About the length of your hand continuously, without stopping. Over millions of years this moves entire continents. The Quran's phrase: <em>\"moving like clouds.\"</em>"
+    }
+  },
+  "verdict": {
+    "title": "The mountains are moving just as written.",
+    "html": "The verse uses the word <span lang=\"ar\" dir=\"rtl\">جَامِدَة</span> \"frozen, fixed\" specifically to describe how mountains <em>appear</em>, then immediately contradicts it: \"they are passing like clouds.\" A 7th-century author guessing about mountain behaviour would never phrase it this way. He would write that they are fixed full stop. The denial of the appearance is the unexpected, scientific part.",
+    "stats": [
+      {
+        "value": 100,
+        "label": "mm per year (max drift)"
+      },
+      {
+        "value": 1400,
+        "label": "years before geologists confirmed it"
+      }
+    ],
+    "table": {
+      "head": [
+        "Statement in Quran 27:88",
+        "Modern science confirms"
+      ],
+      "rows": [
+        [
+          "Mountains appear fixed",
+          "Correct movement is imperceptible to naked eye"
+        ],
+        [
+          "But they are actually moving",
+          "Tectonic plates drift 0–100 mm/yr"
+        ],
+        [
+          "Movement is like clouds passing",
+          "Whole landmasses drift together, smoothly"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "\"Moving like clouds\" a phrase no 7th-century observer could verify.",
+      "html": "Clouds move because they ride an invisible current of air. Mountains move because they ride an invisible current of mantle material. The analogy is structurally accurate. No ancient geology text uses this comparison because until the 1960s, no one knew mountains moved at all."
+    }
+  },
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Find 27:88 \"you think them fixed, but they are moving like clouds.\" Confirmed by plate tectonics.",
+    "groups": [
+      {
+        "id": "moving",
+        "label": "Moving like clouds",
+        "arabic": "الْجِبَالَ",
+        "color": "#a8a29e",
+        "occurrences": [
+          [
+            27,
+            88
+          ]
+        ]
+      }
+    ]
+  }
+}

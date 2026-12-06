@@ -29,6 +29,25 @@
   var _cssInjected = false;
   var _dataCache = null;   /* shared parsed verses array */
   var VPP = 15;            /* verses per page */
+  var _fetchP = null;      /* shared in-flight fetch (several validators on one page) */
+  var _prefetchQueued = false;
+  function _fetchQuran() {
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unsupported'));
+    return fetch('book/quran-uthmani.txt')
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
+      .then(function(txt){
+        var vv = [];
+        txt.split('\n').forEach(function(ln){
+          ln = ln.trim(); if(!ln) return;
+          var p = ln.split('|'); if(p.length < 3) return;
+          vv.push({ s:+p[0], a:+p[1], text:p.slice(2).join('|') });
+        });
+        if (!vv.length) throw new Error('empty data');
+        _dataCache = vv;
+        try { sessionStorage.setItem('_qvData', JSON.stringify(vv)); } catch(e){}
+        return vv;
+      });
+  }
 
   /* ── surah names ──────────────────────────────────────────── */
   var SN = {
@@ -61,14 +80,26 @@
 
   /* ── helpers ──────────────────────────────────────────────── */
   function norm(t) {
-    return t.replace(/[ً-ٰٟۖ-ۜ۟-۪ۤۧۨ-ۭ]/g,'')  /* diacritics */
+    return String(t == null ? '' : t).replace(/[ً-ٰٟۖ-ۜ۟-۪ۤۧۨ-ۭ]/g,'')  /* diacritics */
             .replace(/ـ/g,'')                        /* kashida / tatweel */
             .replace(/[ٱأإآء]/g,'ا')                 /* alef variants + hamza */
             .replace(/اا/g,'ا')                      /* double-alef from hamza+alef */
             .replace(/ة/g,'ت');                      /* taa marbuta → taa: matches construct forms */
   }
   function esc(s) {
-    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function reducedMotion() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e) { return false; }
+  }
+  function smooth() { return reducedMotion() ? 'auto' : 'smooth'; }
+  /* safe colour value for inline style attributes */
+  function safeColor(c, fb) { c = String(c || ''); return /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(c) ? c : (fb || '#888888'); }
+  /* memoised word matchers (was rebuilt for every word of every verse) */
+  var _matchCache = {};
+  function matcherFor(arabic) {
+    var k = String(arabic == null ? '' : arabic);
+    return _matchCache[k] || (_matchCache[k] = makeMatchFn(k));
   }
   function toAr(n) {
     return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});
@@ -115,6 +146,11 @@
 
   /* ── CSS (injected once) ──────────────────────────────────── */
   var CSS = [
+    /* keyboard focus + structure (a11y) */
+    '.qv-invite:focus-visible,.qv-confirm-btn:focus-visible,.qv-nav-btn:focus-visible,.qvnavbtn:focus-visible,.qv-done-dismiss:focus-visible,.qv-done-browse:focus-visible,.qv-done-share:focus-visible,.qvhl:focus-visible{outline:2px solid var(--accent,#0ea5e9);outline-offset:2px;}',
+    '.qv-invite-hl,.qv-invite-sub{display:block;}',
+    'html[data-theme="light"] .qv-invite{border-color:var(--border,rgba(26,36,51,.12));}',
+    '@media (prefers-reduced-motion:reduce){.qvpage{transition:none!important;}.qvhl.qv-flash{animation:none!important;}.qvspin{animation-duration:2s!important;}}',
     /* ── improvement 1: section wrapper - distinct section feel with accent left-rail */
     '.qvsec{border-top:1px solid var(--border);border-left:3px solid var(--accent,#0ea5e9);padding:18px 0 18px 16px;margin-bottom:28px;background:linear-gradient(90deg,rgba(14,165,233,.04) 0%,transparent 60%);}',
     /* improvement 1: invitation button replaces old row+toggle */
@@ -242,9 +278,12 @@
     _instances[this.id] = this;
     this._buildComb();
     this._renderShell();
-    /* Auto-open by default - no toggle click needed */
+    /* Auto-open by default - no toggle click needed. The panel opens right
+       away, but the (large) Quran text is only fetched/parsed once the
+       validator approaches the viewport, so it doesn't compete with the
+       initial page load. */
     var _self = this;
-    setTimeout(function(){ _self.onToggle(true); }, 0);
+    setTimeout(function(){ _self.onToggle(true, true); }, 0);
   }
 
   Validator.prototype = {
@@ -288,104 +327,129 @@
       var confirmLabel = mode === 'locate' ? '✓ I found this verse' : '✓ I verified this word';
       var html = '<div class="qvsec">'
         /* improvement 1: full-width invitation button with scripture icon */
-        + '<button class="qv-invite" onclick="QuranValidator._toggle(' + id + ',true)">'
+        + '<button type="button" class="qv-invite" onclick="QuranValidator._toggle(' + id + ',true)">'
         + '<span class="qv-invite-icon">'
-        + '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent,#0ea5e9)">'
+        + '<svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent,#0ea5e9)">'
         + '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>'
         + '<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'
         + '</svg>'
         + '</span>'
         + '<span class="qv-invite-text">'
-        + '<div class="qv-invite-hl">Verify it in the Quran</div>'
-        + '<div class="qv-invite-sub">Count every occurrence yourself - not because you were told, but because you saw it.</div>'
+        + '<span class="qv-invite-hl">Verify it in the Quran</span>'
+        + '<span class="qv-invite-sub">Count every occurrence yourself - not because you were told, but because you saw it.</span>'
         + '</span>'
         + '</button>'
         + '<div class="qvpanel" id="qv' + id + '-panel">'
-        + '<div class="qvload" id="qv' + id + '-loading"><div class="qvspin"></div>Loading Quran…</div>'
+        + '<div class="qvload" id="qv' + id + '-loading" role="status"><div class="qvspin" aria-hidden="true"></div>Loading Quran…</div>'
         + '<div class="qvembed" id="qv' + id + '-embed" style="display:none">'
         /* guide */
         + '<div class="qvguide"><div class="qvgr1">'
-        + '<span class="qvbadge" id="qv' + id + '-badge">…</span>'
-        + '<div style="flex:1"><div class="qvgi" id="qv' + id + '-info">—</div>'
+        + '<span class="qvbadge" lang="ar" dir="rtl" id="qv' + id + '-badge">…</span>'
+        + '<div style="flex:1"><div class="qvgi" id="qv' + id + '-info" aria-live="polite">—</div>'
         + '<div class="qvgs" id="qv' + id + '-sub">—</div></div>'
         /* improvement 3: dot arc container (was .qvpills) */
-        + '<div class="qv-dots" id="qv' + id + '-pills"></div>'
+        + '<div class="qv-dots" id="qv' + id + '-pills" aria-hidden="true"></div>'
         + '</div>'
         /* ── 3-element action bar: ← [confirm] → - clear 2-action workflow ── */
         + '<div class="qv-action-bar">'
-        + '<button class="qv-nav-btn" id="qv' + id + '-bp" disabled onclick="QuranValidator._prev(' + id + ')" aria-label="Previous occurrence" title="Previous occurrence">←</button>'
-        + '<button class="qv-confirm-btn" id="qv' + id + '-bc" onclick="QuranValidator._confirm(' + id + ')">' + confirmLabel + '</button>'
-        + '<button class="qv-nav-btn" id="qv' + id + '-bn" onclick="QuranValidator._next(' + id + ')" aria-label="Skip to next occurrence" title="Skip to next occurrence">→</button>'
+        + '<button type="button" class="qv-nav-btn" id="qv' + id + '-bp" disabled onclick="QuranValidator._prev(' + id + ')" aria-label="Previous occurrence" title="Previous occurrence">←</button>'
+        + '<button type="button" class="qv-confirm-btn" id="qv' + id + '-bc" onclick="QuranValidator._confirm(' + id + ')">' + confirmLabel + '</button>'
+        + '<button type="button" class="qv-nav-btn" id="qv' + id + '-bn" onclick="QuranValidator._next(' + id + ')" aria-label="Skip to next occurrence" title="Skip to next occurrence">→</button>'
         + '</div></div>'
         /* content */
         + '<div class="qvcontent" id="qv' + id + '-content">'
         + '<div class="qvpage" id="qv' + id + '-page"></div>'
         /* improvement 5: done screen - built dynamically in _checkDone */
         + '<div class="qvdone" id="qv' + id + '-done">'
-        + '<div class="qv-done-flash" id="qv' + id + '-dflash"></div>'
-        + '<button class="qv-done-dismiss" onclick="QuranValidator._dismissDone(' + id + ')" aria-label="Close and browse verses" title="Go back to verses">×</button>'
+        + '<div class="qv-done-flash" id="qv' + id + '-dflash" aria-hidden="true"></div>'
+        + '<button type="button" class="qv-done-dismiss" onclick="QuranValidator._dismissDone(' + id + ')" aria-label="Close and browse verses" title="Go back to verses">×</button>'
         + '<div class="qv-done-num" id="qv' + id + '-dnum" style="color:#f59e0b">—</div>'
         + '<div class="qv-done-words" id="qv' + id + '-dwords"></div>'
-        + '<div class="qv-done-line" id="qv' + id + '-dline"></div>'
+        + '<div class="qv-done-line" id="qv' + id + '-dline" role="status" aria-live="polite"></div>'
         + '<div class="qv-done-actions">'
         + '<a class="qv-done-share" id="qv' + id + '-dshare" href="#" onclick="QuranValidator._share(' + id + ');return false;">Share this verification →</a>'
-        + '<button class="qv-done-browse" onclick="QuranValidator._dismissDone(' + id + ')">Browse verified verses ↓</button>'
+        + '<button type="button" class="qv-done-browse" onclick="QuranValidator._dismissDone(' + id + ')">Browse verified verses ↓</button>'
         + '</div>'
         + '</div></div>'
         /* bottom nav */
         + '<div class="qvnav">'
-        + '<button class="qvnavbtn" onclick="QuranValidator._prevPage(' + id + ')">← Prev</button>'
-        + '<span class="qvpinfo" id="qv' + id + '-pinfo">—</span>'
-        + '<button class="qvnavbtn" onclick="QuranValidator._nextPage(' + id + ')">Next →</button>'
+        + '<button type="button" class="qvnavbtn" onclick="QuranValidator._prevPage(' + id + ')">← Prev</button>'
+        + '<span class="qvpinfo" id="qv' + id + '-pinfo" aria-live="polite">—</span>'
+        + '<button type="button" class="qvnavbtn" onclick="QuranValidator._nextPage(' + id + ')">Next →</button>'
         + '</div>'
         + '</div></div></div>';
       this.el.innerHTML = html;
     },
 
     /* Toggle open/close */
-    onToggle: function(on) {
+    onToggle: function(on, lazy) {
       var panel = this._q('panel');
+      if (!panel) return;
       if (on) {
         panel.classList.add('qvopen');
-        if (!this.loaded) this._load();
+        if (!this.loaded) {
+          if (lazy) this._loadWhenNear(); else this._load();
+        }
       } else {
         panel.classList.remove('qvopen');
+      }
+    },
+
+    _loadWhenNear: function() {
+      var self = this;
+      if (self._io || self.loaded || self._loading) return;
+      if (_dataCache || !('IntersectionObserver' in window) || !self.el) { self._load(); return; }
+      self._io = new IntersectionObserver(function(entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            self._io.disconnect(); self._io = null;
+            self._load();
+            return;
+          }
+        }
+      }, { rootMargin: '900px 0px' });
+      self._io.observe(self.el);
+      /* warm the network fetch once the page is idle so the data is ready
+         by the time the (usually later) stage is shown */
+      if (!_fetchP && !_prefetchQueued) {
+        _prefetchQueued = true;
+        var kick = function(){ if (!_fetchP && !_dataCache) { _fetchP = _fetchQuran(); _fetchP.catch(function(){ _fetchP = null; }); } };
+        var idle = function(){ if (window.requestIdleCallback) requestIdleCallback(kick, { timeout: 4000 }); else setTimeout(kick, 1500); };
+        if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
       }
     },
 
     /* Load Quran data (uses sessionStorage + in-memory cache) */
     _load: function() {
       var self = this;
+      if (self._io) { self._io.disconnect(); self._io = null; }
+      if (self.loaded || self._loading) return;
       if (_dataCache) { self._init(_dataCache); return; }
       try {
         var stored = sessionStorage.getItem('_qvData');
-        if (stored) { _dataCache = JSON.parse(stored); self._init(_dataCache); return; }
+        if (stored) {
+          var parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 6000 && parsed[0] && typeof parsed[0].text === 'string') {
+            _dataCache = parsed; self._init(_dataCache); return;
+          }
+          sessionStorage.removeItem('_qvData');   /* corrupt / truncated cache */
+        }
       } catch(e) {}
-      /* determine path: works whether page is at root or in subdir */
-      var base = (window.location.pathname.indexOf('/BeQuran/') !== -1 ||
-                  window.location.pathname.split('/').pop().indexOf('.html') !== -1)
-                 ? '' : '';
-      fetch(base + 'book/quran-uthmani.txt')
-        .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
-        .then(function(txt){
-          var vv = [];
-          txt.split('\n').forEach(function(ln){
-            ln = ln.trim(); if(!ln) return;
-            var p = ln.split('|'); if(p.length < 3) return;
-            vv.push({ s:+p[0], a:+p[1], text:p.slice(2).join('|') });
-          });
-          _dataCache = vv;
-          try { sessionStorage.setItem('_qvData', JSON.stringify(vv)); } catch(e){}
+      self._loading = true;
+      if (!_fetchP) _fetchP = _fetchQuran();
+      _fetchP.then(function(vv){
+          self._loading = false;
           self._init(vv);
-        })
-        .catch(function(e){
+        }, function(e){
+          self._loading = false;
+          _fetchP = null;    /* allow a retry */
           var ld = self._q('loading');
-          if(ld) ld.innerHTML = '<span style="color:#f87171">Could not load Quran: ' + e.message + '</span>';
+          if(ld) ld.innerHTML = '<span role="alert" style="color:#f87171">Could not load Quran: ' + esc(e && e.message || 'network error') + '</span>';
         });
     },
-
     /* Initialise / reinitialise after data load */
     _init: function(data) {
+      if (!data || !data.length) return;
       this.allV = data;
       this.totP = Math.ceil(data.length / VPP);
       this.loaded = true;
@@ -459,17 +523,19 @@
       return text.split(' ').map(function(word) {
         for(var i=0; i<activeGroups.length; i++) {
           var g = activeGroups[i];
-          var matchFn = makeMatchFn(g.arabic);
+          var matchFn = matcherFor(g.arabic);
           if(matchFn(word)) {
             var key = s+':'+a+':'+g.id;
             var confirmed = self.conf[key] ? ' qvconfirmed' : '';
             /* derive rgba from hex color */
-            var bg = hexToRgba(g.color, 0.18);
-            var border = hexToRgba(g.color, 0.55);
-            var style = 'background:'+bg+';color:'+g.color+';border-bottom:1.5px solid '+border+';';
+            var gc = safeColor(g.color);
+            var bg = hexToRgba(gc, 0.18);
+            var border = hexToRgba(gc, 0.55);
+            var style = 'background:'+bg+';color:'+gc+';border-bottom:1.5px solid '+border+';';
             return '<span class="qvhl'+confirmed+'" style="'+style+'" '
-                 + 'data-inst="'+self.id+'" data-key="'+key+'" '
-                 + 'onclick="QuranValidator._click(this)">'
+                 + 'data-inst="'+self.id+'" data-key="'+esc(key)+'" '
+                 + 'role="button" tabindex="0" '
+                 + 'onclick="QuranValidator._click(this)" onkeydown="QuranValidator._key(event,this)">'
                  + esc(word) + '</span>';
           }
         }
@@ -498,19 +564,22 @@
         var isT = tgt && tgt.s === v.s && tgt.a === v.a;
         var g = isT ? self._groupMap()[tgt.gid] : null;
         /* improvement 2: target verse gets amber radial glow (overrides via CSS !important) */
-        var tgtStyle = isT && g ? 'border-left-color:'+g.color+';' : '';
+        var tgtStyle = isT && g ? 'border-left-color:'+safeColor(g.color)+';' : '';
         html += '<div class="qvv' + (isT ? ' qvtgt' : '') + '" '
               + (isT ? 'style="'+tgtStyle+'"' : '') + ' '
               + 'id="qv'+self.id+'-v-'+v.s+'-'+v.a+'">'
-              + '<div class="qvvt">' + self._hlVerse(v.text, v.s, v.a) + '</div>'
+              + '<div class="qvvt" lang="ar" dir="rtl">' + self._hlVerse(v.text, v.s, v.a) + '</div>'
               + '<div class="qvvn">﴿' + toAr(v.a) + '﴾</div>'
               + '</div>';
       }
+      if(self._pgTimer) { clearTimeout(self._pgTimer); self._pgTimer = null; }
+      if(dir && reducedMotion()) dir = null;
       if(dir) {
         pg.style.transform = dir==='f' ? 'translateX(-14px)' : 'translateX(14px)';
         pg.style.opacity = '0';
         var _pn = pn, _self = self;
-        setTimeout(function(){
+        self._pgTimer = setTimeout(function(){
+          _self._pgTimer = null;
           pg.innerHTML = html;
           _self.curP = _pn;
           pg.style.transition = 'none';
@@ -541,7 +610,7 @@
         var cRect = content.getBoundingClientRect();
         var relTop = eRect.top - cRect.top + content.scrollTop;
         var target = relTop - (content.clientHeight / 2) + (el.clientHeight / 2);
-        content.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+        try { content.scrollTo({ top: Math.max(0, target), behavior: smooth() }); } catch(e) { content.scrollTop = Math.max(0, target); }
       }, 80);
     },
 
@@ -558,9 +627,9 @@
       var badge = this._q('badge');
       if(badge) {
         badge.textContent = g.arabic || '—';
-        badge.style.background = hexToRgba(g.color || '#888', 0.15);
-        badge.style.borderColor = hexToRgba(g.color || '#888', 0.35);
-        badge.style.color = g.color || '#888';
+        badge.style.background = hexToRgba(safeColor(g.color), 0.15);
+        badge.style.borderColor = hexToRgba(safeColor(g.color), 0.35);
+        badge.style.color = safeColor(g.color);
       }
       /* count how many of this group we've passed */
       var groupOccs = this.comb.filter(function(x){ return x.gid === o.gid; });
@@ -592,11 +661,11 @@
         var key = o.s + ':' + o.a + ':' + o.gid + ':' + (o.idx||0);
         var isDone = !!(self.conf[key]);
         var isActive = (i === self.gIdx);
-        var color = g.color || '#888';
+        var color = safeColor(g.color);
         var cls = isDone ? 'qvd-done' : (isActive ? 'qvd-active' : 'qvd-dim');
         var bgStyle = isDone ? 'background:' + color + ';box-shadow:0 0 5px ' + hexToRgba(color, 0.6) + ';'
                      : (isActive ? '' /* handled by CSS animation */ : '');
-        html += '<div class="qv-dot ' + cls + '" style="' + bgStyle + '" title="' + esc((g.label || o.gid) + ' ' + o.s + ':' + o.a) + '"></div>';
+        html += '<div class="qv-dot ' + cls + '" style="' + bgStyle + '" title="' + esc((g.label || o.gid) + ' ' + o.s + ':' + o.a) + '" aria-hidden="true"></div>';
       });
       container.innerHTML = html;
     },
@@ -607,7 +676,7 @@
       if(done) done.classList.remove('qvvis');
       /* scroll back to the verse content */
       var content = this._q('content');
-      if(content) content.scrollTo({ top: 0, behavior: 'smooth' });
+      if(content) try { content.scrollTo({ top: 0, behavior: smooth() }); } catch(e) { content.scrollTop = 0; }
       /* navigate to last confirmed occurrence so user has context */
       this._scrollTgt();
     },
@@ -640,10 +709,11 @@
       var key = o.s + ':' + o.a + ':' + o.gid + ':' + (o.idx||0);
       if(this.conf[key]) return;
       /* flash the highlighted word element before confirming */
-      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+      var reduced = reducedMotion();
       if(!reduced) {
         var baseKey = o.s + ':' + o.a + ':' + o.gid;
-        var hlEl = this._q('content') && this._q('content').querySelector('[data-key="' + baseKey + '"]');
+        var hlEl = null;
+        try { hlEl = this._q('content') && this._q('content').querySelector('[data-key="' + baseKey + '"]'); } catch(e) {}
         if(hlEl) {
           hlEl.classList.add('qv-flash');
           /* remove flash class after animation so it can replay next time */
@@ -668,7 +738,7 @@
       if(!o) return;
       /* match on s:a:gid - idx not in data-key since HTML can't know which duplicate */
       var baseKey = o.s + ':' + o.a + ':' + o.gid;
-      if(el.dataset.key === baseKey) this.confirm();
+      if(el.getAttribute('data-key') === baseKey) this.confirm();
     },
 
     /* ── improvement 5: cinematic completion screen ──────────── */
@@ -685,12 +755,12 @@
         done.classList.add('qvvis');
         /* Scroll done screen into view within the content container */
         var content = self._q('content');
-        if(content) content.scrollTo({ top: 0, behavior: 'smooth' });
+        if(content) try { content.scrollTo({ top: 0, behavior: smooth() }); } catch(e) { content.scrollTop = 0; }
       }
 
       var mode = self.config.mode || 'count';
       var groups = self.config.groups || [];
-      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+      var reduced = reducedMotion();
 
       /* golden flash overlay */
       var flashEl = self._q('dflash');
@@ -736,7 +806,7 @@
             groups.forEach(function(g) {
               var ct = self._cnt(g.id);
               wHtml += '<div class="qv-done-word">'
-                     + '<span class="qv-done-ar" style="color:' + (g.color || '#f59e0b') + '">' + esc(g.arabic) + '</span>'
+                     + '<span class="qv-done-ar" lang="ar" dir="rtl" style="color:' + (g.color || '#f59e0b') + '">' + esc(g.arabic) + '</span>'
                      + '<span class="qv-done-ct">' + ct + ' × ' + esc(g.label) + '</span>'
                      + '</div>';
             });
@@ -768,7 +838,7 @@
           }
           if(wordsEl) {
             wordsEl.innerHTML = '<div class="qv-done-word">'
-              + '<span class="qv-done-ar" style="color:' + (groups[0].color || '#f59e0b') + '">' + esc(groups[0].arabic) + '</span>'
+              + '<span class="qv-done-ar" lang="ar" dir="rtl" style="color:' + (groups[0].color || '#f59e0b') + '">' + esc(groups[0].arabic) + '</span>'
               + '<span class="qv-done-ct">' + esc(groups[0].label) + '</span>'
               + '</div>';
           }
@@ -799,7 +869,7 @@
 
   /* ── hex color utility ────────────────────────────────────── */
   function hexToRgba(hex, alpha) {
-    hex = hex.replace('#','');
+    hex = safeColor(hex).replace('#','');
     if(hex.length === 3) hex = hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
     var r = parseInt(hex.slice(0,2),16);
     var g = parseInt(hex.slice(2,4),16);
@@ -810,23 +880,24 @@
   /* ── public API ───────────────────────────────────────────── */
   G.QuranValidator = {
     attach: function(containerId, config) {
-      injectCSS();
-      var v = new Validator(containerId, config);
+      if (document.head) injectCSS();
+      var v = new Validator(containerId, config || { groups: [] });
       return {
-        reinit: function(newConfig) { v.reinit(newConfig); }
+        reinit: function(newConfig) { if (v.el) v.reinit(newConfig || { groups: [] }); }
       };
     },
     /* delegation targets for generated onclick handlers */
-    _toggle:   function(id, on) { _instances[id].onToggle(on); },
-    _next:     function(id)     { _instances[id].next(); },
-    _prev:     function(id)     { _instances[id].prev(); },
-    _skip:     function(id)     { _instances[id].skip(); },
-    _confirm:  function(id)     { _instances[id].confirm(); },
-    _prevPage: function(id)     { _instances[id].prevPage(); },
-    _nextPage: function(id)     { _instances[id].nextPage(); },
-    _click:    function(el)     { _instances[+el.dataset.inst].handleWordClick(el); },
-    _share:      function(id)   { _instances[id]._share(); },
-    _dismissDone:function(id)  { _instances[id]._dismissDone(); }
+    _toggle:   function(id, on) { var v=_instances[id]; if(v) v.onToggle(on); },
+    _next:     function(id)     { var v=_instances[id]; if(v && v.loaded) v.next(); },
+    _prev:     function(id)     { var v=_instances[id]; if(v && v.loaded) v.prev(); },
+    _skip:     function(id)     { var v=_instances[id]; if(v && v.loaded) v.skip(); },
+    _confirm:  function(id)     { var v=_instances[id]; if(v && v.loaded) v.confirm(); },
+    _prevPage: function(id)     { var v=_instances[id]; if(v && v.loaded) v.prevPage(); },
+    _nextPage: function(id)     { var v=_instances[id]; if(v && v.loaded) v.nextPage(); },
+    _click:    function(el)     { var v=el && _instances[+el.getAttribute('data-inst')]; if(v) v.handleWordClick(el); },
+    _key:      function(e, el)  { if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){ e.preventDefault(); QuranValidator._click(el); } },
+    _share:      function(id)   { var v=_instances[id]; if(v) v._share(); },
+    _dismissDone:function(id)  { var v=_instances[id]; if(v) v._dismissDone(); }
   };
 
 })(window);

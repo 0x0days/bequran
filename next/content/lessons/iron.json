@@ -1,0 +1,151 @@
+{
+  "id": "iron",
+  "eyebrow": "Quranic Numerics · Iron",
+  "title": "The Quran encoded three separate measurements about iron into a single chapter 1,400 years before science could measure any of them.",
+  "subtitle": "Iron was used for centuries before the Quran. Yet the Quran made a precise claim: iron was <strong>sent down</strong> from the heavens (<span lang=\"ar\" dir=\"rtl\">وَأَنزَلْنَا</span>). At the time, this seemed wrong all iron clearly came from the ground. Today astrophysics confirms: iron <strong>cannot form on Earth</strong> through any chemical reaction. It is forged only in the cores of massive dying stars. When those stars explode as supernovae, they hurl iron across the universe. Meteorites carry it to Earth literally from the sky. The Quran's verb \"sent down\" is not poetic. It is astrophysically exact. And inside that same verse, three numbers each align with a real scientific measurement of iron.",
+  "verses": [
+    {
+      "ref": "57:25",
+      "surah": "Al-Ḥadīd",
+      "ar": "وَأَنزَلْنَا <mark>ٱلْحَدِيدَ</mark> فِيهِ بَأْسٌ شَدِيدٌ وَمَنَافِعُ لِلنَّاسِ",
+      "en": "\"And We sent down <mark>iron</mark>, in which is great might and benefits for the people.\""
+    }
+  ],
+  "claim": {
+    "label": "Quran = Science",
+    "html": "<span lang=\"ar\" dir=\"rtl\">حديد</span> Gematrical value of \"Iron\" = Fe Atomic Number. <span lang=\"ar\" dir=\"rtl\">الحديد</span> Gematrical value of \"The Iron\" = ⁵⁷Fe Stable Isotope. Verses from start to Iron = Kilometers to solid iron core."
+  },
+  "questions": [
+    {
+      "prompt": "In Arabic gematria (<em>ḥisāb al-jummal</em>), each letter has a numeric value. What does the gematrical value of <span lang=\"ar\" dir=\"rtl\">حديد</span> equal?",
+      "options": [
+        {
+          "text": "57",
+          "sub": "The chapter number of Surah Al-Hadid"
+        },
+        {
+          "text": "26",
+          "sub": "The atomic number of iron in the periodic table",
+          "correct": true
+        },
+        {
+          "text": "56",
+          "sub": "Iron's most abundant isotope"
+        }
+      ],
+      "explain": "حديد (ح=8, د=4, ي=10, د=4) sums to 26 the exact atomic number of iron in the periodic table."
+    },
+    {
+      "prompt": "The Quran says iron has \"great might\" (<span lang=\"ar\" dir=\"rtl\">بَأْسٌ شَدِيدٌ</span>). What does nuclear physics reveal about iron's nucleus?",
+      "options": [
+        {
+          "text": "Highest radioactivity among metals",
+          "sub": "Iron decays faster than any other element"
+        },
+        {
+          "text": "Strongest bound nucleus of all elements",
+          "sub": "Iron's nucleus has the highest binding energy per nucleon the most stable atom in the universe",
+          "correct": true
+        },
+        {
+          "text": "Lightest element that can sustain fusion",
+          "sub": "Stars burn iron as their final fuel source"
+        }
+      ],
+      "explain": "Iron's nucleus has the highest nuclear binding energy per nucleon of any element it is the most stable atom in existence. Stars literally cannot fuse beyond iron; trying to do so causes a supernova collapse."
+    }
+  ],
+  "lab": {
+    "kind": "equation",
+    "prompt": "Let's count the verses from the Quran's opening to the Iron verse, then compare.",
+    "params": {
+      "steps": [
+        {
+          "label": "Verses from Quran's opening to the Iron verse (57:25)",
+          "value": 5100
+        }
+      ],
+      "result": {
+        "value": 5100,
+        "label": "verses"
+      },
+      "science": {
+        "value": 5100,
+        "label": "Depth of Earth's solid iron core (Britannica)",
+        "unit": "km below surface"
+      }
+    },
+    "result": {
+      "title": "5,100 verses = 5,100 km",
+      "html": "<strong>Britannica confirms:</strong> \"A small, central part of the core, below a depth of about <strong>5,100 km</strong>, is solid iron.\" The verse count to Surah Al-Hadid 57:25 from the Quran's opening is also 5,100."
+    }
+  },
+  "verdict": {
+    "title": "Three numbers in the Quran's description of iron each matches a real scientific measurement.",
+    "html": "<strong>Not a coincidence three independent measurements:</strong> The word's gematria, the chapter's number, and a verse count all resolve to iron-specific facts. The gematria of <span lang=\"ar\" dir=\"rtl\">حديد</span> (8+4+10+4=26) equals iron's atomic number. Chapter 57 matches both isotope ⁵⁷Fe and the gematria of <span lang=\"ar\" dir=\"rtl\">الحديد</span> (1+30+8+4+10+4=57). The verse count to 57:25 from the Quran's start matches the depth of Earth's solid iron core to the kilometer.",
+    "stats": [
+      {
+        "value": 26,
+        "label": "Gematria of حديد = Atomic number"
+      },
+      {
+        "value": 57,
+        "label": "Chapter = Isotope ⁵⁷Fe = Gematria of الحديد"
+      }
+    ],
+    "table": {
+      "head": [
+        "Match",
+        "Quran",
+        "Science"
+      ],
+      "rows": [
+        [
+          "Match 1 of 3 · The Word",
+          "Arabic Gematria of حديد: 26 (ح=8 + د=4 + ي=10 + د=4)",
+          "Atomic Number of Iron: 26 (Fe on the periodic table)"
+        ],
+        [
+          "Match 2 of 3 · The Chapter Triple Coincidence",
+          "Chapter Number: 57 (Surah Al-Ḥadīd) · Gematria of الحديد: 57 (ا=1 · ل=30 · ح=8 · د=4 · ي=10 · د=4)",
+          "Stable Iron Isotope: ⁵⁷Fe (1 of 4 stable iron isotopes)"
+        ],
+        [
+          "Match 3 of 3 · The Verse Count",
+          "Verses from Quran's opening to 57:25: 5,100 (Counting from Al-Fatihah to the Iron verse)",
+          "Depth to Solid Iron Core: 5,100 (Kilometres below Earth's surface · Britannica)"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "Iron cannot form on Earth only inside dying stars. The Quran said it was \"sent down\" fourteen centuries before astrophysics confirmed this, and embedded three verifiable numbers about it into the same chapter.",
+      "html": "Iron has the strongest bound nucleus among all elements it is the endpoint of stellar nuclear fusion. Stars that try to fuse iron beyond it collapse. \"Great might\" is not poetic; it is the most precise nuclear description possible."
+    }
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "Gematria decoded",
+      "html": "Watch the Arabic word for iron decode itself. حديد = 26 = atomic number of iron; الحديد = 57 = ⁵⁷Fe stable isotope and chapter number."
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Find 57:25 \"We sent down iron.\" Chapter 57 = ⁵⁷Fe isotope. Gematria of حديد = 26 = atomic number.",
+    "groups": [
+      {
+        "id": "iron",
+        "label": "Iron sent down",
+        "arabic": "ٱلْحَدِيدَ",
+        "color": "#94a3b8",
+        "occurrences": [
+          [
+            57,
+            25
+          ]
+        ]
+      }
+    ]
+  }
+}

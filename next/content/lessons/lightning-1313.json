@@ -1,0 +1,170 @@
+{
+  "id": "lightning-1313",
+  "eyebrow": "Quranic Numerics · The Lightning Incident",
+  "title": "Five independent 13s converged at the exact moment lightning struck a 13-year-old boy.",
+  "subtitle": "Lowestoft, UK Friday August 13, 2010. A boy aged 13 is struck by lightning at precisely 13:13. Quran chapter 13, verse 13:13, written 1,400 years earlier is the verse about thunder and lightning strikes. The chapter is named \"The Thunder.\"",
+  "claim": {
+    "label": "Five 13s",
+    "html": "13 the date · 13:13 the time · 13 his age · 13 the surah · 13:13 the verse"
+  },
+  "questions": [
+    {
+      "prompt": "Surah 13 of the Quran bears a name. What does that name mean?",
+      "options": [
+        {
+          "text": "An-Nahl",
+          "sub": "The Bee Surah 16"
+        },
+        {
+          "text": "Ar-Ra'd · Thunder",
+          "sub": "Surah 13 named after the thunder",
+          "correct": true
+        },
+        {
+          "text": "Al-Hadid",
+          "sub": "Iron Surah 57"
+        }
+      ],
+      "explain": "Ar-Ra'd means Thunder. Verse 13:13 says: \"The thunder glorifies His praise, as do the angels in awe of Him. He sends the thunderbolts and strikes with them whoever He wills.\""
+    },
+    {
+      "prompt": "Five independent events all align on the number 13. The denominators: 365 (days/year), 1440 (minutes/day), 80 (human lifespan in years), 114 (Quran surahs), 6236 (Quran verses). What is the combined probability?",
+      "options": [
+        {
+          "text": "1 in 2.4 million",
+          "sub": "Three denominators multiplied"
+        },
+        {
+          "text": "1 in 240 billion",
+          "sub": "Four denominators multiplied"
+        },
+        {
+          "text": "1 in 2.4 trillion",
+          "sub": "All five denominators: 365×1440×80×114×6236",
+          "correct": true
+        }
+      ],
+      "explain": "365 × 1,440 × 80 × 114 × 6,236 ≈ 2.4 trillion. Five independent events, all pointing to the same number."
+    }
+  ],
+  "lab": {
+    "kind": "facts",
+    "prompt": "Click each card to unlock the documented fact.",
+    "caption": "Each factor is independently verified. Unlock them one by one.",
+    "params": {
+      "items": [
+        {
+          "label": "The Date",
+          "value": "Aug 13",
+          "html": "Lowestoft Seafront Air Festival<br>Friday, August <strong>13</strong>th, 2010"
+        },
+        {
+          "label": "The Time",
+          "value": "13:13",
+          "html": "St John Ambulance records<br>confirm strike at <strong>13:13</strong> precisely"
+        },
+        {
+          "label": "The Victim's Age",
+          "value": "13 yrs",
+          "html": "The boy was <strong>13 years old</strong><br>Treated at James Paget Hospital"
+        },
+        {
+          "label": "The Quran Chapter",
+          "value": "Surah 13",
+          "html": "Named Ar-Ra'd —<br>\"The <strong>Thunder</strong>\" in Arabic"
+        },
+        {
+          "label": "The Verse Number & Content",
+          "value": "13 : 13",
+          "html": "\"He sends the thunderbolts, striking with them <strong>whoever He wills</strong>.\" Quran 13:13, written in 7th century Arabia."
+        }
+      ]
+    },
+    "result": {
+      "title": "Five independent 13-events confirmed.",
+      "html": "Each one alone could be coincidence all five together is a different story."
+    }
+  },
+  "verdict": {
+    "title": "1,400 years before this boy was born.",
+    "table": {
+      "head": [
+        "Factor",
+        "Value",
+        "Denominator"
+      ],
+      "rows": [
+        [
+          "Date of incident",
+          "August 13th",
+          "365 days/year"
+        ],
+        [
+          "Time of strike",
+          "13:13",
+          "1,440 min/day"
+        ],
+        [
+          "Victim's age",
+          "13 years old",
+          "80-year lifespan"
+        ],
+        [
+          "Surah named \"The Thunder\"",
+          "Surah 13",
+          "114 surahs"
+        ],
+        [
+          "Verse about lightning strikes",
+          "13:13",
+          "6,236 verses"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "Five independent 13s. One chapter named \"The Thunder.\" One verse about lightning striking whom God wills. All converging at a single documented moment in 2010.",
+      "html": "The chapter number, verse number, chapter name, and verse content were fixed in the 7th century. No human author could have arranged for a boy to be 13 years old, outdoors, at 13:13, on August 13th, to be struck by a bolt that connects to a verse 1,400 years old. The probability of all five coinciding by chance: less than 1 in 2.4 trillion."
+    }
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "610 CE Mecca, Arabia",
+      "html": "The Quran is revealed. Chapter 13 is named Ar-Ra'd \"The Thunder.\" Verse 13:13 is fixed in position: a verse about thunderbolts striking whom God wills. Written 1,400 years before any of these events existed."
+    },
+    {
+      "kind": "note",
+      "title": "August 13, 2010 Lowestoft, United Kingdom",
+      "html": "A 13-year-old boy is struck by lightning at precisely 13:13 at a public air festival. He survives. Documented by St John Ambulance (time of strike) and James Paget Hospital (patient age and treatment)."
+    },
+    {
+      "kind": "note",
+      "title": "Probability factors",
+      "html": "Date August 13th: 1 specific date out of 365 (1 / 365).<br>Time exactly 13:13: 1 minute out of 1,440 in a day (1 / 1,440).<br>Age exactly 13 years old: 1 year in an 80-year lifespan (1 / 80).<br>Surah 13 named \"The Thunder\": 1 surah out of 114 in the Quran (1 / 114).<br>Verse 13:13 about lightning strikes: 1 verse out of 6,236 in the Quran (1 / 6,236)."
+    },
+    {
+      "kind": "note",
+      "title": "The verse does not only describe lightning striking it continues with a description of God's mercy.",
+      "html": "The boy survived. The full verse 13:13 ends: \"Yet they dispute about God and He is tremendous in might.\""
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Navigate to verse 13:13 the verse about thunderbolts striking whom Allah wills",
+    "groups": [
+      {
+        "id": "thunder",
+        "label": "Thunderbolts",
+        "arabic": "الصَّوَاعِقَ",
+        "color": "#38bdf8",
+        "occurrences": [
+          [
+            13,
+            13
+          ]
+        ]
+      }
+    ]
+  }
+}

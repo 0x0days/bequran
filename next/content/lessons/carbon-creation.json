@@ -1,0 +1,196 @@
+{
+  "id": "carbon-creation",
+  "eyebrow": "Quranic Numerics · Carbon Creation",
+  "title": "Carbon is the building block of all life atomic number 6, mass number 12. The Quran's creation vocabulary contains exactly 6 distinct materials. The creation word for clay appears exactly 12 times.",
+  "subtitle": "Every atom has an <strong>atomic number</strong> the count of protons in its nucleus. Carbon's is 6, which is why it's element 6 on the periodic table. Carbon also has a <strong>mass number</strong> the total count of protons plus neutrons. The most stable, abundant form of carbon is C-12: 6 protons and 6 neutrons, mass number 12. These two numbers 6 and 12 define carbon. They were first precisely established in the 19th and 20th centuries. The Quran was recorded in the 7th century.",
+  "claim": {
+    "label": "C — Carbon",
+    "html": "6 Atomic number (6 protons) · 12 Mass number (C-12) (6p + 6n)"
+  },
+  "questions": [
+    {
+      "prompt": "The word <span lang=\"ar\" dir=\"rtl\">طِين</span> (ṭīn = clay) appeared in several of those cards. It is the central creation material. How many times does <span lang=\"ar\" dir=\"rtl\">طِين</span> appear across the entire Quran?",
+      "options": [
+        {
+          "text": "6 times",
+          "sub": "The number of distinct creation material types"
+        },
+        {
+          "text": "12 times",
+          "sub": "Across all surahs of the Quran",
+          "correct": true
+        },
+        {
+          "text": "20 times",
+          "sub": "Including all related root forms"
+        }
+      ],
+      "explain": "12 matching carbon's mass number. C-12 has 6 protons + 6 neutrons = 12."
+    }
+  ],
+  "lab": {
+    "kind": "facts",
+    "prompt": "The Quran uses 6 different Arabic words to describe the material of creation. Tap each card to learn what it means.",
+    "caption": "A note on Arabic: The Arabic text is shown as it appears in the Quran. Italicized text below each word shows how to say it. You don't need to read Arabic the English meaning is revealed when you tap.",
+    "params": {
+      "items": [
+        {
+          "label": "<span lang=\"ar\" dir=\"rtl\">تُرَاب</span> · turāb",
+          "value": "Earth / Dust",
+          "html": "The raw mineral ground the elemental origin before water is added."
+        },
+        {
+          "label": "<span lang=\"ar\" dir=\"rtl\">طِين</span> · ṭīn",
+          "value": "Clay",
+          "html": "Earth mixed with water. Moldable. The most-used creation word appears 12 times."
+        },
+        {
+          "label": "<span lang=\"ar\" dir=\"rtl\">صَلْصَال</span> · ṣalṣāl",
+          "value": "Dried Ringing Clay",
+          "html": "Clay left to dry until it rings when struck, like fired pottery. Quran 15:26 &amp; 55:14."
+        },
+        {
+          "label": "<span lang=\"ar\" dir=\"rtl\">حَمَإٍ مَسْنُون</span> · ḥama' masnūn",
+          "value": "Altered Dark Mud",
+          "html": "Old, shaped, darkened mud clay transformed by time. Quran 15:26."
+        },
+        {
+          "label": "<span lang=\"ar\" dir=\"rtl\">طِينٍ لَازِب</span> · ṭīn lāzib",
+          "value": "Adhesive Clay",
+          "html": "Clay that sticks and clings emphasizing the binding quality of matter. Quran 37:11."
+        },
+        {
+          "label": "<span lang=\"ar\" dir=\"rtl\">سُلَالَةٍ مِن طِين</span> · sulālah min ṭīn",
+          "value": "Essence of Clay",
+          "html": "The refined extract drawn from clay life distilled to its pure form. Quran 23:12."
+        }
+      ]
+    },
+    "result": {
+      "title": "6 creation materials",
+      "html": "All 6 creation materials matching carbon's atomic number (6 protons)."
+    }
+  },
+  "verdict": {
+    "title": "The Quran's creation vocabulary encodes both of carbon's defining atomic constants.",
+    "html": "6 creation materials · 12 occurrences of ṭīn (clay) = Carbon atomic number · Carbon mass number",
+    "stats": [
+      {
+        "value": 6,
+        "label": "creation materials"
+      },
+      {
+        "value": 12,
+        "label": "occurrences of ṭīn (clay)"
+      }
+    ],
+    "table": {
+      "head": [
+        "Scientific fact",
+        "Discovered",
+        "Gap"
+      ],
+      "rows": [
+        [
+          "Carbon atomic number (6 protons)",
+          "Moseley, 1913",
+          "~1,300 years"
+        ],
+        [
+          "C-12 mass number model",
+          "20th century",
+          "~1,300 years"
+        ],
+        [
+          "DNA double helix structure",
+          "Watson & Crick, 1953",
+          "~1,343 years"
+        ],
+        [
+          "Human chromosome count (46)",
+          "Tjio & Levan, 1955",
+          "~1,345 years"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "Six creation materials the Quran's vocabulary for the substance of human existence match the six protons that define the atom all life is built from. The clay word counts twelve, matching the mass of carbon's most stable isotope.",
+      "html": "Carbon's atomic number was established by Moseley in 1913. C-12 was defined in the 20th century. The Quran's creation vocabulary was fixed in the 7th century. The numbers are exact. The gap is 1,300 years."
+    }
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "See both facts together",
+      "html": "Quran 6 = Science 6: distinct creation materials in the Quran = Carbon atomic number, 6 protons.<br>Quran 12 = Science 12: occurrences of ṭīn (clay) in the Quran = Carbon mass number, C-12 (6p + 6n).<br>Two numbers 6 and 12 embedded in a 7th-century text. Carbon's atomic constants weren't discovered until 1,300 years later."
+    },
+    {
+      "kind": "note",
+      "title": "Why carbon?",
+      "html": "Carbon is the only atom that can form the long, stable chains needed for DNA, proteins, and sugars. Every amino acid, every nucleotide, every sugar molecule has a carbon backbone. Carbon-12 is the most abundant isotope it is literally the \"clay\" of life at the atomic level."
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Count every طين (clay) in the Quran the answer is 12, matching Carbon-12",
+    "groups": [
+      {
+        "id": "clay",
+        "label": "Clay",
+        "arabic": "طين",
+        "color": "#86efac",
+        "occurrences": [
+          [
+            3,
+            49
+          ],
+          [
+            5,
+            110
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            17,
+            61
+          ],
+          [
+            23,
+            12
+          ],
+          [
+            28,
+            38
+          ],
+          [
+            32,
+            7
+          ],
+          [
+            37,
+            11
+          ],
+          [
+            38,
+            71
+          ],
+          [
+            38,
+            76
+          ],
+          [
+            51,
+            33
+          ]
+        ]
+      }
+    ]
+  }
+}

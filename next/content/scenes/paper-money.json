@@ -1,0 +1,10 @@
+{
+ "scene": "forge",
+ "params": {
+  "variant": "money",
+  "verse": "18:19",
+  "quranYear": 610,
+  "jiaoziYear": 1000,
+  "gap": 400
+ }
+}

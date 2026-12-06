@@ -1,0 +1,1 @@
+{ "scene": "swarm", "params": { "variant": "mosquito", "mosquito": { "hostLabel": "Female mosquito", "hostAr": "بَعُوضَة", "parasiteLabel": "Culicoides anophelis", "midges": 14, "year": 1922, "phrase": "فَمَا فَوْقَهَا" } } }

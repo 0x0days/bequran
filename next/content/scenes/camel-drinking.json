@@ -1,0 +1,1 @@
+{ "scene": "swarm", "params": { "variant": "camel", "camel": { "liters": 200, "minutes": 3, "rate": 66.7, "mass": 600, "seconds": 9 } } }

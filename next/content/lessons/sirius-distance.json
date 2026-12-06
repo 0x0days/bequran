@@ -1,0 +1,203 @@
+{
+  "id": "sirius-distance",
+  "eyebrow": "Quranic Numerics · Earth–Sirius Distance",
+  "title": "Surah 53 is \"The Star.\" It names exactly one star in the entire Quran: Sirius. The distance to Sirius 8.6 light-years is encoded in that same surah twice, in two different units.",
+  "subtitle": "861 letters from the Star verse to the Earth verse encoding 8.61 light-years. Then 86 words from the Earth verse to Sirius encoding 8.6 light-years. Both measurements point to the same astronomical fact. The surah was named \"The Star\" 1,200 years before stellar distances could be measured.",
+  "claim": {
+    "label": "= 8.6 light-years from Earth",
+    "html": "<span lang=\"ar\" dir=\"rtl\">ٱلنَّجْمِ</span> (53:1 · The Star) → 861 letters → <span lang=\"ar\" dir=\"rtl\">ٱلْأَرْضِ</span> (53:32 · The Earth) → 86 words → <span lang=\"ar\" dir=\"rtl\">ٱلشِّعْرَىٰ</span> (53:49 · Sirius)"
+  },
+  "questions": [
+    {
+      "prompt": "Surah 53 of the Quran is named \"An-Najm.\" What does an-najm (<span lang=\"ar\" dir=\"rtl\">النَّجْم</span>) mean in Arabic?",
+      "options": [
+        {
+          "text": "The Moon",
+          "sub": "The moon's name is al-qamar"
+        },
+        {
+          "text": "The Planet",
+          "sub": "Planets have different Arabic names"
+        },
+        {
+          "text": "The Star",
+          "sub": "An-najm the only surah named after a star",
+          "correct": true
+        }
+      ],
+      "explain": "An-najm means \"The Star.\" The surah opens with an oath by a star (53:1), refers to Earth (53:32), and names Sirius by name (53:49) the only star named in the entire Quran."
+    },
+    {
+      "prompt": "The modern measured distance from Earth to Sirius is 8.60 ± 0.04 light-years (Hipparcos satellite, 1989). The Quran's two encodings are 8.61 (letters) and 8.6 (words). Which statement is true?",
+      "options": [
+        {
+          "text": "Neither encoding falls within the range",
+          "sub": "8.61 is outside 8.60 ± 0.04"
+        },
+        {
+          "text": "Only the word count (8.6) matches",
+          "sub": "The letter count of 8.61 is too high"
+        },
+        {
+          "text": "Both encodings fall within the uncertainty range",
+          "sub": "8.56 to 8.64 ly both 8.6 and 8.61 are inside",
+          "correct": true
+        }
+      ],
+      "explain": "8.60 ± 0.04 means the range is 8.56–8.64 ly. Both 8.61 (letters) and 8.6 (words) fall within this range. No rounding, no selection."
+    }
+  ],
+  "lab": {
+    "kind": "equation",
+    "prompt": "Two units. Two segments. The same distance encoded at two levels of precision.",
+    "caption": "Count the letters in the first segment and the words in the second. They are independent run them in any order.",
+    "params": {
+      "steps": [
+        {
+          "label": "Letters after <span lang=\"ar\" dir=\"rtl\">ٱلنَّجْمِ</span> in 53:1",
+          "value": 6
+        },
+        {
+          "label": "53:2 through 53:31",
+          "value": 783,
+          "op": "+"
+        },
+        {
+          "label": "Letters before <span lang=\"ar\" dir=\"rtl\">ٱلْأَرْضِ</span> in 53:32",
+          "value": 70,
+          "op": "+"
+        },
+        {
+          "label": "Last letter of <span lang=\"ar\" dir=\"rtl\">ٱلنَّجْمِ</span>",
+          "value": 1,
+          "op": "+"
+        },
+        {
+          "label": "First letter of <span lang=\"ar\" dir=\"rtl\">ٱلْأَرْضِ</span>",
+          "value": 1,
+          "op": "+"
+        }
+      ],
+      "result": {
+        "value": 861,
+        "label": "Letters, 53:1 → 53:32 (inclusive) = 8.61 light-years"
+      },
+      "science": {
+        "value": 8.6,
+        "label": "Sirius distance (Hipparcos, 1989): 8.60 ± 0.04",
+        "unit": "ly"
+      }
+    },
+    "result": {
+      "title": "Both encode: 8.6 light-years Earth to Sirius",
+      "html": "861 letters ↔ 86 words. Words 53:32 → 53:49: after <span lang=\"ar\" dir=\"rtl\">ٱلْأَرْضِ</span> in 53:32: 13; 53:33 through 53:48: 69; 53:49 through <span lang=\"ar\" dir=\"rtl\">ٱلشِّعْرَىٰ</span>: 4; total 86. 8.61 ly (letters) · 8.6 ly (words) · Actual: 8.60 ± 0.04 ly"
+    }
+  },
+  "verdict": {
+    "title": "One surah. One star. Two encodings. Both exact. Measured 1,200 years after the text was written.",
+    "html": "<strong>The scale relationship is exact:</strong> 8.61 light-years = 861 centi-light-years. 8.6 light-years = 86 deci-light-years. The letter count encodes one more decimal of precision than the word count and both are measured within the same 18-verse surah, with Earth as the midpoint between the Star and Sirius.",
+    "stats": [
+      {
+        "value": 861,
+        "label": "letters · 53:1 → 53:32 · = 8.61 ly"
+      },
+      {
+        "value": 86,
+        "label": "words · 53:32 → 53:49 · = 8.6 ly"
+      }
+    ],
+    "table": {
+      "head": [
+        "Property",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Star",
+          "Sirius (α Canis Majoris)"
+        ],
+        [
+          "Arabic name in Quran",
+          "<span lang=\"ar\" dir=\"rtl\">ٱلشِّعْرَىٰ</span>"
+        ],
+        [
+          "Distance from Earth",
+          "8.60 ± 0.04 ly"
+        ],
+        [
+          "Apparent magnitude",
+          "−1.46"
+        ],
+        [
+          "Letter encoding (53:1→53:32)",
+          "861 = 8.61 ly"
+        ],
+        [
+          "Word encoding (53:32→53:49)",
+          "86 = 8.6 ly"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "A 7th-century text in Arabia names the brightest star in the sky by name. Within the surah named \"The Star,\" the precise distance to that star is embedded twice once in letters, once in words. The Earth sits exactly between these two encodings, as the midpoint verse.",
+      "html": "The star was named. The distance was unknown. The encoding was already in the text waiting 1,200 years for the science to catch up and confirm it. Both figures land inside the modern measurement uncertainty of 8.60 ± 0.04 light-years."
+    }
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "Chance",
+      "html": "Word count landing on 86 (chance): ~1 in 60. Letter count landing on 861 (chance): ~1 in 1,441. Both encodings in the same surah: ~1 in 86,000."
+    },
+    {
+      "kind": "note",
+      "title": "7th century Arabia 610 CE",
+      "html": "The Quran is revealed. Surah 53 opens with an oath by the star. It names Sirius as being under God's lordship addressing tribes who worshipped it. The word \"<span lang=\"ar\" dir=\"rtl\">الشعرى</span>\" appears for the first and only time in the Quran. Stellar distances: completely impossible to measure anywhere on Earth. The concept of a light-year does not exist."
+    },
+    {
+      "kind": "note",
+      "title": "1838 CE Königsberg, Prussia",
+      "html": "Friedrich Bessel measures the first stellar parallax for the star 61 Cygni. This is the first time any stellar distance is measured. Humanity now knows that stars are light-years away. ~1,228 years after the Quran. Sirius's distance measured with precision only decades later."
+    },
+    {
+      "kind": "note",
+      "title": "Modern Hipparcos satellite (1989)",
+      "html": "The European Space Agency's Hipparcos mission measures Sirius's parallax to unprecedented precision: 8.60 ± 0.04 light-years. The Quranic letter count of 861 falls within this uncertainty range. The word count of 86 encodes the same value at one decimal place. Verified: Tanzil Ḥafṣ/Uthmānī text · arabic letters only, no diacritics"
+    },
+    {
+      "kind": "note",
+      "html": "<strong>The surah's own name is <span lang=\"ar\" dir=\"rtl\">النجم</span> \"The Star.\"</strong> The distance encoding is not hidden in an arbitrary passage. It sits in the surah explicitly devoted to the star, with the anchor verses being the star oath (53:1), the human origin (53:32), and the only named star in the Quran (53:49)."
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Find 53:1 \"By the star\" and 53:49 \"the Sirius (الشعرى).\" 861 letters between them = 8.61 light-years to Sirius.",
+    "groups": [
+      {
+        "id": "star",
+        "label": "By the Star (oath)",
+        "arabic": "ٱلنَّجْمِ",
+        "color": "#93c5fd",
+        "occurrences": [
+          [
+            53,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "sirius",
+        "label": "Sirius only named star",
+        "arabic": "ٱلشِّعْرَىٰ",
+        "color": "#fcd34d",
+        "occurrences": [
+          [
+            53,
+            49
+          ]
+        ]
+      }
+    ]
+  }
+}

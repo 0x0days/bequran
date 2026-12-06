@@ -1,0 +1,170 @@
+{
+ "id": "wind-atmosphere",
+ "eyebrow": "Quranic Numerics · Wind & Atmosphere",
+ "title": "A 7th-century text says wind exists in a bounded zone - modern science placed that boundary at exactly 100 km.",
+ "subtitle": "Wind is simply air moving. No air means no wind. Earth's air - the atmosphere - stretches from the ground up to about 100 km. Above that is space: no air, no wind, silence. The Quran says wind operates \"between the sky and the earth.\" The word <em>between</em> (<span lang=\"ar\" dir=\"rtl\">بين</span>) means bounded - with a bottom and a top. It didn't say wind is \"in the sky\" or \"everywhere.\" It said \"between\" - meaning wind has a ceiling. Modern science confirmed this ceiling at 100 km, the Kármán Line, named after aerodynamicist Theodore von Kármán.",
+ "verses": [
+  {
+   "ref": "2:164",
+   "surah": "Al-Baqarah",
+   "ar": "وَتَصْرِيفِ الرِّيَاحِ وَالسَّحَابِ الْمُسَخَّرِ <mark>بَيْنَ السَّمَاءِ وَالْأَرْضِ</mark>",
+   "en": "\"...and the directing of the winds and the clouds controlled <mark>between the sky and the earth</mark>...\""
+  }
+ ],
+ "claim": {
+  "label": "The Discovery",
+  "html": "<span lang=\"ar\" dir=\"rtl\">بَيْنَ السَّمَاءِ وَالْأَرْضِ</span> (Quran 2:164 · \"between the sky and earth\") = 100 km, the Kármán Line where atmosphere ends."
+ },
+ "questions": [
+  {
+   "prompt": "In Surah Al-Baqarah 2:164, where does the Quran say winds and clouds operate?",
+   "options": [
+    {
+     "text": "Everywhere in space with no limit",
+     "sub": "Wind extends infinitely beyond Earth - no boundary"
+    },
+    {
+     "text": "<span lang=\"ar\" dir=\"rtl\">بَيْنَ السَّمَاءِ وَالْأَرْضِ</span>",
+     "sub": "Between the sky and the earth",
+     "correct": true
+    },
+    {
+     "text": "Only at ground level, never above it",
+     "sub": "Wind stays on the surface and never rises into the sky"
+    }
+   ],
+   "explain": "2:164 explicitly places winds and clouds \"between the sky and the earth\" not throughout the heavens."
+  },
+  {
+   "prompt": "You may have heard of \"solar wind.\" Does it prove wind exists in outer space?",
+   "options": [
+    {
+     "text": "Yes - solar wind is regular wind in space",
+     "sub": "Wind blows through empty space just like it does on Earth"
+    },
+    {
+     "text": "Solar wind is just atmospheric wind that faded",
+     "sub": "Earth's wind gradually weakens as it leaves the atmosphere"
+    },
+    {
+     "text": "No - solar wind is plasma, not air moving",
+     "sub": "It is charged particles from the Sun - a different phenomenon entirely, not atmospheric wind",
+     "correct": true
+    }
+   ],
+   "explain": "Solar wind is charged plasma from the Sun electrons and protons, not gas molecules. It is not atmospheric wind and does not exist between sky and earth."
+  }
+ ],
+ "lab": {
+  "kind": "scale",
+  "prompt": "Reveal both sources then see what they agree on.",
+  "caption": "Source 1: Quran 2:164, \"...the directing of the winds and clouds controlled between the sky and the earth...\" Source 2: modern atmospheric science. Wind is air moving. Air exists only inside Earth's atmosphere - from the ground up to about 100 km altitude. Above 100 km is space. The International Space Station orbits at ~400 km in total silence.",
+  "params": {
+   "unit": "km",
+   "log": false,
+   "items": [
+    {
+     "label": "Kármán Line (atmosphere ends)",
+     "value": 100,
+     "color": "#2dd4bf"
+    },
+    {
+     "label": "International Space Station orbit (~400 km)",
+     "value": 400,
+     "color": "#94a3b8"
+    }
+   ],
+   "marker": {
+    "value": 100,
+    "label": "Kármán Line"
+   }
+  },
+  "result": {
+   "title": "Both agree",
+   "html": "The Quran restricts wind to \"between the sky and earth\". Modern science defines that exact boundary at 100 km altitude - the Kármán Line. Both agree: wind is confined to the atmosphere \"between the sky and earth.\" Beyond 100 km, no wind exists."
+  }
+ },
+ "verdict": {
+  "title": "\"Between the sky and earth\" - the Quran's 7th-century boundary for wind matches exactly where modern science drew the Kármán Line at 100 km.",
+  "html": "<strong>Why the word \"between\" (<span lang=\"ar\" dir=\"rtl\">بين</span>) is the key:</strong> The Arabic word <em>bayna</em> means \"between\" - something with two sides, a lower limit and an upper limit. The Quran didn't say wind is \"in the sky\" or \"everywhere.\" It said \"between\" the sky and earth - meaning wind has a floor and a ceiling. Modern science confirmed this: wind's floor is the ground, and wind's ceiling is the Kármán Line at 100 km, identified by Theodore von Kármán.",
+  "stats": [
+   {
+    "value": 100,
+    "suffix": " km",
+    "label": "where Earth's atmosphere ends (Kármán Line)"
+   },
+   {
+    "value": 1350,
+    "prefix": "~",
+    "label": "years before humans could verify this"
+   }
+  ],
+  "table": {
+   "head": [
+    "What happened",
+    "Detail"
+   ],
+   "rows": [
+    [
+     "Quran revealed",
+     "~610 CE"
+    ],
+    [
+     "Quran places wind",
+     "\"Between\" sky and earth - bounded, with a ceiling"
+    ],
+    [
+     "Science draws atmosphere boundary",
+     "100 km - Kármán Line (Theodore von Kármán)"
+    ],
+    [
+     "Wind above 100 km",
+     "None - no air exists there to move"
+    ],
+    [
+     "Years before humans could verify this",
+     "~1,350 years"
+    ]
+   ]
+  },
+  "takeaway": {
+   "title": "The Quran says winds and clouds are controlled \"between the sky and the earth.\" Modern science confirms that atmospheric wind - air moving - exists only within Earth's atmosphere, ending at the Kármán Line 100 km up. The word \"between\" places wind in a bounded zone, and science drew that exact boundary at 100 km.",
+   "html": "In the 7th century, no human had left the atmosphere to observe that wind stops at a specific altitude. The only way to know this was to go there - which didn't happen until the 1960s - or to receive the knowledge from elsewhere. The Quran's statement was verified for the first time over 1,300 years after it was revealed."
+  }
+ },
+ "validator": {
+  "mode": "locate",
+  "title": "Read it yourself in the Quran",
+  "subtitle": "Find 2:164 winds \"between the sky and earth.\" Confirmed by space travel: wind stops at the Kármán Line, 100 km up.",
+  "groups": [
+   {
+    "id": "wind",
+    "label": "Wind between sky and earth",
+    "arabic": "الرِّيَاحِ",
+    "color": "#2dd4bf",
+    "occurrences": [
+     [
+      2,
+      164
+     ],
+     [
+      30,
+      48
+     ]
+    ]
+   }
+  ]
+ },
+ "extras": [
+  {
+   "kind": "note",
+   "title": "The verse groups three things - and all three share the same boundary",
+   "html": "<strong>Step 1:</strong> \"Winds\" - air moving, which needs air to exist. <strong>Step 2:</strong> \"Clouds\" - water vapor, which only forms inside the atmosphere. <strong>Step 3:</strong> \"Between sky and earth\" - a bounded zone with a top and bottom. <strong>The connection:</strong> all three things the Quran groups together exist in exactly one place - Earth's atmosphere, which ends at 100 km. The verse doesn't just describe wind correctly in isolation - it places wind next to clouds in the same bounded zone, and science confirms both stop at the same line."
+  },
+  {
+   "kind": "note",
+   "title": "Why \"solar wind\" doesn't change anything",
+   "html": "\"Solar wind\" is a name for charged particles (plasma) streaming from the Sun. It is not air moving - it has no air molecules, no gas, no connection to atmospheric wind. Science gives it a different name because it is a different phenomenon. The Quran describes atmospheric wind - the movement of air within a planet's atmosphere. That wind, as the verse states, exists \"between the sky and the earth\" - bounded, with a ceiling at 100 km."
+  }
+ ]
+}

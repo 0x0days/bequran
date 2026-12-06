@@ -1,0 +1,10 @@
+{ "scene": "monument", "params": {
+  "variant": "mourning",
+  "ref": "44:29",
+  "verse": "Neither heaven nor earth wept over them",
+  "belief": "The sky weeps, the stars shake, the keepers of the gods tremble",
+  "beliefSource": "Pyramid texts",
+  "revealed": 610,
+  "deciphered": 1822,
+  "sealed": 1200
+} }

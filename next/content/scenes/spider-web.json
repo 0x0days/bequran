@@ -1,0 +1,16 @@
+{
+  "scene": "weave",
+  "params": {
+    "radials": 28,
+    "turns": 22,
+    "silkMeters": 20,
+    "verb": "اتَّخَذَتْ",
+    "labels": { "build": "<span lang=\"ar\" dir=\"rtl\">اتَّخَذَتْ</span>&nbsp; She builds a house", "wind": "Wind", "prey": "Throw in prey", "silk": "Silk per rebuild", "intact": "Strands intact" },
+    "captions": {
+      "intro": "<b><span lang=\"ar\" dir=\"rtl\">اتَّخَذَتْ</span></b> “She builds a house”: the female verb. Adult female spiders build typical webs; males do not. Grab a thread to pluck it, raise the wind, or throw in prey.",
+      "building": "She lays the frame, then the radials from the hub. Up to <b>20 meters of silk</b> go into each rebuild.",
+      "spiral": "Now the capture spiral, round and round. A rebuild that comes <b>often every night</b>.",
+      "torn": "“The most fragile of houses is the spider's house.” Wind, rain, dust and every caught insect tear it, so she spins <b>20 m of silk</b> again, often every night."
+    }
+  }
+}

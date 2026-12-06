@@ -1,0 +1,66 @@
+{
+ "scene": "balance",
+ "params": {
+  "variant": "ring",
+  "total": 286,
+  "center": 143,
+  "word": "وَسَطًا",
+  "sections": [
+   {
+    "key": "A",
+    "from": 1,
+    "to": 20,
+    "mirror": {
+     "from": 285,
+     "to": 286
+    },
+    "theme": "Faith & Unbelief.",
+    "color": "#60a5fa"
+   },
+   {
+    "key": "B",
+    "from": 21,
+    "to": 39,
+    "mirror": {
+     "from": 254,
+     "to": 284
+    },
+    "theme": "Creation & Knowledge: Adam taught the names, then Ayat al-Kursi.",
+    "color": "#a78bfa"
+   },
+   {
+    "key": "C",
+    "from": 40,
+    "to": 103,
+    "mirror": {
+     "from": 178,
+     "to": 253
+    },
+    "theme": "Laws given to the Jews, then laws given to Muslims.",
+    "color": "#34d399"
+   },
+   {
+    "key": "D",
+    "from": 104,
+    "to": 141,
+    "mirror": {
+     "from": 153,
+     "to": 177
+    },
+    "theme": "Ibrahim was tested, then Muslims will be tested.",
+    "color": "#f472b6"
+   },
+   {
+    "key": "E",
+    "from": 143,
+    "to": 143,
+    "theme": "The centre",
+    "color": "#e9c77f"
+   }
+  ],
+  "captions": {
+   "start": "Al-Baqarah’s <b>286 verses</b> as a ring, verse 143 at the top. Press <b>Fold</b>: each section finds its mirror on the other side.",
+   "end": "<b>286 ÷ 2 = 143.</b> The centre verse contains <b>وَسَطًا</b>, \"middle\": \"We have made you a middle nation\", the turning of the Qibla."
+  }
+ }
+}

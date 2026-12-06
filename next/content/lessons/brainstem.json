@@ -1,0 +1,149 @@
+{
+  "id": "brainstem",
+  "title": "Brainstem",
+  "verses": [
+    {
+      "ref": "39:42",
+      "surah": "Az-Zumar",
+      "ar": "اللَّهُ يَتَوَفَّى الْأَنْفُسَ حِينَ مَوْتِهَا وَالَّتِي <mark>لَمْ تَمُتْ فِي مَنَامِهَا</mark>",
+      "en": "\"Allah takes the souls at the time of their death, and <mark>those that have not died during their sleep.</mark> He retains those for whom He has decreed death, and releases the others until a predetermined time.\""
+    }
+  ],
+  "claim": {
+    "label": "Same Organ Two Fates",
+    "html": "The Quran explicitly links <strong>sleep and death</strong> as two versions of the same event souls taken, some returned, some not. Skeptics called this a poetic mistake: sleep and death have nothing in common biologically.<br><br>Science has now proven they share the same organ: the <strong>brainstem</strong>. It controls the sleep-wake cycle and brainstem death is legally sufficient for death certification in multiple countries. The same structure that puts you to sleep each night is the structure whose failure ends your life."
+  },
+  "questions": [
+    {
+      "prompt": "The brainstem is the stalk connecting the spinal cord to the brain. According to the 2018 Neurology study, what does it regulate?",
+      "options": [
+        {
+          "text": "Memory formation and long-term recall only it is a relay station between body and higher brain centers"
+        },
+        {
+          "text": "The sleep-wake cycle, cardiovascular function, and respiration all critical to both consciousness and survival",
+          "sub": "Neurology · Brainstem integration of arousal, sleep, cardiovascular, and respiratory control · 2018. \"The brainstem contains several critical areas involved in control of behavioral arousal, wake-sleep cycle, cardiovascular function, and respiration.\"",
+          "correct": true
+        },
+        {
+          "text": "Vision and hearing processing it connects sensory organs to the visual and auditory cortex"
+        }
+      ],
+      "explain": "The 2018 Neurology study confirmed the brainstem controls arousal, the wake-sleep cycle, heart rate, and respiration all simultaneously. It is the hub that keeps you alive and governs whether you sleep or stay awake."
+    },
+    {
+      "prompt": "What does \"brainstem death\" mean and how does it connect to the Quran's linking of sleep and death?",
+      "options": [
+        {
+          "text": "Brainstem death means the cortex has failed the thinking brain is dead but the brainstem keeps the body alive automatically"
+        },
+        {
+          "text": "Brainstem death is a minor condition easily reversed doctors commonly resuscitate patients after brainstem failure"
+        },
+        {
+          "text": "Brainstem death is legally certified as death itself in multiple countries the same organ that controls sleep each night is the organ whose permanent failure constitutes death. Sleep and death share one structure.",
+          "sub": "Wikipedia · Brainstem Death · 2022 UK, India, Trinidad & Tobago",
+          "correct": true
+        }
+      ],
+      "explain": "Brainstem death is legally certified as death in the UK, India, and Trinidad & Tobago. \"Death of the brainstem alone is sufficient to produce death.\" The brainstem governs sleep each night. Its permanent failure is death. One organ two states."
+    },
+    {
+      "prompt": "Quran 39:42 says Allah takes souls \"at death AND during sleep.\" What makes this verse scientifically significant, not just poetic?",
+      "options": [
+        {
+          "text": "It is purely metaphorical sleep \"feels like\" death, and the Quran used this common poetic comparison found in many ancient cultures"
+        },
+        {
+          "text": "The verse is about the soul's weight scientists later measured that the human body loses weight during sleep, proving a \"soul\" departs"
+        },
+        {
+          "text": "The Quran treats sleep and death as the same biological event \"souls taken\" in both. Science confirmed this: the brainstem governs sleep and brainstem failure IS death. One organ connects both. The Quran stated the biological link 1,400 years before anatomy discovered it.",
+          "sub": "<span lang=\"ar\" dir=\"rtl\">يَتَوَفَّى الْأَنْفُسَ حِينَ مَوْتِهَا وَالَّتِي لَمْ تَمُتْ فِي مَنَامِهَا</span> 39:42 · death and sleep same mechanism",
+          "correct": true
+        }
+      ],
+      "explain": "Quran 39:42 treats sleep and death as the same event: souls taken, some temporarily returned. Modern science identified the mechanism: the brainstem governs sleep, and brainstem failure IS death. The Quran described this biological link 1,400 years before neuroscience confirmed it."
+    }
+  ],
+  "lab": {
+    "kind": "facts",
+    "prompt": "What does \"brainstem death\" mean and how does it connect to the Quran's linking of sleep and death?",
+    "caption": "Dual anatomy view: the same organ in two states.",
+    "params": {
+      "items": [
+        {
+          "label": "BRAINSTEM → SLEEP",
+          "value": "Sleep-wake cycle",
+          "html": "\"The brainstem contains several critical areas involved in control of behavioral arousal, wake-sleep cycle, cardiovascular function, and respiration.\" (Neurology, 2018)"
+        },
+        {
+          "label": "BRAINSTEM → DEATH",
+          "value": "Legally certified death",
+          "html": "Brainstem death is legally certified as death in the UK, India, and Trinidad & Tobago."
+        }
+      ]
+    },
+    "result": {
+      "title": "One organ two states.",
+      "html": "The brainstem governs sleep each night. Its permanent failure is death."
+    }
+  },
+  "verdict": {
+    "title": "Years before science confirmed sleep & death share the brainstem",
+    "html": "Every night, the brainstem dims consciousness and cycles your body through sleep. And when the brainstem fails permanently that is death. Not heart failure, not brain failure: <strong>brainstem failure.</strong> In the UK, India, and elsewhere, this alone is sufficient to legally certify death.<br><br>Quran 39:42 links sleep and death as one event souls taken, some temporarily, some permanently. The verse doesn't say sleep <em>feels like</em> death. It says the same act occurs in both: the soul is taken. What science revealed in modern times is that the same physical organ the brainstem is the mechanism of both.",
+    "stats": [
+      {
+        "value": 1400,
+        "label": "Years before science confirmed sleep & death share the brainstem"
+      },
+      {
+        "value": 1,
+        "label": "Organ brainstem governs both sleep and death"
+      },
+      {
+        "value": 3,
+        "label": "Countries certify death by brainstem death alone"
+      }
+    ],
+    "takeaway": {
+      "title": "One organ.",
+      "html": "A 7th-century man in Arabia, with no knowledge of neuroscience, wrote a verse that <em>precisely describes the brainstem</em>: one organ that controls the cycle of sleep, and whose cessation is death itself."
+    }
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "Neurology · 2018 · Brainstem integration of arousal, sleep, cardiovascular, and respiratory control",
+      "html": "\"The brainstem contains several critical areas involved in control of behavioral arousal, wake-sleep cycle, cardiovascular function, and respiration… Some of the findings provide insight into the brainstem pathophysiology of disorders such as… sudden infantile death syndrome, and sudden unexpected death in epilepsy.\""
+    },
+    {
+      "kind": "note",
+      "title": "Wikipedia · Brainstem Death · 2022",
+      "html": "\"Death of the brainstem alone is sufficient to produce this state [death]. A person is dead when consciousness and the ability to breathe are permanently lost, regardless of continuing life in the body and parts of the brain.\""
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read the verses yourself",
+    "subtitle": "39:42 links sleep and death as one event. 6:60 repeats it. The brainstem governs both confirmed by modern neuroscience.",
+    "groups": [
+      {
+        "id": "death-sleep",
+        "label": "Sleep and death one event",
+        "arabic": "يَتَوَفَّى",
+        "color": "#22d3ee",
+        "occurrences": [
+          [
+            39,
+            42
+          ],
+          [
+            6,
+            60
+          ]
+        ]
+      }
+    ]
+  }
+}

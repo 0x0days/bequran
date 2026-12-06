@@ -1,0 +1,8 @@
+# The live site is the rebuilt version in next/. The old root pages are now build inputs only
+# (metadata, SEO blocks, API files); nothing at the repo root is published directly.
+[build]
+  command = "node next/scripts/build.mjs"
+  publish = "next/dist"
+
+[build.environment]
+  NODE_VERSION = "22"

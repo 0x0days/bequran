@@ -1,0 +1,34 @@
+{
+ "scene": "cosmos",
+ "params": {
+  "variant": "bigbang",
+  "detonate": "Tear it apart · فَفَتَقْنَاهُمَا",
+  "events": [
+   {
+    "year": 610,
+    "label": "Quran 21:30: the heavens and the Earth were meshed together (رَتْقًا), then ripped apart (فَفَتَقْنَاهُمَا).",
+    "state": "ratq"
+   },
+   {
+    "year": 1927,
+    "label": "Georges Lemaître proposes the Big Bang: the singularity, رَتْقًا.",
+    "state": "singularity"
+   },
+   {
+    "year": 1929,
+    "label": "Hubble: the universe is expanding (فَفَتَقْنَاهُمَا).",
+    "state": "expand"
+   },
+   {
+    "year": 1964,
+    "label": "Penzias &amp; Wilson confirm the Big Bang with the cosmic microwave background.",
+    "state": "cmb"
+   },
+   {
+    "year": 1998,
+    "label": "Accelerating expansion: dark energy discovered (Nobel Prize in Physics 2011).",
+    "state": "dark"
+   }
+  ]
+ }
+}

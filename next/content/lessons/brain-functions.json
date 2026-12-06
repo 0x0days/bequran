@@ -1,0 +1,157 @@
+{
+  "id": "brain-functions",
+  "eyebrow": "Quranic Numerics · Brain Functions",
+  "title": "The Quran named the exact region of the brain where lying is planned 1,400 years before neuroscience existed.",
+  "subtitle": "For centuries, scholars assumed the forehead was the seat of vision it seemed logical, since eyes sit just below it. But the Quran called that same region <em>lying</em> and <em>sinful</em>. Modern neuroscience confirms: the prefrontal cortex located directly behind the forehead is where the brain plans deception.",
+  "verses": [
+    {
+      "ref": "96:15–16",
+      "surah": "Al-ʿAlaq",
+      "ar": "كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًا بِٱلنَّاصِيَةِ ۝ <mark>نَاصِيَةٍ كَاذِبَةٍ خَاطِئَةٍ</mark>",
+      "en": "\"No! If he does not desist, We will surely drag him by <mark>the forelock a lying, sinful forelock.</mark>\""
+    }
+  ],
+  "claim": {
+    "label": "The Claim",
+    "html": "<span lang=\"ar\" dir=\"rtl\">ناصية</span> (Quran's word for forelock / forehead region) = Prefrontal Cortex (where deception is planned, per neuroscience)"
+  },
+  "questions": [
+    {
+      "prompt": "For most of history, what did scholars assume the forehead region controlled?",
+      "options": [
+        {
+          "text": "Speech & language",
+          "sub": "The front of the brain forms sounds and words"
+        },
+        {
+          "text": "Vision",
+          "sub": "Eyes are just below the forehead, so it seemed obvious",
+          "correct": true
+        },
+        {
+          "text": "Memory & emotion",
+          "sub": "Strong feelings seemed to originate from the face"
+        }
+      ],
+      "explain": "Vision seemed linked to the forehead because the eyes sit just below it but the eyes are wired to the back of the brain (occipital lobe), not the front."
+    },
+    {
+      "prompt": "What did the 2007 British Journal of Psychiatry study find about pathological liars?",
+      "options": [
+        {
+          "text": "Larger visual cortex",
+          "sub": "Enhanced visual processing in the back of the brain"
+        },
+        {
+          "text": "Reduced amygdala activity",
+          "sub": "Less emotional response to moral decisions"
+        },
+        {
+          "text": "23–36% more white matter in the prefrontal cortex",
+          "sub": "The forehead region exactly where the Quran pointed",
+          "correct": true
+        }
+      ],
+      "explain": "The 2007 British Journal of Psychiatry study found pathological liars have significantly more white matter (neural wiring) in the prefrontal cortex the exact region the Quran described as \"lying.\""
+    }
+  ],
+  "lab": {
+    "kind": "facts",
+    "prompt": "Watch the scan reveal which region activates most when deception is planned.",
+    "caption": "Run deception scan",
+    "params": {
+      "items": [
+        {
+          "label": "More white matter",
+          "value": "23–36%",
+          "html": "A 2007 British Journal of Psychiatry study found pathological liars have <strong>23–36% more white matter</strong> in their orbitofrontal and prefrontal cortex the region directly behind the forehead. More connections = greater capacity to construct and sustain lies."
+        },
+        {
+          "label": "Year of study",
+          "value": "2007"
+        },
+        {
+          "label": "Region studied",
+          "value": "Prefrontal"
+        }
+      ]
+    },
+    "result": {
+      "title": "Prefrontal cortex: highest activity",
+      "html": "The prefrontal cortex behind the forehead showed the highest activity. Pathological liars have 23–36% more neural connections there."
+    }
+  },
+  "verdict": {
+    "title": "The Quran called the forehead \"lying\" neuroscience confirms it is where lies are planned.",
+    "html": "<strong>Why this matters:</strong> The word <em>nāṣiyah</em> (<span lang=\"ar\" dir=\"rtl\">ناصية</span>) specifically refers to the forelock the forehead region. Ancient anatomy had no way to know the prefrontal cortex controlled planning, judgment, and deception. The Quran didn't just mention the forehead; it called it <em>lying and sinful</em> a description that only makes biological sense with modern neuroscience.",
+    "stats": [
+      {
+        "value": 1400,
+        "label": "years before the discovery"
+      },
+      {
+        "value": 23,
+        "suffix": "%",
+        "label": "more white matter in liars' prefrontal cortex"
+      }
+    ],
+    "table": {
+      "head": [
+        "Fact",
+        "Value"
+      ],
+      "rows": [
+        [
+          "Quranic verse describing the forehead as \"lying, sinful\"",
+          "96:16"
+        ],
+        [
+          "Year neuroscience confirmed prefrontal cortex = deception planning",
+          "20th century"
+        ],
+        [
+          "Extra white matter in pathological liars' prefrontal cortex (2007 study)",
+          "<strong>23–36%</strong>"
+        ],
+        [
+          "Location of prefrontal cortex",
+          "Directly behind the forehead"
+        ],
+        [
+          "Arabic word used in the Quran",
+          "<span lang=\"ar\" dir=\"rtl\">نَاصِيَة</span> (nāṣiyah)"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "\"A lying, sinful forelock\" written 14 centuries before brain imaging showed the prefrontal cortex is where lies are constructed.",
+      "html": "The 2007 study in the British Journal of Psychiatry measured pathological liars and found 23–36% more white matter (neural connections) concentrated in the orbitofrontal and prefrontal cortex the tissue directly behind the forehead."
+    }
+  },
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Find 96:15–16 the forelock called \"lying, sinful.\" Neuroscience confirmed the prefrontal cortex controls deception in 2007.",
+    "groups": [
+      {
+        "id": "nasiya",
+        "label": "Lying, sinful forelock",
+        "arabic": "نَاصِيَةٍ كَاذِبَةٍ",
+        "forms": [
+          "ناصية"
+        ],
+        "color": "#c084fc",
+        "occurrences": [
+          [
+            96,
+            15
+          ],
+          [
+            96,
+            16
+          ]
+        ]
+      }
+    ]
+  }
+}

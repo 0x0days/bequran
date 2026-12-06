@@ -1,0 +1,22 @@
+{
+ "scene": "cosmos",
+ "params": {
+  "variant": "xnav",
+  "accuracy": "±5 km",
+  "year": 2018,
+  "pulsars": [
+   {
+    "label": "Pulsar 1"
+   },
+   {
+    "label": "Pulsar 2"
+   },
+   {
+    "label": "Pulsar 3"
+   },
+   {
+    "label": "Pulsar 4"
+   }
+  ]
+ }
+}

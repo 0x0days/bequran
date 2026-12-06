@@ -1,0 +1,15 @@
+{ "scene": "monument", "params": {
+  "variant": "haman",
+  "ref": "28:38",
+  "verse": "“O Haman, build me a tower that I may reach the pathways.”",
+  "bake": "Light me a fire to bake clay and build me a rise",
+  "name": "Haman",
+  "title": "Overseer of the stone-quarry workers",
+  "titleDe": "Vorsteher der Steinbrucharbeiter",
+  "source": "Leo Rienisch, Die aegyptischen Denkmaeler in Miramar",
+  "courses": 34,
+  "compare": [
+    { "label": "Bible · Book of Esther", "value": "Haman in Persia, centuries after Moses" },
+    { "label": "Quran + Egyptology", "value": "Haman in Egypt, contemporary of Moses" }
+  ]
+} }

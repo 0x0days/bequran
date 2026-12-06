@@ -1,0 +1,138 @@
+{
+  "id": "mosquito",
+  "eyebrow": "Zoology · Micro-Parasitology",
+  "title": "The Mosquito Horizon",
+  "subtitle": "For centuries, critics claimed the Quran's scale comparison of an insect holding organisms \"above it\" was a simple metaphorical hyperbole. Modern entomology has revealed a literal reality: mosquitoes host their own highly specialized blood-sucking parasites.",
+  "verses": [
+    {
+      "ref": "2:26",
+      "surah": "Al-Baqarah",
+      "ar": "إِنَّ اللَّهَ لَا يَسْتَحْيِي أَنْ يَضْرِبَ مَثَلًا مَا <mark>بَعُوضَةً فَمَا فَوْقَهَا</mark> ۚ فَأَمَّا الَّذِينَ آمَنُوا فَيَعْلَمُونَ أَنَّهُ الْحَقُّ مِنْ رَبِّهِمْ",
+      "en": "\"Indeed, Allah is not timid to present an example that of a mosquito <mark>and what is above it.</mark> And those who have believed know that it is the truth from their Lord...\""
+    }
+  ],
+  "claim": {
+    "label": "The Discovery",
+    "html": "The Arabic term used for mosquito (<em>Ba'udah</em>) is grammatically female. In nature, only female mosquitoes hunt for blood meals. Furthermore, scientists discovered microscopic flying midges (<em>Culicoides anophelis</em>) that ride exclusively on top of these female mosquitoes, directly piercing them to feed on their blood."
+  },
+  "questions": [
+    {
+      "prompt": "What structural reality does the specific wording \"Ba'udah\" (female mosquito) and \"what is above it\" identify?",
+      "options": [
+        {
+          "text": "An abstract expression of relative physical volume",
+          "sub": "A poetic comparison implying items larger than a common gnat"
+        },
+        {
+          "text": "A literal ectoparasite attached to a female host body",
+          "sub": "Specific tracking of microscopic organisms riding and feeding on the fly",
+          "correct": true
+        },
+        {
+          "text": "The structural mechanics of high-altitude navigation flights",
+          "sub": "How crosswinds behave on the upper surface layer of insect wings"
+        }
+      ],
+      "explain": "Correct. The text uses a spatial modifier specifying attachment directly on top of the host. Entomology confirms micro-midges reside on the dorsal surfaces of mosquitoes to exploit their blood meals."
+    },
+    {
+      "prompt": "When did Western science first publish documentation of midges acting as blood-sucking parasites on mosquitoes?",
+      "options": [
+        {
+          "text": "During Aristotelian classic biological categorizations",
+          "sub": "Ancient Greek definitions of insect hierarchies and internal fluids"
+        },
+        {
+          "text": "In 1922, by entomologist F.W. Edwards",
+          "sub": "First official classification of Culicoides anophelis feeding behaviors",
+          "correct": true
+        },
+        {
+          "text": "With the launch of early optical lenses in 1665",
+          "sub": "Robert Hooke's Micrographia initial compound insect reviews"
+        }
+      ],
+      "explain": "Perfect execution. F.W. Edwards cataloged Culicoides anophelis in 1922, pulling back the curtain on complex micro-parasitic systems completely unknown to antiquity."
+    }
+  ],
+  "lab": {
+    "kind": "facts",
+    "prompt": "Observe micro-parasitic vectors docking onto the host organism's cuticle.",
+    "caption": "This microscopic simulation shows biting midges (<em>Culicoides anophelis</em>) targeting a female mosquito. They latch onto her dorsal abdomen and thorax to extract nutrients directly from her blood meal.",
+    "params": {
+      "items": [
+        {
+          "label": "Parasitic Connection",
+          "value": "% nutrient transmission",
+          "html": "Midges latch onto the host and extract nutrients directly from her blood meal."
+        },
+        {
+          "label": "Target Vector Profiling",
+          "value": "Female Host",
+          "html": "Culicoides selection path"
+        }
+      ]
+    },
+    "result": {
+      "title": "Ectoparasitic load successfully verified",
+      "html": "Entomological studies show these midges deliberately seek out blood-engorged female mosquitoes to steal concentrated lipids and proteins, validating the precise phrasing \"and what is above it\"."
+    }
+  },
+  "verdict": {
+    "title": "Linguistic accuracy at a microscopic scale.",
+    "html": "The structural layout of Surah Al-Baqarah combines precise grammatical gender classification with micro-biological realities that were completely impossible to observe or verify in the seventh century.",
+    "stats": [
+      {
+        "value": 1922,
+        "label": "entomological discovery year"
+      },
+      {
+        "value": 1400,
+        "label": "years preserved prior to identification"
+      }
+    ],
+    "table": {
+      "head": [
+        "Quranic Variable Expression",
+        "Modern Entomological Realities"
+      ],
+      "rows": [
+        [
+          "Ba'udah (Feminine Noun)",
+          "Only female mosquitoes possess piercing mouthparts and seek blood meals."
+        ],
+        [
+          "\"What is above it\" (Fama Fawgaha)",
+          "Ectoparasitic midges land on top of the host's thorax/abdomen to feed."
+        ],
+        [
+          "Parasite-on-parasite matrix",
+          "Complex parasitic hierarchies exist down to sub-millimeter scales."
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "Microscopic reality recorded 14 centuries ago.",
+      "html": "The specific convergence of using a feminine noun paired with a precise spatial modifier (<em>above it</em>) mirrors the real-world behavioral profile of <em>Culicoides anophelis</em>. This level of micro-biological insight stands as a striking indicator of the text's profound precision."
+    }
+  },
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Find 2:26 بَعُوضَةً (female mosquito) \"and what is above it.\" Scientists found midges that live on top of female mosquitoes.",
+    "groups": [
+      {
+        "id": "mosquito",
+        "label": "Female mosquito and what rides it",
+        "arabic": "بَعُوضَةً",
+        "color": "#86efac",
+        "occurrences": [
+          [
+            2,
+            26
+          ]
+        ]
+      }
+    ]
+  }
+}

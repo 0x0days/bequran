@@ -1,0 +1,13 @@
+{
+  "scene": "helix",
+  "params": {
+    "mode": "bee",
+    "bee": {
+      "male": { "label": "Drone", "n": 16 },
+      "female": { "label": "Queen / worker", "n": 32 },
+      "surah": 16,
+      "verses": 128,
+      "note": "Each chromosome is one DNA double helix, coiled tight. <b>Choose a bee</b> and count its chromosomes."
+    }
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "id": "human-embryo",
+  "eyebrow": "Quranic Numerics · Human Embryology",
+  "title": "Two words in a 7th-century text describe the human embryo with an accuracy that required a microscope to confirm.",
+  "verses": [
+    {
+      "ref": "23:14",
+      "surah": "Al-Mu'minun",
+      "ar": "ثُمَّ خَلَقْنَا النُّطْفَةَ <mark>عَلَقَةً</mark> فَخَلَقْنَا الْعَلَقَةَ <mark>مُضْغَةً</mark> فَخَلَقْنَا الْمُضْغَةَ عِظَامًا فَكَسَوْنَا الْعِظَامَ لَحْمًا ثُمَّ أَنْشَأْنَاهُ خَلْقًا آخَرَ",
+      "en": "\"Then We developed the semen into a <mark>leech</mark>. Then We developed the leech into a <mark>chewed lump</mark>. Then We developed the lump into bones. Then We clothed the bones with flesh. Then We produced it into another creature.\""
+    }
+  ],
+  "claim": {
+    "label": "No microscope existed in 7th-century Arabia",
+    "html": "<strong>No microscope existed in 7th-century Arabia.</strong> The embryo at these stages is smaller than a grain of rice. These developmental details were invisible to the naked eye and unknown to any civilization of that era verified for the first time when microscopy became available in the 20th century."
+  },
+  "questions": [
+    {
+      "prompt": "What does the Arabic word <span lang=\"ar\" dir=\"rtl\">عَلَقَةً</span> (Alaqa) mean and why does it precisely describe the embryo at days 23–24?",
+      "options": [
+        {
+          "text": "A water droplet",
+          "sub": "Referring to the fluid environment of the womb"
+        },
+        {
+          "text": "(Leech) <span lang=\"ar\" dir=\"rtl\">عَلَقَةً</span>",
+          "sub": "Leech the embryo looks like one AND clings to the uterine wall to feed, just as a leech clings to a host",
+          "correct": true
+        },
+        {
+          "text": "A seed",
+          "sub": "Comparing the embryo to a plant beginning to grow"
+        }
+      ],
+      "explain": "Alaqa means leech and the match is double: the embryo's curved shape AND its blood-feeding attachment both mirror a leech. One word captures both facts."
+    },
+    {
+      "prompt": "At week 6, the embryo's developing vertebrae create a surface that looks like something chewed. What is the Arabic word for this stage, and what does it literally mean?",
+      "options": [
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">عَلَقَةً</span> a clinging thing",
+          "sub": "Alaqa referring to attachment to the uterine wall"
+        },
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">مُضْغَةً</span> something chewed",
+          "sub": "Mudgha the somites (vertebrae blocks) give the embryo the appearance of a bitten piece of flesh",
+          "correct": true
+        },
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">عِظَامًا</span> bones",
+          "sub": "The stage after the bones have already formed"
+        }
+      ],
+      "explain": "Mudgha the somites along the embryo's developing spine create exactly the look of a surface that has been chewed. The word is a perfect visual description."
+    }
+  ],
+  "lab": {
+    "kind": "stages",
+    "prompt": "Explore both microscope-confirmed descriptions the leech stage and the chewed stage.",
+    "params": {
+      "stages": [
+        {
+          "ar": "عَلَقَةً",
+          "name": "Alaqa",
+          "en": "Leech · Days 23–24 of development",
+          "html": "The word Alaqa captures a <strong>double accuracy</strong>:<br><strong>Shape:</strong> the embryo curves into the same elongated form as a leech.<br><strong>Behavior:</strong> it buries into the uterine wall and draws nutrients from the mother's blood precisely as a leech attaches to a host and feeds.<br><br>Both resemblances were only visible after microscopy was developed.",
+          "image": "embryo-alaqa-fetus.webp"
+        },
+        {
+          "ar": "مُضْغَةً",
+          "name": "Mudgha",
+          "en": "Something Chewed · Week 6 of development",
+          "html": "At week 6, the embryo develops <strong>somites</strong> paired blocks of tissue that form along the spine. These create a bumpy, indented surface that looks exactly like <strong>teeth marks pressed into a piece of clay or soft flesh</strong>. The Arabic word Mudgha means precisely that: something that has been chewed. The visual match was confirmed by modern microscopy.",
+          "image": "embryo-mudgha-comparison.png"
+        }
+      ]
+    },
+    "result": {
+      "title": "Both stages described in the 7th century both verified by microscope",
+      "html": "1,400 years before microscopic embryology was possible yet both descriptions are accurate in shape, behavior, and correct developmental order."
+    }
+  },
+  "verdict": {
+    "title": "Two words. Two precise descriptions of microscopic embryo stages. Written 1,400 years before anyone could see them.",
+    "stats": [
+      {
+        "value": 1400,
+        "label": "years before microscopic embryology confirmed this"
+      }
+    ],
+    "table": {
+      "head": [
+        "Milestone",
+        "Date"
+      ],
+      "rows": [
+        [
+          "Quran 23:14 revealed",
+          "~610 CE"
+        ],
+        [
+          "First compound microscope invented",
+          "~1590 CE"
+        ],
+        [
+          "Human embryology established as a science",
+          "19th century"
+        ],
+        [
+          "Alaqa (leech) and Mudgha (chewed) descriptions confirmed by microscopy",
+          "20th century"
+        ],
+        [
+          "Gap between Quran and confirmation",
+          "~1,400 years"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "A text from the 7th century described two microscopic stages of human development using words so precise that modern embryologists recognize both immediately leech for the implantation stage, and chewed for the somite stage.",
+      "html": "No microscope. No laboratory. No scientific tradition of embryology anywhere in 7th-century Arabia. The Quran's two-word description outperforms the entire ancient world's understanding of embryonic development by over a millennium."
+    }
+  },
+  "extras": [
+    {
+      "kind": "image",
+      "src": "embryo-alaqa-fetus.webp",
+      "alt": "Human embryo at days 23–24 leech-like appearance",
+      "caption": "Embryo days 23–24"
+    },
+    {
+      "kind": "image",
+      "src": "embryo-alaqa-leech.jpg",
+      "alt": "A leech",
+      "caption": "A leech"
+    },
+    {
+      "kind": "image",
+      "src": "embryo-mudgha-comparison.png",
+      "alt": "Embryo and chewed gum compared",
+      "caption": "Embryo vs. chewed gum"
+    },
+    {
+      "kind": "image",
+      "src": "embryo-mudgha-gum.png",
+      "alt": "Chewed gum the Mudgha comparison",
+      "caption": "Chewed gum"
+    },
+    {
+      "kind": "note",
+      "title": "Alaqa · Leech (days 23–24)",
+      "html": "The early embryo (days 23–24) clings to the uterine wall to feed exactly as a leech clings to a host. Under a microscope, its shape is also curved and leech-like. ✓ Shape matches ✓ Behavior matches. The embryo at days 23–24 is curved like a leech and implants into the uterine wall to extract nutrients identical behavior to a leech on a host."
+    },
+    {
+      "kind": "note",
+      "title": "Mudgha · Chewed (week 6)",
+      "html": "At week 6, the developing vertebrae (somites) create a surface that looks exactly like teeth marks pressed into soft clay or flesh. ✓ Visual match confirmed ✓ Correct developmental order. At week 6, somites along the embryo's back create an appearance indistinguishable from teeth marks on soft flesh. Described correctly as the second stage, after the leech stage."
+    },
+    {
+      "kind": "note",
+      "title": "Both confirmed",
+      "html": "Both Alaqa and Mudgha are confirmed by microscopy in the correct developmental sequence described 1,400 years ago."
+    },
+    {
+      "kind": "note",
+      "title": "Why \"leech\" is a double match:",
+      "html": "Most ancient descriptions of embryology (Greek, Indian, Egyptian) used metaphors from seeds, animals, or fluids none used \"leech.\" The leech metaphor captures both the visual shape and the parasitic feeding mechanism simultaneously. Choosing this one word required knowing both facts neither visible without magnification."
+    },
+    {
+      "kind": "note",
+      "title": "Dr. Keith L. Moore · Professor of Anatomy, University of Toronto · Author of <em>The Developing Human</em>",
+      "html": "\"It has been a great pleasure for me to help clarify statements in the Qur'an about human development. It is clear to me that these statements must have come to Muhammad from God, because almost all of this knowledge was not discovered until many centuries later. This gives evidence that Muhammad must have been a messenger of God.\""
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read the verse yourself",
+    "subtitle": "Find 23:14 the verse describing the embryo as a leech (عَلَقَة) then a chewed lump (مُضْغَة)",
+    "groups": [
+      {
+        "id": "alaqa",
+        "label": "Leech stage",
+        "arabic": "عَلَقَة",
+        "color": "#fdba74",
+        "occurrences": [
+          [
+            23,
+            14
+          ]
+        ]
+      },
+      {
+        "id": "mudgha",
+        "label": "Chewed-lump stage",
+        "arabic": "مُضْغَة",
+        "color": "#7dd3fc",
+        "occurrences": [
+          [
+            23,
+            14
+          ]
+        ]
+      }
+    ]
+  }
+}

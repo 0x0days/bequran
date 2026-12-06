@@ -1,0 +1,161 @@
+{
+  "id": "pulsars-blackholes",
+  "eyebrow": "Quranic Numerics · Astrophysics",
+  "title": "Two Arabic words in one verse describe a knocking star that makes a hole. Science calls them pulsars and black holes.",
+  "subtitle": "Pulsars are rotating neutron stars that emit regular radio pulses. Connect a radio telescope to a speaker and you hear a persistent knocking sound. The Arabic word <em>Tarek</em> means \"the one who knocks.\" The same verse then calls this star <em>Thakeb</em> from the root <em>thukb</em> (<span lang=\"ar\" dir=\"rtl\">ثقب</span>), meaning \"hole.\" When a neutron star gains enough mass, it collapses and tears a hole in spacetime a black hole. Two words. Two precise properties. One verse written 1,400 years before either was discovered.",
+  "verses": [
+    {
+      "ref": "86:1–3",
+      "surah": "At-Tariq",
+      "ar": "وَالسَّمَاءِ وَ<mark>الطَّارِقِ</mark><br>وَمَا أَدْرَاكَ مَا الطَّارِقُ<br><mark>النَّجْمُ الثَّاقِبُ</mark>",
+      "en": "\"And the heaven and <mark>the Knocker</mark> And what could tell you what the Knocker is? <mark>The piercing star.</mark>\""
+    }
+  ],
+  "claim": {
+    "label": "Two words, one verse",
+    "html": "<span lang=\"ar\" dir=\"rtl\">الطَّارِقُ</span> The Knocker → Pulsar + <span lang=\"ar\" dir=\"rtl\">الثَّاقِبُ</span> The Hole-maker → Black Hole"
+  },
+  "questions": [
+    {
+      "prompt": "What does <span lang=\"ar\" dir=\"rtl\">الطَّارِقُ</span> (Al-Tariq) mean in Arabic?",
+      "options": [
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">الْمُضِيءُ</span> The shining one",
+          "sub": "A star known for its brightness"
+        },
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">الطَّارِقُ</span> The knocker something that strikes repeatedly with rhythm",
+          "sub": "The same root word used when someone knocks on a door at night",
+          "correct": true
+        },
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">السَّائِرُ</span> The traveler a moving object in space",
+          "sub": "A star drifting through the cosmos"
+        }
+      ],
+      "explain": "Al-Tariq means the knocker the one who knocks. Pulsars literally sound like persistent knocking when recorded and played through a speaker."
+    },
+    {
+      "prompt": "What can a neutron star become when it gains enough mass?",
+      "options": [
+        {
+          "text": "A white dwarf it shrinks and slowly cools down over billions of years",
+          "sub": "The burned-out remnant of a less massive star"
+        },
+        {
+          "text": "A supernova it explodes in a single burst and vanishes",
+          "sub": "A one-time explosive event, not an ongoing structure"
+        },
+        {
+          "text": "A black hole gravity overwhelms all forces and tears a hole in spacetime",
+          "sub": "The word <span lang=\"ar\" dir=\"rtl\">الثَّاقِبُ</span> in Quran 86:3 means exactly this: a hole-maker",
+          "correct": true
+        }
+      ],
+      "explain": "Correct. The Arabic word <span lang=\"ar\" dir=\"rtl\">الثَّاقِبُ</span> means \"the hole-maker.\" When a neutron star exceeds its mass limit, it collapses into a black hole a hole in spacetime."
+    }
+  ],
+  "lab": {
+    "kind": "facts",
+    "prompt": "Explore both Arabic words then see what science confirmed.",
+    "params": {
+      "items": [
+        {
+          "label": "<span lang=\"ar\" dir=\"rtl\">الطَّارِقُ</span> The Knocker",
+          "value": "Knock · Knock · Knock",
+          "html": "Pulsars emit radio waves at precise, regular intervals. When recorded and played through a speaker, they sound exactly like someone persistently knocking. Astronomers first detected them in 1967 but the Quran called this star \"the knocker\" in the 7th century."
+        },
+        {
+          "label": "<span lang=\"ar\" dir=\"rtl\">النَّجْمُ الثَّاقِبُ</span> The Piercing Star",
+          "value": "<span lang=\"ar\" dir=\"rtl\">ثقب</span> = hole: a hole in spacetime",
+          "html": "The root word <em>thukb</em> (<span lang=\"ar\" dir=\"rtl\">ثقب</span>) means \"hole.\" <em>Thakeb</em> means \"the one that makes a hole.\" As a neutron star gains mass, gravity eventually overwhelms all other forces the star collapses and tears a hole in spacetime. This is a black hole. The Quran links the knocker to the hole-maker in the same breath."
+        }
+      ]
+    },
+    "result": {
+      "title": "One verse. Two properties. One type of star.",
+      "html": "Neutron stars knock as pulsars. Neutron stars become black holes. The Quran described both properties of the same object 1,400 years before either was understood."
+    }
+  },
+  "verdict": {
+    "title": "Two words in Quran 86:3 described pulsars and black holes 1,400 years before either was discovered.",
+    "html": "<strong>The knocking sound is real:</strong> Pulsars are the most precise natural clocks in the universe. They spin up to 700 times per second, emitting radio pulses with millisecond accuracy. When converted to audio, slow pulsars sound like steady, rhythmic knocking. The Arabic word <em>tarek</em> is the same root used for \"someone knocking at the door.\"<br><strong>One star, two fates:</strong> A neutron star with enough mass inevitably collapses into a black hole. The Quran linked both phenomena the knocking and the hole-making to the same star in a single line. Astrophysicists confirmed this exact relationship in the 20th century.",
+    "stats": [
+      {
+        "value": 1400,
+        "label": "years before pulsars discovered (1967)"
+      },
+      {
+        "value": 2,
+        "label": "Arabic words = both discoveries"
+      }
+    ],
+    "table": {
+      "head": [
+        "Arabic word",
+        "Literal meaning",
+        "Modern discovery"
+      ],
+      "rows": [
+        [
+          "<span lang=\"ar\" dir=\"rtl\">الطَّارِقُ</span>",
+          "The Knocker",
+          "Pulsar (1967)"
+        ],
+        [
+          "<span lang=\"ar\" dir=\"rtl\">النَّجْمُ الثَّاقِبُ</span>",
+          "The Hole-making Star",
+          "Black Hole (GR 1915)"
+        ],
+        [
+          "Same star, one verse",
+          "86:3",
+          "Neutron star → Black hole"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "\"The Knocker the piercing star.\" Three words. Two scientific discoveries. One verse from the 7th century.",
+      "html": "Pulsars were first detected in 1967 by Jocelyn Bell Burnell. Black holes were theorized in 1915 and confirmed in the 20th century. No human in 7th-century Arabia had any basis for describing a star that knocks rhythmically and also makes a hole in space yet the Quran described both in the same breath."
+    }
+  },
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Find 86:1–3 \"The Knocker… the piercing star.\" Pulsars were discovered 1,357 years later.",
+    "groups": [
+      {
+        "id": "tariq",
+        "label": "The Knocker (pulsar)",
+        "arabic": "الطَّارِقُ",
+        "color": "#a78bfa",
+        "occurrences": [
+          [
+            86,
+            1
+          ],
+          [
+            86,
+            2
+          ],
+          [
+            86,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "thaqib",
+        "label": "The Piercing Star (black hole)",
+        "arabic": "الثَّاقِبُ",
+        "color": "#38bdf8",
+        "occurrences": [
+          [
+            86,
+            3
+          ]
+        ]
+      }
+    ]
+  }
+}

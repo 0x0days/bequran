@@ -5,6 +5,9 @@
   ║  Copy this file to quran-[topic-slug].html                      ║
   ║  Search for every [FILL: ...] comment and replace it.           ║
   ║  Do NOT rename CSS classes, JS functions, or HTML ids.          ║
+  ║  Then: add the lesson to `var lessons` in index.html, create   ║
+  ║  api/<slug>.json, and run `npm run build && npm run og`.       ║
+  ║  SEO/OG/JSON-LD tags are generated - don't write them by hand. ║
   ╚══════════════════════════════════════════════════════════════════╝
 -->
 <html lang="en">
@@ -12,8 +15,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- No-flash theme init: MUST stay before any stylesheet -->
-  <script>!function(){var t=localStorage.getItem('qn_theme')||'system';document.documentElement.setAttribute('data-theme','system'===t?window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light':t)}();</script>
-  <link rel="stylesheet" href="theme.css?v=20260615h">
+  <script>!function(){var t='system';try{t=localStorage.getItem('qn_theme')||'system'}catch(e){}var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme','system'===t?d?'dark':'light':t)}();</script>
+  <link rel="stylesheet" href="theme.css?v=20261205a">
   <!-- FILL: lesson title in the <title> tag -->
   <title>[LESSON TITLE] · Quranic Numerics</title>
   <!-- NEVER change this font link -->
@@ -670,7 +673,7 @@ Prediction.init({
   }
 });
 </script>
-<script src="prediction.js?v=20260615h"></script>
-<script src="theme.js?v=20260615h"></script>
+<script src="prediction.js?v=20261205a"></script>
+<script src="theme.js?v=20261205a"></script>
 </body>
 </html>

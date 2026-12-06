@@ -1,0 +1,11 @@
+{
+ "scene": "cosmos",
+ "params": {
+  "variant": "triplealpha",
+  "protons": 6,
+  "neutrons": 6,
+  "mass": 12,
+  "materials": 6,
+  "clay": 12
+ }
+}

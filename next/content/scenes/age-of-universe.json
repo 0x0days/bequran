@@ -1,0 +1,28 @@
+{
+ "scene": "cosmos",
+ "params": {
+  "variant": "ages",
+  "items": [
+   {
+    "label": "The universe",
+    "value": 13.8,
+    "color": "#c084fc"
+   },
+   {
+    "label": "Before Earth",
+    "value": 9.2,
+    "color": "#94a3b8"
+   },
+   {
+    "label": "The Earth",
+    "value": 4.54,
+    "color": "#4ade80"
+   }
+  ],
+  "days": {
+   "total": 6,
+   "before": 4,
+   "earth": 2
+  }
+ }
+}

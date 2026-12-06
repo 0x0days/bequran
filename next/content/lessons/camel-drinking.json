@@ -1,0 +1,145 @@
+{
+ "id": "camel-drinking",
+ "eyebrow": "Zoology · Animal Physiology",
+ "title": "Fastest Drinkers",
+ "subtitle": "The Quran compares the drinking of people in Hell to thirsty camels. Only recently did science discover why that comparison is precise camels are the fastest drinkers on Earth.",
+ "verses": [
+  {
+   "ref": "56:54-55",
+   "surah": "Al-Waqi'ah",
+   "ar": "فَشَارِبُونَ عَلَيْهِ مِنَ الْحَمِيمِ <mark>فَشَارِبُونَ شُرْبَ الْهِيمِ</mark>",
+   "en": "\"They will drink on top of it boiling water. <mark>Drinking the drink of thirsty camels.</mark>\""
+  }
+ ],
+ "claim": {
+  "label": "The Discovery",
+  "html": "The word <strong lang=\"ar\" dir=\"rtl\">الهِيمِ</strong> (al-haym) specifically means extremely thirsty camels. A 600 kg camel can drink <strong>200 liters of water in just three minutes</strong> the fastest drinking rate of any mammal. This was unknown in the 7th century."
+ },
+ "questions": [
+  {
+   "prompt": "What does Quran 56:55 specifically compare the drinking to?",
+   "options": [
+    {
+     "text": "The drinking of any thirsty creature",
+     "sub": "A general description of extreme thirst"
+    },
+    {
+     "text": "The drinking of extremely thirsty camels",
+     "sub": "The word <span lang=\"ar\" dir=\"rtl\">الهِيمِ</span> names camels specifically",
+     "correct": true
+    },
+    {
+     "text": "The drinking of boiling water",
+     "sub": "That is described in the previous verse, 56:54"
+    }
+   ],
+   "explain": "The word الهِيمِ specifically refers to extremely thirsty camels not just any thirsty creature. That precision is the key to the scientific claim."
+  },
+  {
+   "prompt": "What makes the comparison to camels in 56:55 scientifically precise?",
+   "options": [
+    {
+     "text": "Camels can survive the longest without water",
+     "sub": "True, but not what the verse's comparison highlights"
+    },
+    {
+     "text": "Thirsty camels drink faster than any other mammal",
+     "sub": "200 liters in 3 minutes an unmatched rate",
+     "correct": true
+    },
+    {
+     "text": "Camels store water in their humps for later use",
+     "sub": "A common myth humps store fat, not water"
+    }
+   ],
+   "explain": "A 600 kg camel can drink 200 liters in 3 minutes making it the fastest drinking mammal on Earth. The Quran's comparison is exactly right."
+  }
+ ],
+ "lab": {
+  "kind": "equation",
+  "prompt": "Watch how much water a thirsty camel takes in.",
+  "caption": "The animation compresses three minutes into a few seconds. In reality, the camel drinks continuously without pause.",
+  "params": {
+   "steps": [
+    {
+     "label": "Water intake (liters)",
+     "value": 200
+    },
+    {
+     "label": "Time taken (minutes)",
+     "value": 3,
+     "op": "÷"
+    }
+   ],
+   "result": {
+    "value": 66.7,
+    "label": "liters per minute (≈)"
+   }
+  },
+  "result": {
+   "title": "200 liters in 3 minutes",
+   "html": "That is roughly 66 liters per minute no other mammal on Earth comes close. The Quran's word: \"the drink of thirsty camels.\""
+  }
+ },
+ "verdict": {
+  "title": "The Quran chose the fastest drinker on Earth.",
+  "html": "The word <span lang=\"ar\" dir=\"rtl\">الهِيمِ</span> refers to camels driven to extreme thirst, capable of consuming 200 liters in just three minutes a rate no other mammal matches. The verse could have said \"drinking of the thirsty\" and still been true. Instead it specified camels the one animal whose drinking speed is unmatched. Choosing camels, out of all animals, for a drinking comparison could only come from someone who already knew the fact.",
+  "stats": [
+   {
+    "value": 200,
+    "label": "liters in 3 minutes"
+   },
+   {
+    "value": 1400,
+    "label": "years before science confirmed it"
+   }
+  ],
+  "table": {
+   "head": [
+    "Statement in Quran 56:55",
+    "Modern science confirms"
+   ],
+   "rows": [
+    [
+     "<span lang=\"ar\" dir=\"rtl\">الهِيمِ</span> (thirsty camels), not general thirst",
+     "Camels are the fastest drinkers among all mammals"
+    ],
+    [
+     "Implies an extreme, distinctive drinking speed",
+     "200L in 3 min ≈ 66.7 L/min, unmatched in nature"
+    ],
+    [
+     "Specifically names camels not horses, not dogs",
+     "No other mammal drinks at anything near this rate"
+    ]
+   ]
+  },
+  "takeaway": {
+   "title": "\"<span lang=\"ar\" dir=\"rtl\">شُرْبَ الْهِيمِ</span>\" the fastest drinker, named 1,400 years early.",
+   "html": "The verse could have said \"drinking of the thirsty\" and still been technically correct. Instead it specified camels the one animal whose drinking speed is extraordinary. That specificity has only one explanation: the author already knew the fact. No one in the 7th century had the equipment or methods to measure comparative drinking rates across species."
+  }
+ },
+ "validator": {
+  "mode": "locate",
+  "title": "Read it yourself in the Quran",
+  "subtitle": "Find 56:54–55 \"drinking the drink of الهِيمِ (thirsty camels).\" Fastest drinkers on Earth confirmed by science.",
+  "groups": [
+   {
+    "id": "camel",
+    "label": "Thirsty camels (al-haym)",
+    "arabic": "الْهِيمِ",
+    "color": "#fdba74",
+    "occurrences": [
+     [
+      56,
+      54
+     ],
+     [
+      56,
+      55
+     ]
+    ]
+   }
+  ]
+ }
+}

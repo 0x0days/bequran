@@ -1,0 +1,8 @@
+{
+ "scene": "cosmos",
+ "params": {
+  "variant": "pulsar",
+  "blackhole": true,
+  "collapseLabel": "Collapse · الثَّاقِب, the hole-maker"
+ }
+}

@@ -1,0 +1,156 @@
+{
+  "id": "ring-composition",
+  "eyebrow": "Lesson 50 · Literary Structure",
+  "title": "The Hidden Mirror Inside the Quran",
+  "subtitle": "Imagine a story that goes <strong>A → B → C → B' → A'</strong> — where the end perfectly mirrors the beginning and the center holds the most important message. This is called <strong>ring composition</strong>.",
+  "verses": [
+    {
+      "ref": "2:143",
+      "surah": "Al-Baqarah",
+      "ar": "وَكَذَٰلِكَ جَعَلْنَـٰكُمْ أُمَّةًۭ <mark>وَسَطًۭا</mark> لِّتَكُونُوا۟ شُهَدَآءَ عَلَى ٱلنَّاسِ وَيَكُونَ ٱلرَّسُولُ عَلَيْكُمْ شَهِيدًۭا وَمَا جَعَلْنَا ٱلْقِبْلَةَ ٱلَّتِى كُنتَ عَلَيْهَآ إِلَّا لِنَعْلَمَ مَن يَتَّبِعُ ٱلرَّسُولَ مِمَّن يَنقَلِبُ عَلَىٰ عَقِبَيْهِ ۚ",
+      "en": "And thus We have made you a <mark>middle</mark> nation, that you may be witnesses over the people and that the Messenger may be a witness over you. And We did not appoint the Qiblah to which you formerly faced except that We might distinguish who follows the Messenger from who turns back on his heels."
+    }
+  ],
+  "claim": {
+    "label": "Surah Al-Baqarah (The Cow)",
+    "html": "Surah Al-Baqarah (The Cow) is the longest chapter in the Quran — 286 verses, revealed to Prophet Muhammad PBUH over 9 years, out of sequential order, with no editorial process. Modern scholars discovered it forms a perfect mathematical mirror, detectable only with 20th-century literary analysis tools — invisible for 1,400 years."
+  },
+  "questions": [
+    {
+      "prompt": "Section A (verses 1–20) covers Faith & Unbelief. What does section A' (verses 285–286) address?",
+      "options": [
+        {
+          "text": "Laws given to Muslims about prayer and fasting"
+        },
+        {
+          "text": "Faith & Unbelief — the exact same theme as section A",
+          "sub": "The end mirrors the beginning — that is ring composition",
+          "correct": true
+        },
+        {
+          "text": "Stories of the prophets Ibrahim and Musa"
+        }
+      ],
+      "explain": "Section A' mirrors section A exactly — both cover Faith & Unbelief. The end of the chapter matches the beginning. This is ring composition."
+    },
+    {
+      "prompt": "The Arabic word <span lang=\"ar\" dir=\"rtl\">وَسَطًا</span> (Wasatan) in verse 143 means:",
+      "options": [
+        {
+          "text": "Prophet"
+        },
+        {
+          "text": "Middle",
+          "sub": "The center word of the center verse of the longest chapter",
+          "correct": true
+        },
+        {
+          "text": "Prayer"
+        }
+      ],
+      "explain": "Verse 143 sits at the exact center of Al-Baqarah. It contains the word <span lang=\"ar\" dir=\"rtl\">وَسَطًا</span> — meaning MIDDLE — while being the middle verse. The chapter literally labels its own center."
+    },
+    {
+      "prompt": "What appears at the exact center of Ayat al-Kursi (clause E)?",
+      "options": [
+        {
+          "text": "His throne encompasses the heavens and the earth"
+        },
+        {
+          "text": "\"He knows what is BEFORE them and what is AFTER them\"",
+          "sub": "The center clause literally mentions \"before\" and \"after\" — the mirror concept itself",
+          "correct": true
+        },
+        {
+          "text": "Who could intercede with Him?"
+        }
+      ],
+      "explain": "The center clause of Ayat al-Kursi says \"He knows what is BEFORE and AFTER\" — it speaks of the very concept of ring composition from the inside of the ring itself."
+    }
+  ],
+  "lab": {
+    "kind": "equation",
+    "prompt": "The Center of 286 Verses",
+    "caption": "Ring composition says the most important message sits at the exact center of the structure. Al-Baqarah has 286 verses. Let's do the math:",
+    "params": {
+      "steps": [
+        {
+          "label": "Verses in Al-Baqarah",
+          "value": 286
+        },
+        {
+          "label": "÷ 2",
+          "value": 2,
+          "op": "÷"
+        }
+      ],
+      "result": {
+        "value": 143,
+        "label": "Verse 143 is the exact center of the longest chapter in the Quran."
+      },
+      "science": {
+        "value": 143,
+        "label": "Verse 143 contains وَسَطًا (Wasatan) — \"middle\"",
+        "unit": ""
+      }
+    },
+    "result": {
+      "title": "Verse 143: the center",
+      "html": "<span lang=\"ar\" dir=\"rtl\">وَسَطًا</span> (Wasatan) means <strong>MIDDLE</strong> in Arabic. The center verse of the longest chapter in the Quran literally contains the word \"middle.\" This verse also describes the changing of the Qibla — the direction of prayer — from Jerusalem to Mecca. It is the <em>turning point</em> of the chapter, placed at the exact turning point of the structure."
+    }
+  },
+  "verdict": {
+    "title": "An Illiterate Man. No Editing. Out of Order.",
+    "html": "<strong>What makes this impossible to plan as a human:</strong> Muhammad (peace be upon him) could not read or write. Verses were revealed out of sequential order, responding to unexpected events — not written in advance. Each verse was immediately fixed in its final position with no review or editing allowed. Other texts with ring composition (Homer, the Bible) were written sequentially by literate authors with full editorial freedom. The Quran had neither.<br><strong>Hidden for 1,400 years:</strong> The ring structure was discovered by 20th-century scholars using modern literary analysis tools. The Quran had been memorized and recited perfectly for 14 centuries before anyone realized the mathematical mirror was there.",
+    "stats": [
+      {
+        "value": 286,
+        "label": "Verses in Al-Baqarah"
+      },
+      {
+        "value": 9,
+        "label": "Years of revelation"
+      }
+    ],
+    "takeaway": {
+      "title": "The Impossible",
+      "html": "The center verse of the longest chapter contains the Arabic word for \"middle.\" The center clause of the most excellent verse talks about \"before and after.\" These are not coincidences — they are a signature."
+    }
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "Example 1 · Surah Al-Baqarah: The Mirror of 286 Verses",
+      "html": "Al-Baqarah's 286 verses can be divided into 9 sections by theme. Look at how the sections pair up — revealed years apart, yet matching perfectly:<br><strong>A · Verses 1–20</strong> Faith & Unbelief (Who believes and who rejects) ↔ <strong>A' · Verses 285–286</strong> Faith & Unbelief (Same theme, mirroring section A)<br><strong>B · Verses 21–39</strong> Creation & Knowledge (Allah creates Adam, and thought him all the names) ↔ <strong>B' · Verses 254–284</strong> Creation & Knowledge (Ayat al-Kursi — Allah's throne & knowledge)<br><strong>C · Verses 40–103</strong> Laws Given to the Jews (Commands and covenant with Israel) ↔ <strong>C' · Verses 178–253</strong> Laws Given to Muslims (The same framework — now for the new community)<br><strong>D · Verses 104–141</strong> Ibrahim Was Tested (The patriarch faces God's trials) ↔ <strong>D' · Verses 153–177</strong> Muslims Will Be Tested (The new community faces the same pattern)<br><strong>E · Verse 143 · The Center</strong> Middle Nation ... Turn to New Direction of Prayer<br>Every outer section mirrors its partner. The first half of the chapter matches the second half — revealed years apart."
+    },
+    {
+      "kind": "note",
+      "title": "Verse 143 · two highlighted phrases",
+      "html": "<span lang=\"ar\" dir=\"rtl\">وَكَذَٰلِكَ جَعَلْنَاكُمْ أُمَّةً <mark>وَسَطًا</mark></span><br>\"And thus We have made you a <mark>middle</mark> nation\"<br><span lang=\"ar\" dir=\"rtl\">مَن يَتَّبِعُ ٱلرَّسُولَ مِمَّن <mark>يَنقَلِبُ</mark> عَلَىٰ عَقِبَيْهِ ۚ</span><br>\"who follow the Messenger from those <mark>who turn</mark> on their heels\"<br>The direction of prayer shifted from Jerusalem to Mecca at the exact center of the chapter."
+    },
+    {
+      "kind": "note",
+      "title": "Example 2 · A Ring Within a Ring: Ayat al-Kursi — 9 Clauses, Perfect Mirror",
+      "html": "Verse 2:255 — <strong>Ayat al-Kursi</strong> (The Throne Verse) — is considered the most excellent verse in the Quran. It has 9 clauses. Scholars discovered it too forms a perfect ring, nested inside the larger ring of Al-Baqarah itself.<br><strong>A</strong> Allah — there is no God but Him, the Living, the Sustaining<br><strong>B</strong> Neither tiredness nor sleep overtakes Him<br><strong>C</strong> He owns what is in the heavens and the earth<br><strong>D</strong> Who could intercede with Him except by His permission?<br><strong>E</strong> He knows what is BEFORE them and what is AFTER them<br><strong>D'</strong> They do not encompass any of His knowledge except what He wills<br><strong>C'</strong> His throne encompasses the heavens and the earth<br><strong>B'</strong> Their preservation does not exhaust Him<br><strong>A'</strong> He is the Most High, the Most Supreme"
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Find 2:143 — it contains وَسَطًا (middle). It IS the middle verse of Al-Baqarah (286 ÷ 2 = verse 143).",
+    "groups": [
+      {
+        "id": "middle",
+        "label": "Middle — center of Al-Baqarah",
+        "arabic": "وَسَطًا",
+        "color": "#4ade80",
+        "occurrences": [
+          [
+            2,
+            143
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+ "id": "bee-female",
+ "eyebrow": "Pattern 2b · The Female Worker",
+ "title": "The Quran commands the worker bees in the feminine. In 7th-century Arabia, hive workers were assumed to be male.",
+ "subtitle": "Arabic grammar marks gender on every verb and command. When the Quran speaks directly to the bee in Surah 16:68–69, it uses three imperatives. All three are in the feminine form, which happens to be exactly what biology later confirmed about who does the work inside a hive.",
+ "verses": [
+  {
+   "ref": "16:68–69",
+   "surah": "An-Nahl",
+   "ar": "وَأَوْحَىٰ رَبُّكَ إِلَى ٱلنَّحْلِ أَنِ <mark>ٱتَّخِذِى</mark> مِنَ ٱلْجِبَالِ بُيُوتًا وَمِنَ ٱلشَّجَرِ وَمِمَّا يَعْرِشُونَ ﴿٦٨﴾ ثُمَّ <mark>كُلِى</mark> مِن كُلِّ ٱلثَّمَرَٰتِ فَ<mark>ٱسْلُكِى</mark> سُبُلَ رَبِّكِ ذُلُلًا ﴿٦٩﴾",
+   "en": "\"And your Lord inspired the bee: <strong>Take</strong> for yourself houses in the mountains and trees. Then <strong>eat</strong> from all fruits and <strong>follow</strong> the ways of your Lord made easy.\""
+  }
+ ],
+ "claim": {
+  "label": "The Discovery",
+  "html": "Three imperatives addressed to the bee (<span lang=\"ar\" dir=\"rtl\">ٱتَّخِذِى</span>, <span lang=\"ar\" dir=\"rtl\">كُلِى</span>, <span lang=\"ar\" dir=\"rtl\">فَٱسْلُكِى</span>) are all in the feminine form, which happens to be exactly what biology later confirmed about who does the work inside a hive."
+ },
+ "questions": [
+  {
+   "prompt": "Inside a beehive, which bees collect nectar, build the honeycomb, and produce honey?",
+   "options": [
+    {
+     "text": "Male drones",
+     "sub": "Fertilise the queen"
+    },
+    {
+     "text": "Both equally",
+     "sub": "Share all duties"
+    },
+    {
+     "text": "Female workers",
+     "sub": "Build, forage, produce",
+     "correct": true
+    },
+    {
+     "text": "The queen alone",
+     "sub": "Directs all activity"
+    }
+   ],
+   "explain": "All worker bees are female. Male drones exist only to mate with the queen  they never forage or build."
+  },
+  {
+   "prompt": "In Arabic, the word <span lang=\"ar\" dir=\"rtl\">نَحْل</span> (naḥl \"bee\") is grammatically...",
+   "options": [
+    {
+     "text": "Masculine",
+     "sub": "Commands would use the male form",
+     "correct": true
+    },
+    {
+     "text": "Feminine",
+     "sub": "Commands would use the female form"
+    }
+   ],
+   "explain": "The word for bee is masculine in Arabic. A conventional author would use masculine commands. The Quran does not."
+  }
+ ],
+ "lab": {
+  "kind": "facts",
+  "prompt": "Command a bee to eat - watch the verb agree with its gender",
+  "caption": "Arabic nouns have grammatical gender, just like French or Spanish. Every noun is either masculine or feminine. This matters because verbs and commands must agree with it. Each of the three commands given to the bee in 16:68–69 carries a grammatical marker.",
+  "params": {
+   "items": [
+    {
+     "label": "A male",
+     "value": "<span lang=\"ar\" dir=\"rtl\">كُلْ</span>",
+     "html": "kul \"eat\" (masculine imperative). What a conventional author would write for a grammatically masculine noun"
+    },
+    {
+     "label": "A female",
+     "value": "<span lang=\"ar\" dir=\"rtl\">كُلِى</span>",
+     "html": "kulī \"eat\" (feminine imperative, –ī suffix). What the Quran actually uses  the feminine form, with the -ī suffix"
+    },
+    {
+     "label": "Take",
+     "value": "<span lang=\"ar\" dir=\"rtl\">ٱتَّخِذِى</span>",
+     "html": "ittakhidhī. Suffix <strong>-ī</strong> marks feminine singular imperative"
+    },
+    {
+     "label": "Eat",
+     "value": "<span lang=\"ar\" dir=\"rtl\">كُلِى</span>",
+     "html": "kulī. Suffix <strong>-ī</strong> marks feminine singular imperative"
+    },
+    {
+     "label": "Follow",
+     "value": "<span lang=\"ar\" dir=\"rtl\">فَٱسْلُكِى</span>",
+     "html": "faslukī. Suffix <strong>-ī</strong> marks feminine singular imperative"
+    }
+   ]
+  },
+  "result": {
+   "title": "All three commands are feminine",
+   "html": "All three commands use the feminine imperative. Not once  three times, consistently, in a single passage."
+  }
+ },
+ "verdict": {
+  "title": "Three commands. All feminine. The Quran addressed the worker bee correctly  1,000 years before science confirmed who the workers are.",
+  "html": "<strong>When was this confirmed?</strong> The sex of worker bees was first established by Dutch naturalist Jan Swammerdam around 1673, and conclusively confirmed in the 18th century. It was not common knowledge in 7th-century Arabia. Arab culture associated organised work-groups with males.",
+  "table": {
+   "head": [
+    "7th-century assumption",
+    "What the Quran says"
+   ],
+   "rows": [
+    [
+     "Hive workers were believed to be male  like soldiers in a human army. A human author would have used masculine commands.",
+     "Every command addressed to the bee uses the feminine form. The text treats the worker bee as female  three times, consistently."
+    ]
+   ]
+  },
+  "takeaway": {
+   "title": "The noun <span lang=\"ar\" dir=\"rtl\">نَحْل</span> (bee) is grammatically masculine in Arabic. A 7th-century human author following convention would write masculine commands. The Quran writes feminine ones  and is biologically correct.",
+   "html": "Not once, not ambiguously. Three consecutive commands, all using the feminine imperative suffix -ī, all addressed to the bee that actually builds, forages, and produces honey. The text carries a biological accuracy that could not have been assumed from the culture it was revealed into."
+  }
+ },
+ "validator": {
+  "mode": "locate",
+  "title": "Read it yourself in the Quran",
+  "subtitle": "Find 16:68–69 and see all three commands given to the bee in the feminine form",
+  "groups": [
+   {
+    "id": "bee",
+    "label": "The Bee",
+    "arabic": "النحل",
+    "color": "#fbbf24",
+    "occurrences": [
+     [
+      16,
+      68
+     ],
+     [
+      16,
+      69
+     ]
+    ]
+   }
+  ]
+ },
+ "extras": [
+  {
+   "kind": "note",
+   "title": "William Shakespeare",
+   "html": "<strong>William Shakespeare</strong> himself assumed <strong>wrongly</strong> that the working bees were male, and hives are ruled by a male bee kings. Referenced in his play Henry V (Act 1, Scene 2)"
+  }
+ ]
+}

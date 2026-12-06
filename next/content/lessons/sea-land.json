@@ -1,0 +1,349 @@
+{
+  "id": "sea-land",
+  "eyebrow": "Quranic linguistics · numerical patterns",
+  "title": "Two words. Written 1,400 years ago. They encode a measurement no human had yet made.",
+  "subtitle": "The Quran was revealed long before satellites, oceanography, or any measurement of Earth's surface. Count how many times each word appears. What that ratio reveals has startled scientists and linguists for decades.",
+  "claim": {
+    "label": "The two words",
+    "html": "<span lang=\"ar\" dir=\"rtl\">البحر</span> (Al-Baḥr · Sea) vs <span lang=\"ar\" dir=\"rtl\">البر</span> (Al-Barr · Land)"
+  },
+  "questions": [
+    {
+      "prompt": "In the Quran, which word appears more often?",
+      "options": [
+        {
+          "text": "They appear an equal number of times"
+        },
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">البر</span>",
+          "sub": "Al-Barr · Land appears more"
+        },
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">البحر</span>",
+          "sub": "Al-Baḥr · Sea appears more",
+          "correct": true
+        },
+        {
+          "text": "Neither, the Quran never counts these words"
+        }
+      ],
+      "explain": "<span lang=\"ar\" dir=\"rtl\">البحر</span> appears 32 times. <span lang=\"ar\" dir=\"rtl\">البر</span> appears only 13 times. Sea is mentioned 2.46× more than land in the Quran."
+    },
+    {
+      "prompt": "What percentage of Earth's surface is covered by ocean?",
+      "options": [
+        {
+          "text": "55%"
+        },
+        {
+          "text": "71%",
+          "correct": true
+        },
+        {
+          "text": "83%"
+        },
+        {
+          "text": "90%"
+        }
+      ],
+      "explain": "Earth’s ocean coverage is 71% confirmed by NASA satellite measurement. The Quran’s ratio is 71.11%. The gap is 0.115 percentage points."
+    }
+  ],
+  "lab": {
+    "kind": "count",
+    "prompt": "Count each word across all 6,236 verses.",
+    "caption": "Count both words across the Quran",
+    "params": {
+      "items": [
+        {
+          "label": "Sea",
+          "ar": "البحر",
+          "value": 32,
+          "color": "#0ea5e9"
+        },
+        {
+          "label": "Land",
+          "ar": "البر",
+          "value": 13,
+          "color": "#d4a574"
+        }
+      ],
+      "mode": "ratio",
+      "target": {
+        "label": "Earth's ocean surface (NASA)",
+        "values": [
+          71,
+          29
+        ],
+        "unit": "%"
+      }
+    },
+    "result": {
+      "title": "32 ÷ 45 = 71.11% sea. 13 ÷ 45 = 28.88% land.",
+      "html": "A specific ratio, locked in 7th-century text."
+    }
+  },
+  "verdict": {
+    "title": "The Quran's two words encode Earth's surface ratio, 1,400 years before satellites measured it.",
+    "html": "Quranic word ratio: <span lang=\"ar\" dir=\"rtl\">البحر</span> 71.11%, <span lang=\"ar\" dir=\"rtl\">البر</span> 28.88%. Earth's actual surface: Ocean 71%, Land 29%.",
+    "stats": [
+      {
+        "value": 0.115,
+        "prefix": "±",
+        "suffix": "%",
+        "decimals": 3,
+        "label": "difference between the two ratios"
+      }
+    ],
+    "table": {
+      "head": [
+        "Measurement",
+        "Value"
+      ],
+      "rows": [
+        [
+          "<span lang=\"ar\" dir=\"rtl\">البحر</span> occurrences (definite singular)",
+          "32"
+        ],
+        [
+          "<span lang=\"ar\" dir=\"rtl\">البر</span> occurrences (definite singular)",
+          "13"
+        ],
+        [
+          "Total occurrences",
+          "45"
+        ],
+        [
+          "Quranic sea ratio (32 ÷ 45)",
+          "71.11%"
+        ],
+        [
+          "Earth's ocean surface (NASA)",
+          "71%"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "The word <span lang=\"ar\" dir=\"rtl\">البحر</span> (sea) appears 32 times. <span lang=\"ar\" dir=\"rtl\">البر</span> (land) appears 13 times. Their ratio is 71.11 : 28.88 matching Earth's ocean coverage of 70.8% and 29.2% of land ratio.",
+      "html": "The Quran was compiled in the 7th century CE. Earth's ocean surface ratio was not scientifically measured until the satellite era. The ratio was not selected, it is the count. No rounding, no adjustment, no choice of which words to include."
+    }
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "Enhanced analysis: include <span lang=\"ar\" dir=\"rtl\">يَبَسًا</span> (dry land) from Quran 20:77",
+      "html": "<span lang=\"ar\" dir=\"rtl\">فَاضْرِبْ لَهُمْ طَرِيقًا فِي الْبَحْرِ يَبَسًا</span><br>Quran 20:77, \"Strike for them a dry path through the sea.\" The word <span lang=\"ar\" dir=\"rtl\">يَبَسًا</span> (yabasā) means completely dry land, a distinct token from <span lang=\"ar\" dir=\"rtl\">البر</span>.<br>Counts: Sea <span lang=\"ar\" dir=\"rtl\">البحر</span> 32 (71.11%); Land <span lang=\"ar\" dir=\"rtl\">البر</span> 12; Dry land <span lang=\"ar\" dir=\"rtl\">يَبَسًا</span> 1 (land total 28.89%); Total 45 (100%).<br>Including <span lang=\"ar\" dir=\"rtl\">يَبَسًا</span> moves the ratio to <strong>71.11% : 28.89%</strong> actually closer to Earth's known composition, with a margin of just <strong>±0.11%</strong>. Whether you include it or not, the ratio holds."
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Count البحر (sea, 32) and البر + يَبَسًا (land, 12+1=13) with your own eyes",
+    "groups": [
+      {
+        "id": "sea",
+        "label": "Sea",
+        "arabic": "البحر",
+        "color": "#0ea5e9",
+        "occurrences": [
+          [
+            2,
+            50
+          ],
+          [
+            2,
+            164
+          ],
+          [
+            5,
+            96
+          ],
+          [
+            6,
+            59
+          ],
+          [
+            6,
+            63
+          ],
+          [
+            6,
+            97
+          ],
+          [
+            7,
+            138
+          ],
+          [
+            7,
+            163
+          ],
+          [
+            10,
+            22
+          ],
+          [
+            10,
+            90
+          ],
+          [
+            14,
+            32
+          ],
+          [
+            16,
+            14
+          ],
+          [
+            17,
+            66
+          ],
+          [
+            17,
+            67
+          ],
+          [
+            17,
+            70
+          ],
+          [
+            18,
+            61
+          ],
+          [
+            18,
+            63
+          ],
+          [
+            18,
+            79
+          ],
+          [
+            18,
+            109
+          ],
+          [
+            20,
+            77
+          ],
+          [
+            22,
+            65
+          ],
+          [
+            26,
+            63
+          ],
+          [
+            27,
+            63
+          ],
+          [
+            30,
+            41
+          ],
+          [
+            31,
+            27
+          ],
+          [
+            31,
+            31
+          ],
+          [
+            35,
+            12
+          ],
+          [
+            42,
+            32
+          ],
+          [
+            44,
+            24
+          ],
+          [
+            45,
+            12
+          ],
+          [
+            52,
+            6
+          ],
+          [
+            55,
+            24
+          ]
+        ]
+      },
+      {
+        "id": "land",
+        "label": "Land",
+        "arabic": "البر",
+        "color": "#d4a574",
+        "occurrences": [
+          [
+            5,
+            96
+          ],
+          [
+            6,
+            59
+          ],
+          [
+            6,
+            63
+          ],
+          [
+            6,
+            97
+          ],
+          [
+            10,
+            22
+          ],
+          [
+            17,
+            67
+          ],
+          [
+            17,
+            68
+          ],
+          [
+            17,
+            70
+          ],
+          [
+            27,
+            63
+          ],
+          [
+            29,
+            65
+          ],
+          [
+            30,
+            41
+          ],
+          [
+            31,
+            32
+          ]
+        ]
+      },
+      {
+        "id": "yabas",
+        "label": "Dry land",
+        "arabic": "يَبَسًا",
+        "color": "#4ade80",
+        "occurrences": [
+          [
+            20,
+            77
+          ]
+        ]
+      }
+    ]
+  }
+}

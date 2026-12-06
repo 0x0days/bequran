@@ -1,0 +1,6 @@
+{ "scene": "orbits", "params": {
+  "variant": "orbits",
+  "caption": "Earth swims around the Sun, the Moon around Earth. Speed up time, then reveal <b>the Sun's own orbit</b>.",
+  "facts": [ { "label": "Earth → Sun", "value": "365 days" }, { "label": "Moon → Earth", "value": "27 days" } ],
+  "orbits": { "earthDays": 365.25, "moonDays": 27, "galaxyYears": "225 million years", "galaxyLy": "26,000 light-years" }
+} }

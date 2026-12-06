@@ -1,0 +1,12 @@
+{ "scene": "sky-layers", "params": {
+  "variant": "storm",
+  "caption": "A storm over the Lowestoft seafront. <b>Trigger the strike</b> and unlock each documented 13.",
+  "done": "<b>Five independent 13s</b>, one moment. Probability by chance: less than <b>1 in 2.4 trillion</b>.",
+  "storm": { "items": [
+    { "label": "The date", "value": "Aug 13", "note": "Friday, August 13th, 2010, Lowestoft Seafront Air Festival." },
+    { "label": "The time", "value": "13:13", "note": "St John Ambulance records confirm the strike at 13:13 precisely." },
+    { "label": "His age", "value": "13 yrs", "note": "The boy was 13 years old, treated at James Paget Hospital." },
+    { "label": "The chapter", "value": "Surah 13", "note": "Named Ar-Ra'd, \"The Thunder\"." },
+    { "label": "The verse", "value": "13:13", "note": "\"He sends the thunderbolts, striking with them whoever He wills.\"" }
+  ] }
+} }

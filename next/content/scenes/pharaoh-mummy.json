@@ -1,0 +1,10 @@
+{ "scene": "monument", "params": {
+  "variant": "mummy",
+  "ref": "10:92",
+  "verse": "“Today We will preserve your body, so that you become a sign for those after you.”",
+  "armor": "copper, iron, stones · denser than water",
+  "studied": 1975,
+  "openLabel": "Open the sarcophagus",
+  "saltLabel": "Salt crystals · 1975",
+  "saltCaption": "<b>1975</b>: Dr. Maurice Bucaille found <b>salt crystals in the tissue</b> and sea-water patterns, proof of drowning, in a body preserved inland, as 10:92 said."
+} }

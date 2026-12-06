@@ -1,0 +1,32 @@
+{
+ "scene": "balance",
+ "params": {
+  "variant": "spiral",
+  "items": [
+   {
+    "label": "Verses in Al-Fatiha",
+    "value": 7
+   },
+   {
+    "label": "Words in Al-Fatiha",
+    "value": 29
+   },
+   {
+    "label": "Letters in Al-Fatiha",
+    "value": 139
+   },
+   {
+    "label": "Occurrences of \"Allah\"",
+    "value": 2699
+   },
+   {
+    "label": "Total letters in the Quran",
+    "value": 326159
+   }
+  ],
+  "captions": {
+   "start": "Every whole number from 1 to 2,809, spiralling out from the centre. Press <b>Reveal</b> to raise the primes, then check each of Al-Fatiha’s numbers.",
+   "end": "Primes rise as towers. <b>7 verses, 29 words, 139 letters</b>: every structural number of Al-Fatiha stands on one. Slide to check each."
+  }
+ }
+}

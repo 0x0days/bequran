@@ -1,0 +1,6 @@
+{ "scene": "orbits", "params": {
+  "variant": "sun",
+  "caption": "Each verse between the first الشمس (2:258) and the last (91:1) heats the Sun by one kelvin. Count them.",
+  "done": "<b>5,778 verses = 5,778 K</b>: the Sun's effective surface temperature. 89 surahs, zero rounding.",
+  "sun": { "kelvin": 5778, "from": "2:258", "to": "91:1", "surahs": 89 }
+} }

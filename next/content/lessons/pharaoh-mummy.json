@@ -1,0 +1,110 @@
+{
+ "id": "pharaoh-mummy",
+ "eyebrow": "Quran 10:92 · Pharaoh's Mummy",
+ "title": "Pharaoh's Mummy",
+ "subtitle": "Pharaoh wore heavy metal scale armor copper, iron, and semi-precious stones. That armor would have sunk his corpse to the bottom of the Red Sea.",
+ "verses": [
+  {
+   "ref": "10:92",
+   "surah": "Yunus",
+   "ar": "فَالْيَوْمَ نُنَجِّيكَ بِبَدَنِكَ لِتَكُونَ لِمَنْ خَلْفَكَ آيَةً",
+   "en": "\"Today We will preserve your body, so that you become a sign for those after you.\""
+  }
+ ],
+ "claim": {
+  "label": "The Discovery",
+  "html": "Pharaoh wore heavy metal scale armor copper, iron, and semi-precious stones. That armor would have sunk his corpse to the bottom of the Red Sea. The Bible says his body was never recovered. Yet in 1975, French scientist Dr. Maurice Bucaille found Ramesses II's mummy preserved inland with salt crystals still in its tissue and other sea water patterns, confirming he drowned. <strong>The Quran predicted this 1,400 years earlier, word for word.</strong>"
+ },
+ "questions": [
+  {
+   "prompt": "What does Quran 10:92 specifically promise about Pharaoh's body?",
+   "options": [
+    {
+     "text": "It sank with his armor to the floor of the Red Sea"
+    },
+    {
+     "text": "\"We will preserve your body as a sign for those after you\"",
+     "sub": "10:92 · Surah Yunus",
+     "correct": true
+    },
+    {
+     "text": "It was destroyed by the waves as punishment"
+    }
+   ],
+   "explain": "Quran 10:92 explicitly says: \"We will preserve your body as a sign for those after you.\" This is the exact opposite of what should have happened physically."
+  },
+  {
+   "prompt": "Pharaoh's armor made his body impossible to float. Why was the Quran's claim remarkable?",
+   "options": [
+    {
+     "text": "All ancient mummies float armor makes no difference"
+    },
+    {
+     "text": "Metal scale armor and semi-precious stones are denser than water, the body should have sunk and been lost forever, yet it was found preserved inland",
+     "correct": true
+    },
+    {
+     "text": "Ancient Egyptians could dive to recover sunken bodies"
+    }
+   ],
+   "explain": "Scale armor made of copper, iron, and semi-precious stones is far denser than water. There was no natural way for the body to surface yet it was found intact in the Valley of the Kings."
+  },
+  {
+   "prompt": "What did Dr. Maurice Bucaille discover in 1975 that matched the Quran's claim exactly?",
+   "options": [
+    {
+     "text": "Ramesses II's mummy was found at the bottom of the Red Sea"
+    },
+    {
+     "text": "No mummies were found from the era of Moses at all"
+    },
+    {
+     "text": "Ramesses II's mummy had salt crystals in its tissue confirming drowning yet it was found perfectly preserved inland, exactly as Quran 10:92 stated",
+     "correct": true
+    }
+   ],
+   "explain": "Dr. Bucaille found sea-salt crystals in Ramesses II's tissue and water-damage patterns proof of drowning. The mummy was perfectly preserved, confirming Quran 10:92 word for word. This discovery led Dr. Bucaille to accept Islam."
+  }
+ ],
+ "verdict": {
+  "title": "Pharaoh's metal scale armor is denser than water. The Quran made this claim 1,400 years ago.",
+  "html": "Pharaoh's metal scale armor copper, iron, and semi-precious stones is <strong>denser than water</strong>. His body should have sunk irretrievably to the seabed. The Bible claims the body was simply gone. Yet the Quran alone stated in 610 AD: <em>\"Today We will preserve your body as a sign.\"</em> <br><br> In 1975, Dr. Bucaille examined the mummy of Ramesses II and found <strong>salt crystals embedded in the tissue and water-damage patterns</strong> as proof of drowning. The body had been found in the Valley of the Kings, hundreds of miles from the sea. An illiterate man in 7th-century Arabia could not have known about a preserved Pharaoh's mummy. <strong>No mistakes in the Quran.</strong>",
+  "stats": [
+   {
+    "value": 1400,
+    "label": "Years ago the Quran made this claim"
+   },
+   {
+    "value": 1975,
+    "label": "Year mummy studied by Bucaille"
+   },
+   {
+    "value": 10,
+    "label": "Quran chapter (Surah Yunus)"
+   }
+  ],
+  "takeaway": {
+   "title": "Dr. Maurice Bucaille · French Surgeon & Scientist",
+   "html": "\"I could not explain how the author of the Quran could have known about the preservation of Pharaoh's body without modern medical knowledge. After comparing the Quran and science rigorously, I declared my acceptance of Islam.\""
+  }
+ },
+ "validator": {
+  "mode": "locate",
+  "title": "Read it yourself in the Quran",
+  "subtitle": "Find 10:92 \"We will preserve your body as a sign.\" Pharaoh's mummy was found in 1881, 1,271 years after this verse.",
+  "groups": [
+   {
+    "id": "body",
+    "label": "Preserved body a sign",
+    "arabic": "بِبَدَنِكَ",
+    "color": "#fcd34d",
+    "occurrences": [
+     [
+      10,
+      92
+     ]
+    ]
+   }
+  ]
+ }
+}

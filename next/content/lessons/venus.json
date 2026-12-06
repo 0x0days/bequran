@@ -1,0 +1,164 @@
+{
+ "id": "venus",
+ "eyebrow": "Lesson 52 · Astronomy",
+ "title": "They Called It a Star. The Quran Called It a Planet.",
+ "subtitle": "When the Quran describes Abraham in 6:76, he sees a bright object in the night sky. The word the Quran uses for that object is <strong lang=\"ar\" dir=\"rtl\">كَوْكَبًا</strong> (kawkaban). This is not the Arabic word for star. It is the Arabic word for <strong>planet</strong>.",
+ "verses": [
+  {
+   "ref": "6:76",
+   "surah": "Al-An'am",
+   "ar": "فَلَمَّا جَنَّ عَلَيْهِ اللَّيْلُ رَأَىٰ <mark>كَوْكَبًا</mark> ۖ قَالَ هَٰذَا رَبِّي ۖ فَلَمَّا أَفَلَ قَالَ لَا أُحِبُّ الْآفِلِينَ",
+   "en": "\"When the night fell over him, he saw a <mark>planet</mark>. He said: This is my Lord. But when it set, he said: I do not love those that set.\""
+  }
+ ],
+ "claim": {
+  "label": "The Discovery",
+  "html": "<strong>Ancient Babylon, ~1800 BCE.</strong> The goddess Ishtar was associated with the brightest object in the night sky after the Moon. They called it the \"Star of Ishtar.\" Archaeologists confirm that Abraham's people the Sumerians worshipped this \"Star of Venus.\" The Bible confirms it. They all called it a <em>star</em>."
+ },
+ "questions": [
+  {
+   "prompt": "The word <span lang=\"ar\" dir=\"rtl\">كَوْكَبًا</span> (kawkaban) used in Quran 6:76 means:",
+   "options": [
+    {
+     "text": "Star",
+     "sub": "The Arabic word for star is <span lang=\"ar\" dir=\"rtl\">نَجْم</span> (najm) a different word entirely"
+    },
+    {
+     "text": "Planet",
+     "sub": "<span lang=\"ar\" dir=\"rtl\">كَوْكَب</span> is the precise Arabic term for a planet used in modern Arabic astronomy today",
+     "correct": true
+    },
+    {
+     "text": "Comet"
+    }
+   ],
+   "explain": "كَوْكَب (kawkab) is the precise modern Arabic word for planet used today in astronomy. The Quran uses it in 6:76. The word for star, نَجْم (najm), is a completely different word that the Quran deliberately does not use here."
+  },
+  {
+   "prompt": "What did Abraham's Sumerian contemporaries believe Venus was?",
+   "options": [
+    {
+     "text": "A planet, same as today"
+    },
+    {
+     "text": "A star the \"Star of Ishtar\"",
+     "sub": "They worshipped it as the divine star of the goddess Ishtar/Inanna",
+     "correct": true
+    },
+    {
+     "text": "A moon orbiting Earth"
+    }
+   ],
+   "explain": "The Star of Ishtar was the central symbol of Sumerian/Babylonian religion. They called Venus a star. The Bible confirms this star-worship culture. Modern archaeology confirms it. Everyone called it a star."
+  },
+  {
+   "prompt": "Why is the Quran's word <span lang=\"ar\" dir=\"rtl\">كَوْكَبًا</span> (planet) in 6:76 scientifically significant?",
+   "options": [
+    {
+     "text": "Because Venus is the brightest object in the night sky"
+    },
+    {
+     "text": "Because Abraham was the first to discover Venus"
+    },
+    {
+     "text": "Because everyone at the time called Venus a star the Quran alone used the correct word: planet",
+     "sub": "All ancient civilisations including Abraham's Sumerians labelled Venus a star. Modern astronomy confirms it is a planet. The Quran had the right word 1,400 years before this was known.",
+     "correct": true
+    }
+   ],
+   "explain": "The Quran alone used the correct astronomical term planet in a cultural and religious context where the entire surrounding world called Venus a star. This distinction was only scientifically confirmed 1,400 years later."
+  }
+ ],
+ "lab": {
+  "kind": "facts",
+  "prompt": "Abraham Sees Three Objects. Notice the Words.",
+  "caption": "In 6:74–79, Abraham sees three sky objects in sequence. The Quran uses a precise Arabic word for each.",
+  "params": {
+   "items": [
+    {
+     "label": "Quran 6:76",
+     "value": "<span lang=\"ar\" dir=\"rtl\">كَوْكَب</span> = PLANET",
+     "html": "<span lang=\"ar\" dir=\"rtl\">رَأَىٰ كَوْكَبًا</span> \"He saw a kawkaban (planet)\" rises, then sets"
+    },
+    {
+     "label": "Quran 6:77",
+     "value": "<span lang=\"ar\" dir=\"rtl\">الْقَمَر</span> = MOON",
+     "html": "<span lang=\"ar\" dir=\"rtl\">رَأَى الْقَمَرَ</span> \"He saw the qamar (moon)\" rises, then sets"
+    },
+    {
+     "label": "Quran 6:78",
+     "value": "<span lang=\"ar\" dir=\"rtl\">الشَّمْس</span> = SUN",
+     "html": "<span lang=\"ar\" dir=\"rtl\">رَأَى الشَّمْسَ</span> \"He saw the shams (sun)\" rises, then sets"
+    }
+   ]
+  },
+  "result": {
+   "title": "The Quran distinguishes precisely",
+   "html": "<strong>The Quran distinguishes precisely:</strong> Sun (<span lang=\"ar\" dir=\"rtl\">شَمْس</span>), Moon (<span lang=\"ar\" dir=\"rtl\">قَمَر</span>), and for the bright night object not <span lang=\"ar\" dir=\"rtl\">نَجْم</span> (star) but <span lang=\"ar\" dir=\"rtl\">كَوْكَب</span> (planet). All of Abraham's contemporaries called Venus a star. The Quran alone used the correct astronomical category."
+  }
+ },
+ "verdict": {
+  "title": "<span lang=\"ar\" dir=\"rtl\">كَوْكَبًا</span> Planet. Not Star.",
+  "html": "The evidence was buried. The language was dead. The site was under sand. And yet the Quran correctly described what Abraham's people worshipped and used the right word for it.",
+  "stats": [
+   {
+    "value": 600,
+    "label": "Years Sumerian was a dead language when Quran was revealed"
+   },
+   {
+    "value": 1922,
+    "label": "CE Ziggurat of Ur excavated by Sir Leonard Woolley"
+   }
+  ],
+  "takeaway": {
+   "title": "The only explanation that holds",
+   "html": "<strong>The only explanation that holds:</strong> The author of the Quran knew that Abraham&apos;s people were Sumerians who worshipped Venus as a star. The author also knew Venus was a planet, not a star. Both facts were impossible for any human to know in 610 CE. Both were verified by modern science and archaeology one in the 1610s, one in the 1920s. As the Quran itself states: <em>\"Indeed, He is the Knower of the unseen and the witnessed.\"</em> (6:73)"
+  }
+ },
+ "validator": {
+  "mode": "locate",
+  "title": "Read it yourself in the Quran",
+  "subtitle": "Find 6:76 كَوْكَبًا means \"planet\" not \"star.\" Every ancient civilisation called Venus a star. The Quran alone got it right.",
+  "groups": [
+   {
+    "id": "planet",
+    "label": "Planet (kawkab)",
+    "arabic": "كَوْكَبًا",
+    "color": "#fef08a",
+    "occurrences": [
+     [
+      6,
+      76
+     ]
+    ]
+   }
+  ]
+ },
+ "extras": [
+  {
+   "kind": "note",
+   "title": "Sumerian records",
+   "html": "<strong>Here is what makes this extraordinary:</strong> The Sumerian civilisation that worshipped the Star of Ishtar left records written in the Sumerian language. That language became completely dead forgotten by all of humanity around the year <strong>0 CE</strong>. The evidence of their star-worship was buried under desert sand at the <strong>Ziggurat of Ur</strong>. Nobody on Earth knew any of this when the Quran was revealed in <strong>610 CE</strong>. The Ziggurat of Ur was only excavated in <strong>1922 CE</strong> by archaeologist <strong>Sir Leonard Woolley</strong>. The Sumerian language was only deciphered in the <strong>1850s CE</strong>. The Quran described Abraham's people worshipping celestial objects knowledge that was completely inaccessible for over 1,200 years."
+  },
+  {
+   "kind": "note",
+   "title": "Arabic has two separate words",
+   "html": "Arabic is precise. There is a separate word for star and a separate word for planet and they are completely different. The Quran never confuses them. <span lang=\"ar\" dir=\"rtl\">نَجْم</span> (najm): a burning ball of gas emitting light, not used in 6:76. <span lang=\"ar\" dir=\"rtl\">كَوْكَب</span> (kawkab): a body orbiting a star, reflects light, used in 6:76."
+  },
+  {
+   "kind": "note",
+   "title": "The buried evidence",
+   "html": "<strong>The buried evidence:</strong> The Ziggurat of Ur the great temple of Abraham's city was buried under desert sand for over 2,000 years. Archaeologist <strong>Sir Leonard Woolley</strong> excavated it between <strong>1922 and 1934</strong>. The Sumerian language in which these religious records were written had been a dead language since approximately <strong>0 CE</strong> forgotten for 600 years before the Quran was even revealed. It was only deciphered by European scholars in the <strong>1850s</strong>. Nobody in 7th-century Arabia could have accessed this information."
+  },
+  {
+   "kind": "note",
+   "title": "Star of Ishtar",
+   "html": "<strong>Wikipedia, Star of Ishtar (2021):</strong> \"Because Ishtar was associated with the planet Venus, the star is also known as the Star of Venus.\" The ancient world called it a star. The evidence confirming this was underground, in a dead language, for over a millennium when the Quran was written."
+  },
+  {
+   "kind": "note",
+   "title": "The double impossibility",
+   "html": "<strong>The double impossibility:</strong> <br><br> <strong>1. The correct astronomical term.</strong> Every civilisation Sumerian, Babylonian, Greek, Roman called Venus a star. The Quran alone used the word for planet (<span lang=\"ar\" dir=\"rtl\">كَوْكَب</span>). This was not confirmed as correct until Galileo&apos;s telescope in 1610 CE. <br><br> <strong>2. The inaccessible historical knowledge.</strong> The Quran accurately described that Abraham&apos;s people worshipped celestial objects. But the evidence for this was buried under desert sand at the Ziggurat of Ur. The Sumerian language in which these records were written died around 0 CE 600 years before the Quran. It was not deciphered until the 1850s. Sir Leonard Woolley did not excavate the site until 1922. No person in 7th-century Arabia could have known any of this from any available source."
+  }
+ ]
+}

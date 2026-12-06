@@ -1,0 +1,184 @@
+{
+  "id": "celestial-orbits",
+  "eyebrow": "Lesson 51 · Astronomy",
+  "title": "All Are Swimming in an Orbit",
+  "subtitle": "In 1543, Copernicus waited until his deathbed to publish that Earth orbits the Sun. In 1633, Galileo was sentenced to house arrest for confirming it. For over a thousand years before either of them, humanity assumed Earth was fixed and everything revolved around it. The Quran stated otherwise openly, in the 7th century.",
+  "verses": [
+    {
+      "ref": "21:33",
+      "surah": "Al-Anbiya",
+      "ar": "وَهُوَ ٱلَّذِى خَلَقَ ٱلَّيْلَ وَٱلنَّهَارَ وَٱلشَّمْسَ وَٱلْقَمَرَ ۖ <mark>كُلٌّۭ فِى فَلَكٍۢ يَسْبَحُونَ</mark>",
+      "en": "\"It is He who created the night and the day, and the sun and the moon <mark>all are swimming in an orbit.</mark>\""
+    },
+    {
+      "ref": "39:5",
+      "surah": "Az-Zumar",
+      "ar": "وَسَخَّرَ الشَّمْسَ وَالْقَمَرَ ۖ <mark>كُلٌّ يَجْرِي</mark> لِأَجَلٍ مُّسَمًّى",
+      "en": "\"He has subjected the sun and the moon <mark>each orbiting</mark> for an appointed term.\""
+    }
+  ],
+  "claim": {
+    "label": "4 discoveries",
+    "html": "This lesson covers <strong>4 discoveries</strong> hidden in two verses: the Arabic word for orbit, the motion of Earth and Moon, an Arabic grammar proof that Earth moves, and the Sun's own orbit around the Milky Way all described 1,400 years before modern astronomy confirmed them."
+  },
+  "questions": [
+    {
+      "prompt": "The Arabic word <span lang=\"ar\" dir=\"rtl\">فَلَكٍۢ</span> (falak) means:",
+      "options": [
+        {
+          "text": "Star"
+        },
+        {
+          "text": "Orbit / celestial sphere",
+          "sub": "The precise term used in modern Arabic astronomy",
+          "correct": true
+        },
+        {
+          "text": "Moon"
+        }
+      ],
+      "explain": "فَلَكٍۢ (falak) is the precise Arabic term for orbit or celestial sphere the same word used in modern Arabic astronomy. The Quran used the exact correct scientific term 1,400 years ago."
+    },
+    {
+      "prompt": "Modern astronomy confirmed that Earth completes one orbit around the Sun in:",
+      "options": [
+        {
+          "text": "24 hours",
+          "sub": "That is one rotation (day), not one orbit"
+        },
+        {
+          "text": "365 days",
+          "sub": "One full orbit of the Sun what the Quran describes as Earth \"swimming\" in its path",
+          "correct": true
+        },
+        {
+          "text": "27 days",
+          "sub": "That is the Moon's orbital period around Earth"
+        }
+      ],
+      "explain": "Earth completes one orbit of the Sun in 365.25 days. The Moon orbits Earth in 27 days. The Quran describes all of them as \"swimming\" continuous orbital motion."
+    },
+    {
+      "prompt": "In Arabic, <span lang=\"ar\" dir=\"rtl\">كُلٌّ يَجْرِي</span> (kullun yajree) grammatically refers to:",
+      "options": [
+        {
+          "text": "Exactly two things (sun and moon)",
+          "sub": "That would require the dual form: <span lang=\"ar\" dir=\"rtl\">كلاهما يجريان</span>"
+        },
+        {
+          "text": "Only one thing (the moon)"
+        },
+        {
+          "text": "Three or more things Earth is included",
+          "sub": "Arabic plural means 3+. Since only sun and moon are named, the third must be Earth",
+          "correct": true
+        }
+      ],
+      "explain": "Arabic plural means three or more. Since only sun and moon are mentioned but the plural is used, the Quran mathematically requires a third moving body Earth. This was hidden in the grammar for 1,000 years before Copernicus."
+    },
+    {
+      "prompt": "How long does the Sun take to complete one full orbit of the Milky Way?",
+      "options": [
+        {
+          "text": "1 million years"
+        },
+        {
+          "text": "225 million years",
+          "sub": "One \"galactic year\" the Sun has completed about 20 orbits since the solar system formed",
+          "correct": true
+        },
+        {
+          "text": "10 billion years"
+        }
+      ],
+      "explain": "The Sun takes 225 million years to orbit the Milky Way a \"galactic year.\" This was discovered by astronomers in the 1920s. كُلٌّ (all) in the Quran includes even this motion."
+    }
+  ],
+  "lab": {
+    "kind": "facts",
+    "prompt": "Earth Orbits the Sun. The Moon Orbits Earth.",
+    "params": {
+      "items": [
+        {
+          "label": "Earth → Sun",
+          "value": "365 days"
+        },
+        {
+          "label": "Moon → Earth",
+          "value": "27 days"
+        },
+        {
+          "label": "Sun → Milky Way",
+          "value": "225M years"
+        }
+      ]
+    },
+    "result": {
+      "title": "All swimming in an orbit",
+      "html": "Earth completes one orbit of the Sun in 365.25 days. The Moon orbits Earth in 27 days. The Quran describes all of them as \"swimming\" continuous orbital motion."
+    }
+  },
+  "verdict": {
+    "title": "كُلٌّ فِى فَلَكٍۢ يَسْبَحُونَ",
+    "html": "The Quran did not say \"the sun and moon orbit.\" It said ALL move using the plural form that demands three or more, in a society that believed Earth was fixed.",
+    "stats": [
+      {
+        "value": 1000,
+        "label": "Years before Copernicus"
+      },
+      {
+        "value": 225,
+        "label": "Million years: Sun's orbit"
+      }
+    ],
+    "takeaway": {
+      "title": "Four facts in two verses:",
+      "html": "The word <span lang=\"ar\" dir=\"rtl\">فَلَكٍۢ</span> precisely means orbit. The verb <span lang=\"ar\" dir=\"rtl\">يَسْبَحُونَ</span> (they swim) describes continuous orbital motion. The plural <span lang=\"ar\" dir=\"rtl\">كُلٌّ</span> mathematically requires Earth as a third moving body. And the Sun itself orbits the Milky Way discovered 1,300 years after these words were spoken."
+    }
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "The Arabic Word for Orbit",
+      "html": "The Quran uses the word <strong lang=\"ar\" dir=\"rtl\">فَلَكٍۢ</strong> (falak). Watch what happens when you see how this word sits in the phrase <strong lang=\"ar\" dir=\"rtl\">كُلٌّۭ فِى فَلَكٍۢ</strong> \"all in an orbit.\" The letter <strong lang=\"ar\" dir=\"rtl\">ى</strong> from <span lang=\"ar\" dir=\"rtl\">فِى</span> sits at the center. The letters of <span lang=\"ar\" dir=\"rtl\">فَلَكٍۢ</span> orbit around it the very concept of orbital motion encoded in the language itself. 21:33: \"He is the One who has created the night and the day, and the sun and the moon, <mark>each floating in an orbit</mark>.\""
+    },
+    {
+      "kind": "note",
+      "title": "The Plural That Proves Earth Moves",
+      "html": "Arabic grammar has three distinct number forms singular, dual, and plural. The Quran is always precise. The verse (39:5) mentions sun and moon two bodies. But look at the grammar it uses:<br><span lang=\"ar\" dir=\"rtl\">كِلَاهُمَا يَجْرِيَانِ</span> <strong>DUAL</strong> \"Both move\" Would refer to exactly 2 things: sun + moon ✗ NOT what 39:5 says.<br><span lang=\"ar\" dir=\"rtl\">كُلٌّ يَجْرِي</span> <strong>PLURAL</strong> \"All move\" (3 or more) Sun + Moon + at least one more = Earth ✓ WHAT THE QURAN SAYS.<br><strong>The proof:</strong> If only the sun and moon moved, the grammatically correct Arabic would be dual form. By using the plural <span lang=\"ar\" dir=\"rtl\">كُلٌّ</span> (kullun), the Quran is saying <strong>three or more bodies move</strong> explicitly including Earth, 1,000 years before Copernicus."
+    },
+    {
+      "kind": "note",
+      "title": "Even the Sun Is Orbiting Something",
+      "html": "The Quran said <strong lang=\"ar\" dir=\"rtl\">كُلٌّ</strong> ALL. Modern astronomy pushed this further: the Sun itself does not stand still. It travels through the Milky Way galaxy at <strong>828,000 km/h</strong>, orbiting the galactic center a supermassive black hole 26,000 light-years away. This was discovered by astronomers <strong>Bertil Lindblad and Jan Oort in the 1920s</strong> 1,300 years after the Quran declared that all celestial bodies move. <span lang=\"ar\" dir=\"rtl\">كُلٌّ يَجْرِي</span> all move: the Moon around Earth, Earth around the Sun, the Sun around the galaxy. The Quran was not speaking loosely."
+    },
+    {
+      "kind": "note",
+      "title": "The question that remains:",
+      "html": "How does a 7th-century merchant in Arabia, with no telescopes, no mathematics of planetary motion, and no access to astronomy, describe orbital mechanics with grammatical precision using the exact correct Arabic plural to include Earth among the moving bodies?"
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Find 21:33 كُلٌّ فِى فَلَكٍۢ يَسْبَحُونَ \"all swimming in an orbit.\" كُلٌّ (plural 3+) includes Earth.",
+    "groups": [
+      {
+        "id": "orbit",
+        "label": "All in an orbit",
+        "arabic": "فَلَكٍۢ",
+        "color": "#7dd3fc",
+        "occurrences": [
+          [
+            21,
+            33
+          ],
+          [
+            39,
+            5
+          ]
+        ]
+      }
+    ]
+  }
+}

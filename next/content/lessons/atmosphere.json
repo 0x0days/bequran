@@ -1,0 +1,146 @@
+{
+  "id": "atmosphere",
+  "eyebrow": "Physics · 6:125",
+  "title": "Chest Tightens as You Rise",
+  "subtitle": "In 624 CE, nobody had climbed above 8,000 metres. Nobody knew that altitude crushes the chest. The Quran used this as a universally-understood comparison centuries before atmospheric science existed.",
+  "verses": [
+    {
+      "ref": "6:125",
+      "surah": "Al-An'am",
+      "ar": "وَمَنْ يُرِدْ أَنْ يُضِلَّهُ يَجْعَلْ صَدْرَهُ ضَيِّقًا حَرَجًا كَأَنَّمَا يَصَّعَّدُ فِي السَّمَاءِ",
+      "en": "\"And those whom He wants to leave astray, He makes <mark>their chests tight and constricted</mark>, <mark>as if they are ascending to the sky</mark>.\""
+    }
+  ],
+  "claim": {
+    "label": "Why this is remarkable",
+    "html": "The Quran uses altitude as an analogy for chest tightness implying that <strong>ascending causes constriction of breathing</strong>. This is the exact physiological reality: as altitude increases, atmospheric pressure drops, oxygen thins, and the chest physically tightens. The Death Zone begins at <strong>8,000 metres</strong> where pressure falls below 356 millibars and humans cannot survive without supplemental oxygen."
+  },
+  "questions": [
+    {
+      "prompt": "The Quran says God makes the disbeliever's chest \"tight and constricted, as if ascending to the sky.\" What is the modern scientific explanation for this analogy?",
+      "options": [
+        {
+          "text": "Higher altitude brings more solar radiation, warming the chest"
+        },
+        {
+          "text": "As altitude increases, atmospheric pressure and oxygen concentration decrease making breathing progressively harder and the chest feel constricted",
+          "correct": true
+        },
+        {
+          "text": "Cold temperatures at altitude cause the chest muscles to contract"
+        }
+      ],
+      "explain": "Every metre of altitude reduces atmospheric pressure and oxygen density. Above the Death Zone (8,000m), no human can breathe without supplemental oxygen. The Quran described this 1,400 years before it was measured."
+    },
+    {
+      "prompt": "According to Wikipedia, above what altitude does the \"Death Zone\" begin where oxygen is insufficient to sustain human life?",
+      "options": [
+        {
+          "text": "4,000 metres (13,000 ft) · 617 mbar"
+        },
+        {
+          "text": "6,000 metres (20,000 ft) · 472 mbar"
+        },
+        {
+          "text": "8,000 metres (26,000 ft) · less than 356 mbar",
+          "sub": "Wikipedia: \"The death zone altitudes above 8,000 m where oxygen is insufficient to sustain human life\"",
+          "correct": true
+        }
+      ],
+      "explain": "Above 8,000m (26,000 ft), atmospheric pressure falls below 356 mbar. Mountaineers must carry oxygen tanks. Mount Everest's summit (8,849m) sits inside this Death Zone."
+    },
+    {
+      "prompt": "The Arabic word <span lang=\"ar\" dir=\"rtl\">يَصَّعَّدُ</span> (yassaʿʿadu) in 6:125 uses an intensified progressive form meaning to keep ascending higher and higher. Why is this verb form scientifically precise?",
+      "options": [
+        {
+          "text": "It suggests the person teleports to the top of the sky instantly"
+        },
+        {
+          "text": "Altitude sickness is gradual and progressive the chest tightens more with every additional metre of ascent, matching the progressive intensification of the verb",
+          "correct": true
+        },
+        {
+          "text": "It means spiritual ascent only, with no physical meaning",
+          "sub": "The Quran uses it explicitly as a physical comparison for a real sensation"
+        }
+      ],
+      "explain": "The progressive verb يَصَّعَّدُ matches the physics exactly: every 1,000m of ascent drops pressure ~120 mbar. Chest tightness is not sudden it accumulates with each step upward."
+    }
+  ],
+  "lab": {
+    "kind": "layers",
+    "prompt": "According to Wikipedia, above what altitude does the \"Death Zone\" begin where oxygen is insufficient to sustain human life?",
+    "params": {
+      "direction": "up",
+      "layers": [
+        {
+          "label": "Sea level",
+          "value": "1,013 mbar",
+          "html": "Normal breathing, chest free",
+          "color": "#22c55e"
+        },
+        {
+          "label": "4,000 m (13,000 ft)",
+          "value": "~617 mbar",
+          "html": "Shortness of breath begins",
+          "color": "#eab308"
+        },
+        {
+          "label": "6,000 m (20,000 ft)",
+          "value": "472 mbar",
+          "color": "#f97316"
+        },
+        {
+          "label": "8,000 m (26,000 ft) · Death Zone",
+          "value": "<356 mbar",
+          "html": "Human life unsustainable without oxygen",
+          "color": "#ef4444"
+        }
+      ]
+    },
+    "result": {
+      "title": "The Death Zone begins at 8,000 m",
+      "html": "Above 8,000m (26,000 ft), atmospheric pressure falls below 356 mbar. Mountaineers must carry oxygen tanks. Mount Everest's summit (8,849m) sits inside this Death Zone."
+    }
+  },
+  "verdict": {
+    "title": "The Sky That Crushes",
+    "html": "<strong>No one in 624 CE had ascended to the Death Zone.</strong> No instruments existed to measure atmospheric pressure. No one had scientifically established that altitude causes chest constriction. Yet the Quran used ascending to the sky as a self-evident metaphor for <em>exactly</em> that sensation describing it as progressive (<span lang=\"ar\" dir=\"rtl\">يَصَّعَّدُ</span>) and physically precise.<br><br>The word for \"constricted\" (<span lang=\"ar\" dir=\"rtl\">ضَيِّقًا حَرَجًا</span>) combines two degrees of tightening narrow then severely compressed. This is a medically accurate description of the stages of altitude hypoxia: first shortness of breath, then complete respiratory failure.",
+    "stats": [
+      {
+        "value": 1400,
+        "label": "Years Before Science"
+      },
+      {
+        "value": 8000,
+        "label": "Metres Death Zone"
+      }
+    ]
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "Wikipedia · Effects of High Altitude on Humans · 2019",
+      "html": "\"The death zone, in mountaineering, refers to altitudes above a certain point where the amount of oxygen is insufficient to sustain human life for an extended time span. This point is generally tagged as 8,000 m (26,000 ft, less than 356 millibars of atmospheric pressure).\""
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Find 6:125 يَصَّعَّدُ \"ascending\" causes chest constriction. Death Zone confirmed: above 8,000 m, oxygen is insufficient for life.",
+    "groups": [
+      {
+        "id": "ascend",
+        "label": "Ascending chest tightens",
+        "arabic": "يَصَّعَّدُ",
+        "color": "#bae6fd",
+        "occurrences": [
+          [
+            6,
+            125
+          ]
+        ]
+      }
+    ]
+  }
+}

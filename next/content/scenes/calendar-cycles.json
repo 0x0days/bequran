@@ -1,0 +1,9 @@
+{ "scene": "orbits", "params": {
+  "variant": "calendar",
+  "caption": "One word, يوم, sorted by grammar: run a <b>solar year</b>, a <b>Hijri year</b> and a <b>lunar month</b>.",
+  "calendar": {
+    "solar": { "days": 365, "parts": "274 + 75 + 16" },
+    "hijri": { "days": 354, "parts": "274 + 70 + 5 + 5" },
+    "month": { "days": 29, "avg": 29.5, "parts": "26 + 3" }
+  }
+} }

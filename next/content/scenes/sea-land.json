@@ -1,0 +1,11 @@
+{
+  "scene": "globe",
+  "params": {
+    "mode": "ratio",
+    "ratio": {
+      "a": { "label": "Sea", "value": 32, "color": "#0ea5e9" },
+      "b": { "label": "Land", "value": 13, "color": "#d4a373" },
+      "measured": 71
+    }
+  }
+}

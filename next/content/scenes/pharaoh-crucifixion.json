@@ -1,0 +1,11 @@
+{ "scene": "monument", "params": {
+  "variant": "stakes",
+  "ref": "89:10",
+  "word": "الأوتاد",
+  "crossYear": -400,
+  "items": [
+    { "label": "Egyptian stake", "value": "Upright post", "html": "Impaled on an upright post. The Quran says “palm trunks” (20:71); the hieroglyph shows a body bent over a stake." },
+    { "label": "Roman cross", "value": "T-shape", "html": "Victim hung from outstretched arms nailed to a crossbeam. Only later was a cross used." },
+    { "label": "Papyrus Boulaq 18", "value": "13th Dynasty (~1800 BC)", "html": "The red line reads: “…the comrade was put on the stake…” This predates Rome by over a thousand years." }
+  ]
+} }

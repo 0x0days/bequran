@@ -1,0 +1,923 @@
+{
+  "id": "angels-devils",
+  "eyebrow": "Pattern 8 · Angels & Devils",
+  "title": "The Quran's two opposing forces. Angels and devils the eternal duality.",
+  "subtitle": "These two forces appear on nearly every page of the Quran one urging righteousness, one pulling toward temptation. Count how many times each appears in nominal form across all 114 chapters.",
+  "verses": [
+    {
+      "ref": "2:98",
+      "surah": "Al-Baqarah",
+      "ar": "مَن كَانَ عَدُوًّا لِّلَّهِ وَ<mark>مَلَٰٓئِكَتِهِۦ</mark> وَرُسُلِهِۦ وَجِبْرِيلَ وَمِيكَىٰلَ فَإِنَّ ٱللَّهَ عَدُوٌّ لِّلْكَٰفِرِينَ",
+      "en": "\"Whoever is an enemy to Allah and His <strong>angels</strong> and His messengers and Gabriel and Michael then indeed, Allah is an enemy to the disbelievers.\""
+    }
+  ],
+  "claim": {
+    "label": "The two forces",
+    "html": "<span lang=\"ar\" dir=\"rtl\">مَلَك</span> (Malak · Angels): <strong>Divine messengers.</strong> Guardians of creation, bearers of revelation, recorders of deeds they guide humanity toward the straight path.<br><span lang=\"ar\" dir=\"rtl\">شَيْطَان</span> (Shaytan · Devils): <strong>Cosmic tempters.</strong> Dedicated to misleading, whispering doubt, adorning evil the adversary at every turn of human life."
+  },
+  "questions": [
+    {
+      "prompt": "How many times does the word \"angel\" (<span lang=\"ar\" dir=\"rtl\">مَلَك</span> and all its grammatical forms) appear in the Quran?",
+      "options": [
+        {
+          "text": "44 occurrences"
+        },
+        {
+          "text": "66 occurrences"
+        },
+        {
+          "text": "88 occurrences",
+          "correct": true
+        },
+        {
+          "text": "110 occurrences"
+        }
+      ],
+      "explain": "Exactly 88 times across six distinct grammatical forms. Now build that count yourself, and discover what the devil count lands on."
+    },
+    {
+      "prompt": "The word <span lang=\"ar\" dir=\"rtl\">مَلِك</span> (with a kasra on the middle letter) looks almost identical to <span lang=\"ar\" dir=\"rtl\">مَلَك</span> (angel). It is excluded from the angel count of 88. Why is this NOT arbitrary?",
+      "options": [
+        {
+          "text": "It was included first, then subtracted to force the 88:88 balance"
+        },
+        {
+          "text": "A single vowel mark changes the word entirely fatḥa-fatḥa = angel (<span lang=\"ar\" dir=\"rtl\">مَلَك</span>), fatḥa-kasra = king (<span lang=\"ar\" dir=\"rtl\">مَلِك</span>). Different roots, different meanings",
+          "correct": true
+        },
+        {
+          "text": "Kings are considered a type of angel in Islamic theology"
+        },
+        {
+          "text": "The word for king only appears in later Medinan surahs"
+        }
+      ],
+      "explain": "Exactly. A single vowel mark separates angel from king: malak (a-a) vs malik (a-i). Different roots, different meanings basic Arabic morphology, not an arbitrary choice."
+    }
+  ],
+  "lab": {
+    "kind": "count",
+    "prompt": "Build the count: click each form to add it to the total.",
+    "caption": "Angel forms click each to add to the count. Devil forms now build the other side.",
+    "params": {
+      "items": [
+        {
+          "label": "Angels built",
+          "ar": "مَلَك",
+          "value": 88,
+          "color": "#c084fc"
+        },
+        {
+          "label": "Devils built",
+          "ar": "شَيْطَان",
+          "value": 88,
+          "color": "#f87171"
+        }
+      ],
+      "mode": "equal"
+    },
+    "result": {
+      "title": "Angels 88, Devils 88",
+      "html": "Angels 88, Devils 88 built form by form from scratch. The cosmic opposites are in perfect numerical equilibrium."
+    }
+  },
+  "verdict": {
+    "title": "88 angel nouns = 88 devil nouns",
+    "html": "Angels: 6 grammatical forms. Devils: 2 grammatical forms.",
+    "stats": [
+      {
+        "value": 88,
+        "label": "Angels <span lang=\"ar\" dir=\"rtl\">مَلَك</span> · 6 grammatical forms"
+      },
+      {
+        "value": 88,
+        "label": "Devils <span lang=\"ar\" dir=\"rtl\">شَيْطَان</span> · 2 grammatical forms"
+      }
+    ],
+    "table": {
+      "head": [
+        "Form",
+        "Arabic",
+        "Type",
+        "Count"
+      ],
+      "rows": [
+        [
+          "malā'ika",
+          "<span lang=\"ar\" dir=\"rtl\">مَلَٰٓئِكَة</span>",
+          "Standard plural",
+          "72"
+        ],
+        [
+          "malā'ika (shadda)",
+          "<span lang=\"ar\" dir=\"rtl\">مَّلَٰٓئِكَة</span>",
+          "Shadda variant",
+          "1"
+        ],
+        [
+          "malak (indef.)",
+          "<span lang=\"ar\" dir=\"rtl\">مَلَكٌ / مَلَكًا</span>",
+          "Singular indefinite",
+          "9"
+        ],
+        [
+          "malak (shadda)",
+          "<span lang=\"ar\" dir=\"rtl\">مَّلَكُ / مَّلَكٍ</span>",
+          "Shadda singular",
+          "2"
+        ],
+        [
+          "al-malak",
+          "<span lang=\"ar\" dir=\"rtl\">ٱلْمَلَكُ</span>",
+          "Definite singular",
+          "2"
+        ],
+        [
+          "malakayn",
+          "<span lang=\"ar\" dir=\"rtl\">مَلَكَيْنِ</span>",
+          "Dual forms",
+          "2"
+        ],
+        [
+          "<strong>Total angel nouns</strong>",
+          "",
+          "",
+          "<strong>88</strong>"
+        ],
+        [
+          "shayṭān",
+          "<span lang=\"ar\" dir=\"rtl\">شَيْطَان</span>",
+          "Singular",
+          "70"
+        ],
+        [
+          "shayāṭīn",
+          "<span lang=\"ar\" dir=\"rtl\">شَيَاطِين</span>",
+          "Plural",
+          "18"
+        ],
+        [
+          "<strong>Total devil nouns</strong>",
+          "",
+          "",
+          "<strong>88</strong>"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "What you have just confirmed",
+      "html": "You built both counts yourself, form by form. <strong>Angels</strong> (<span lang=\"ar\" dir=\"rtl\">مَلَك</span>): six grammatical forms totalling <em>88</em>. <strong>Devils</strong> (<span lang=\"ar\" dir=\"rtl\">شَيْطَان</span>): two forms totalling <em>88</em>. The cosmic opposites the force that guides humanity and the force that misleads appear in exact numerical equilibrium across 114 chapters and 6,236 verses of a text composed over 23 years. The only exclusion is \"king\" (<span lang=\"ar\" dir=\"rtl\">مَلِك</span>), a different word by any Arabic dictionary. <em>The eternal rivals are balanced to the count.</em>"
+    }
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "The one exclusion angel vs king",
+      "html": "<span lang=\"ar\" dir=\"rtl\">مَلَك</span> fatḥa · fatḥa (a-a): Angel, counted 88 times.<br><span lang=\"ar\" dir=\"rtl\">مَلِك</span> fatḥa · kasra (a-i): King, not counted different word."
+    },
+    {
+      "kind": "note",
+      "title": "Stage-2 form notes",
+      "html": "Standard plural (malā'ika) <span lang=\"ar\" dir=\"rtl\">مَلَٰٓئِكَة</span>: the main plural \"angels\" used throughout the Quran (72). Shadda plural variant: same word, assimilated consonant occurs once (43:60) (1). Singular indefinite, all case endings: \"An angel\" nominative, accusative, genitive forms (9). Shadda singular variants: assimilated form 32:11 and 53:26 (2). Definite singular (al-malaku): \"The angel\" at 69:17 and 89:22 (2). Dual forms (two angels): indefinite (7:20) and definite (2:102) (2). Devil singular (shayṭān): appears with various prefixes (<span lang=\"ar\" dir=\"rtl\">و</span>, <span lang=\"ar\" dir=\"rtl\">ف</span>, <span lang=\"ar\" dir=\"rtl\">ب</span>, <span lang=\"ar\" dir=\"rtl\">ل</span>) (70). Plural (shayāṭīn): \"Devils / demons\" the broken plural form (18)."
+    },
+    {
+      "kind": "note",
+      "title": "Probability",
+      "html": "Angel noun forms grammatical types: 6 distinct forms<br>Devil noun forms grammatical types: 2 distinct forms<br>Exclusion from angel count: <span lang=\"ar\" dir=\"rtl\">مَلِك</span> (king) different voweling, different root<br>Exclusion from devil count: Zero nothing excluded<br>Probability any two words share an exact count: ~1 in 121<br>Probability of exact match at 88 specifically: ~1 in 14,641<br>These are the theological opposites zero ambiguity about the pair. p &lt; 0.01% statistically extraordinary"
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "88 angel tokens · 88 devil tokens count them yourself",
+    "groups": [
+      {
+        "id": "angels",
+        "label": "Angels",
+        "arabic": "ملائكة",
+        "forms": [
+          "مَلَك",
+          "مَلَكَيْن"
+        ],
+        "color": "#c084fc",
+        "occurrences": [
+          [
+            2,
+            30
+          ],
+          [
+            2,
+            31
+          ],
+          [
+            2,
+            34
+          ],
+          [
+            2,
+            98
+          ],
+          [
+            2,
+            102
+          ],
+          [
+            2,
+            161
+          ],
+          [
+            2,
+            177
+          ],
+          [
+            2,
+            210
+          ],
+          [
+            2,
+            248
+          ],
+          [
+            2,
+            285
+          ],
+          [
+            3,
+            18
+          ],
+          [
+            3,
+            39
+          ],
+          [
+            3,
+            42
+          ],
+          [
+            3,
+            45
+          ],
+          [
+            3,
+            80
+          ],
+          [
+            3,
+            87
+          ],
+          [
+            3,
+            124
+          ],
+          [
+            3,
+            125
+          ],
+          [
+            4,
+            97
+          ],
+          [
+            4,
+            136
+          ],
+          [
+            4,
+            166
+          ],
+          [
+            4,
+            172
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            50
+          ],
+          [
+            6,
+            93
+          ],
+          [
+            6,
+            111
+          ],
+          [
+            6,
+            158
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            20
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            50
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            31
+          ],
+          [
+            12,
+            31
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            13,
+            23
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            15,
+            8
+          ],
+          [
+            15,
+            28
+          ],
+          [
+            15,
+            30
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            16,
+            28
+          ],
+          [
+            16,
+            32
+          ],
+          [
+            16,
+            33
+          ],
+          [
+            16,
+            49
+          ],
+          [
+            17,
+            40
+          ],
+          [
+            17,
+            61
+          ],
+          [
+            17,
+            92
+          ],
+          [
+            17,
+            95
+          ],
+          [
+            17,
+            95
+          ],
+          [
+            18,
+            50
+          ],
+          [
+            20,
+            116
+          ],
+          [
+            21,
+            103
+          ],
+          [
+            22,
+            75
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            25,
+            7
+          ],
+          [
+            25,
+            21
+          ],
+          [
+            25,
+            22
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            32,
+            11
+          ],
+          [
+            33,
+            43
+          ],
+          [
+            33,
+            56
+          ],
+          [
+            34,
+            40
+          ],
+          [
+            35,
+            1
+          ],
+          [
+            37,
+            150
+          ],
+          [
+            38,
+            71
+          ],
+          [
+            38,
+            73
+          ],
+          [
+            39,
+            75
+          ],
+          [
+            41,
+            14
+          ],
+          [
+            41,
+            30
+          ],
+          [
+            42,
+            5
+          ],
+          [
+            43,
+            19
+          ],
+          [
+            43,
+            53
+          ],
+          [
+            43,
+            60
+          ],
+          [
+            47,
+            27
+          ],
+          [
+            53,
+            26
+          ],
+          [
+            53,
+            27
+          ],
+          [
+            66,
+            4
+          ],
+          [
+            66,
+            6
+          ],
+          [
+            69,
+            17
+          ],
+          [
+            70,
+            4
+          ],
+          [
+            74,
+            31
+          ],
+          [
+            78,
+            38
+          ],
+          [
+            89,
+            22
+          ],
+          [
+            97,
+            4
+          ]
+        ]
+      },
+      {
+        "id": "devils",
+        "label": "Devils",
+        "arabic": "شيطان",
+        "forms": [
+          "شياطين"
+        ],
+        "color": "#f87171",
+        "occurrences": [
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            36
+          ],
+          [
+            2,
+            102
+          ],
+          [
+            2,
+            102
+          ],
+          [
+            2,
+            168
+          ],
+          [
+            2,
+            208
+          ],
+          [
+            2,
+            268
+          ],
+          [
+            2,
+            275
+          ],
+          [
+            3,
+            36
+          ],
+          [
+            3,
+            155
+          ],
+          [
+            3,
+            175
+          ],
+          [
+            4,
+            38
+          ],
+          [
+            4,
+            60
+          ],
+          [
+            4,
+            76
+          ],
+          [
+            4,
+            76
+          ],
+          [
+            4,
+            83
+          ],
+          [
+            4,
+            117
+          ],
+          [
+            4,
+            119
+          ],
+          [
+            4,
+            120
+          ],
+          [
+            5,
+            90
+          ],
+          [
+            5,
+            91
+          ],
+          [
+            6,
+            43
+          ],
+          [
+            6,
+            68
+          ],
+          [
+            6,
+            71
+          ],
+          [
+            6,
+            112
+          ],
+          [
+            6,
+            121
+          ],
+          [
+            6,
+            142
+          ],
+          [
+            7,
+            20
+          ],
+          [
+            7,
+            22
+          ],
+          [
+            7,
+            27
+          ],
+          [
+            7,
+            27
+          ],
+          [
+            7,
+            30
+          ],
+          [
+            7,
+            175
+          ],
+          [
+            7,
+            200
+          ],
+          [
+            7,
+            201
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            48
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            12,
+            42
+          ],
+          [
+            12,
+            100
+          ],
+          [
+            14,
+            22
+          ],
+          [
+            15,
+            17
+          ],
+          [
+            16,
+            63
+          ],
+          [
+            16,
+            98
+          ],
+          [
+            17,
+            27
+          ],
+          [
+            17,
+            27
+          ],
+          [
+            17,
+            53
+          ],
+          [
+            17,
+            53
+          ],
+          [
+            17,
+            64
+          ],
+          [
+            18,
+            63
+          ],
+          [
+            19,
+            44
+          ],
+          [
+            19,
+            44
+          ],
+          [
+            19,
+            45
+          ],
+          [
+            19,
+            68
+          ],
+          [
+            19,
+            83
+          ],
+          [
+            20,
+            120
+          ],
+          [
+            21,
+            82
+          ],
+          [
+            22,
+            3
+          ],
+          [
+            22,
+            52
+          ],
+          [
+            22,
+            52
+          ],
+          [
+            22,
+            53
+          ],
+          [
+            23,
+            97
+          ],
+          [
+            24,
+            21
+          ],
+          [
+            24,
+            21
+          ],
+          [
+            25,
+            29
+          ],
+          [
+            26,
+            210
+          ],
+          [
+            26,
+            221
+          ],
+          [
+            27,
+            24
+          ],
+          [
+            28,
+            15
+          ],
+          [
+            29,
+            38
+          ],
+          [
+            31,
+            21
+          ],
+          [
+            35,
+            6
+          ],
+          [
+            36,
+            60
+          ],
+          [
+            37,
+            7
+          ],
+          [
+            37,
+            65
+          ],
+          [
+            38,
+            37
+          ],
+          [
+            38,
+            41
+          ],
+          [
+            41,
+            36
+          ],
+          [
+            43,
+            36
+          ],
+          [
+            43,
+            62
+          ],
+          [
+            47,
+            25
+          ],
+          [
+            58,
+            10
+          ],
+          [
+            58,
+            19
+          ],
+          [
+            58,
+            19
+          ],
+          [
+            58,
+            19
+          ],
+          [
+            59,
+            16
+          ],
+          [
+            67,
+            5
+          ],
+          [
+            81,
+            25
+          ]
+        ]
+      }
+    ]
+  }
+}

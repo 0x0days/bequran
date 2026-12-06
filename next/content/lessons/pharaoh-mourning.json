@@ -1,0 +1,120 @@
+{
+ "id": "pharaoh-mourning",
+ "eyebrow": "Quran 44:29 · Mourning of Pharaoh",
+ "title": "Mourning of Pharaoh",
+ "subtitle": "The Quran says the sky did not weep for Pharaoh.",
+ "verses": [
+  {
+   "ref": "44:29",
+   "surah": "Ad-Dukhan",
+   "ar": "فَمَا بَكَتْ عَلَيْهِمُ <span>السَّمَاءُ وَالْأَرْضُ</span> وَمَا كَانُوا مُنْظَرِينَ",
+   "en": "\"<mark>Neither heaven nor earth wept over them</mark>, nor were they reprieved.\""
+  }
+ ],
+ "claim": {
+  "label": "The Impossible Reference",
+  "html": "The Quran says the sky did <em>not</em> weep for Pharaoh. Skeptics objected: nobody in history ever claimed the sky wept for pharaohs so the Quran was responding to a belief that didn't exist. <br><br> Then hieroglyphs were deciphered. Egyptian pyramid texts sealed for over a thousand years described the mourning of dead pharaohs: <strong>\"The sky weeps, the stars shake, the keepers of the gods tremble.\"</strong> The Quran was negating a very specific claim, written in a script nobody could read for 1,400 years."
+ },
+ "questions": [
+  {
+   "prompt": "Egyptian hieroglyphic writing fell out of use in the 5th century CE. When were hieroglyphs finally deciphered?",
+   "options": [
+    {
+     "text": "During the Islamic Golden Age (8th–13th century) Arab scholars translated the ancient scripts"
+    },
+    {
+     "text": "During the Crusades (11th–13th century) European knights brought back knowledge of Egyptian writing"
+    },
+    {
+     "text": "In 1822 by Jean-François Champollion, using the Rosetta Stone more than 1,200 years after the Quran",
+     "sub": "Wikipedia · Egyptian Hieroglyphs · 2020: \"Although attempts were made, the script remained undeciphered throughout the Middle Ages and the early modern period. The decipherment was finally accomplished in the 1820s.\"",
+     "correct": true
+    }
+   ],
+   "explain": "Hieroglyphs fell out of use in the 5th century CE and remained undeciphered for over 1,200 years. Jean-François Champollion cracked the code in 1822 using the Rosetta Stone more than 1,200 years after the Quran was revealed."
+  },
+  {
+   "prompt": "What did pyramid texts say about the mourning of a dead Pharaoh?",
+   "options": [
+    {
+     "text": "That the Nile flooded in mourning and the sun god Ra darkened the sky with sand"
+    },
+    {
+     "text": "\"The sky weeps, the stars shake, the keepers of the gods tremble\" a specific belief that the heavens mourned for the dead Pharaoh as a god",
+     "sub": "C.G. Jung · Symbols of Transformation · Vol. 5 · p. 1757",
+     "correct": true
+    },
+    {
+     "text": "That the earth cracked open to receive the Pharaoh's body, but the sky remained silent"
+    }
+   ],
+   "explain": "Pyramid texts describe Pharaoh's death causing the sky to weep and the stars to shake. This belief was locked in undecipherable hieroglyphs until 1822. Quran 44:29 specifically negates this belief \"Neither heaven nor earth wept\" 1,200 years before anyone could read it."
+  },
+  {
+   "prompt": "The Quran says \"Neither heaven nor earth wept over them.\" Why is this specific negation remarkable?",
+   "options": [
+    {
+     "text": "Because it is a common poetic expression many cultures said the sky wept for great rulers, so this was a general denial"
+    },
+    {
+     "text": "Because the verse is about rain the Quran is denying that rain fell in Egypt after Pharaoh drowned"
+    },
+    {
+     "text": "Because it directly negates a belief found only in Egyptian pyramid texts that \"the sky weeps\" for dead pharaohs texts sealed in undecipherable hieroglyphs until 1822. Nobody in 7th-century Arabia could have known about this specific Egyptian religious claim.",
+     "sub": "<span lang=\"ar\" dir=\"rtl\">فَمَا بَكَتْ عَلَيْهِمُ السَّمَاءُ وَالْأَرْضُ</span> · 44:29 · Surah Ad-Dukhan",
+     "correct": true
+    }
+   ],
+   "explain": "The Quran negates exactly the belief described in Egyptian pyramid texts: that the sky weeps for dead pharaohs. This specific Egyptian religious claim was sealed in undecipherable hieroglyphs for 1,200 years. No one in 7th-century Arabia could have accessed it."
+  }
+ ],
+ "verdict": {
+  "title": "Years the Quran referenced sealed hieroglyphic texts: 1,200",
+  "html": "<strong>Summary and recap.</strong> Egyptian pyramid texts declared that when a Pharaoh died, <em>\"the sky weeps, the stars shake.\"</em> This was a core religious belief about the divine status of pharaohs their death caused the heavens themselves to mourn. <br><br> The Quran 44:29 states: <strong>\"Neither heaven nor earth wept over them.\"</strong> This is a direct negation of a very specific Egyptian religious claim. But here is the problem: hieroglyphs were completely undecipherable from the 5th century until <strong>1822</strong>. No one in 7th-century Arabia could read pyramid texts. The claim that \"the sky weeps for pharaohs\" was sealed inside stone walls in an unreadable script. <br><br> The Quran not only knew about this Egyptian belief it specifically addressed and negated it. 1,200 years before any human could verify the belief existed.",
+  "stats": [
+   {
+    "value": 1200,
+    "label": "Years the Quran referenced sealed hieroglyphic texts"
+   },
+   {
+    "value": 1822,
+    "label": "Year Champollion deciphered hieroglyphs"
+   },
+   {
+    "value": 610,
+    "label": "CE Quran 44:29 revealed"
+   }
+  ]
+ },
+ "validator": {
+  "mode": "locate",
+  "title": "Read it yourself in the Quran",
+  "subtitle": "Find 44:29 \"Neither heaven nor earth wept over them.\" This negates Egyptian pyramid texts that were unreadable until 1822.",
+  "groups": [
+   {
+    "id": "sky",
+    "label": "Sky did not weep negating Egyptian belief",
+    "arabic": "السَّمَاءُ",
+    "color": "#bae6fd",
+    "occurrences": [
+     [
+      44,
+      29
+     ]
+    ]
+   }
+  ]
+ },
+ "extras": [
+  {
+   "kind": "note",
+   "title": "C.G. Jung · Symbols of Transformation · Volume 5, p. 1757",
+   "html": "\"A pyramid text describing the dead Pharaoh's fight for supremacy in heaven, says: The sky weeps, the stars shake, the keepers of the gods tremble and their servants flee when they behold the King rising up as spirit, as a god who lives on his fathers and possesses his mothers.\""
+  },
+  {
+   "kind": "note",
+   "title": "Wikipedia · Egyptian Hieroglyphs · 2020",
+   "html": "\"With the final closing of pagan temples in the 5th century, knowledge of hieroglyphic writing was lost. Although attempts were made, the script remained undeciphered throughout the Middle Ages and the early modern period. The decipherment of hieroglyphic writing was finally accomplished in the 1820s by Jean-François Champollion, with the help of the Rosetta Stone.\""
+  }
+ ]
+}

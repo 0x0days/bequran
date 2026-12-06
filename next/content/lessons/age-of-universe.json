@@ -1,0 +1,196 @@
+{
+  "id": "age-of-universe",
+  "eyebrow": "Quranic Numerics · Cosmology",
+  "title": "The Quran says Earth existed for 2 out of 6 creation days. Science measures Earth at exactly one third the age of the universe.",
+  "subtitle": "The universe is 13.8 billion years old. Earth formed 4.54 billion years ago. That places Earth at exactly one third of the universe's age 4.54 ÷ 13.8 = 0.329. The Quran states this in a different way: the whole of creation (heavens, Earth, everything between) took 6 days measured at God's Throne, while Earth itself existed for only the last 2 of those days. Two sixths equals one third the same ratio, in a different frame of reference.",
+  "verses": [
+    {
+      "ref": "7:54",
+      "surah": "Al-A'raf",
+      "ar": "خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ فِي <mark>سِتَّةِ أَيَّامٍ</mark>",
+      "en": "\"He created the heavens and the Earth in <mark>six days</mark>\" (7:54)"
+    },
+    {
+      "ref": "41:9",
+      "surah": "Fussilat",
+      "ar": "خَلَقَ الْأَرْضَ فِي <mark>يَوْمَيْنِ</mark>",
+      "en": "\"He created the Earth in <mark>two days</mark>\" (41:9)"
+    }
+  ],
+  "claim": {
+    "label": "Same fraction",
+    "html": "Quran: 6 creation days total, 4 days (Universe only), 2 Earth days. Science: 13.8 billion years total, 9.2 billion yr (Universe only), 4.54 billion yr (Earth). Same fraction: 1⁄3"
+  },
+  "questions": [
+    {
+      "prompt": "How old is Earth compared to the age of the entire universe?",
+      "options": [
+        {
+          "text": "The same age Earth and the universe formed together in the Big Bang",
+          "sub": "Earth has existed for all of cosmic history"
+        },
+        {
+          "text": "Earth formed 9.2 billion years after the universe began",
+          "sub": "Universe: 13.8 billion years &nbsp;·&nbsp; Earth: 4.54 billion years &nbsp;·&nbsp; 4.54 ÷ 13.8 = ⅓",
+          "correct": true
+        },
+        {
+          "text": "Half the age Earth formed when the universe was about 7 billion years old",
+          "sub": "Roughly in the middle of cosmic history"
+        }
+      ],
+      "explain": "Universe: 13.8 billion years. Earth: 4.54 billion years. The ratio 4.54 ÷ 13.8 = exactly one third."
+    },
+    {
+      "prompt": "The Quran says the entire creation took 6 Throne-days. Earth was created in 2 of those days. What fraction of the universe's existence has Earth been present for?",
+      "options": [
+        {
+          "text": "All 6 days Earth was present from the very beginning of creation",
+          "sub": "Earth existed before the heavens were formed"
+        },
+        {
+          "text": "The last 2 days out of 6, in which the Earth has existed",
+          "sub": "2 ÷ 6 = ⅓ · The same fraction as 4.54 billion ÷ 13.8 billion",
+          "correct": true
+        },
+        {
+          "text": "Half Earth appeared at the midpoint of creation on day 3",
+          "sub": "Equal time before and after Earth's formation"
+        }
+      ],
+      "explain": "Exactly. Two out of six days is one third matching the measured ratio of 4.54 billion to 13.8 billion years precisely."
+    }
+  ],
+  "lab": {
+    "kind": "scale",
+    "prompt": "Reveal both sides of the timeline then see the ratio emerge.",
+    "params": {
+      "unit": "billion years",
+      "log": false,
+      "items": [
+        {
+          "label": "The universe · full creation timeline (6 Throne-days)",
+          "value": 13.8,
+          "color": "#c084fc"
+        },
+        {
+          "label": "Period before Earth existed (4 days)",
+          "value": 9.2,
+          "color": "#94a3b8"
+        },
+        {
+          "label": "The Earth · its share of creation (2 Throne-days)",
+          "value": 4.54,
+          "color": "#4ade80"
+        }
+      ],
+      "marker": {
+        "value": 4.54,
+        "label": "Earth ⅓ of 13.8"
+      }
+    },
+    "result": {
+      "title": "Same fraction different clocks: ⅓",
+      "html": "In Throne-days: 2 ÷ 6 = ⅓ &nbsp;·&nbsp; In Earth years: 4.54 ÷ 13.8 = ⅓<br>The Quran expressed it as a ratio correct in any frame of reference."
+    }
+  },
+  "verdict": {
+    "title": "The Quran's 2-out-of-6 ratio matches the measured ages of Earth and the universe to exact precision.",
+    "stats": [
+      {
+        "value": 13800,
+        "label": "million years age of universe"
+      },
+      {
+        "value": 4600,
+        "label": "million years age of Earth"
+      }
+    ],
+    "table": {
+      "head": [
+        "Reference",
+        "Quran (Throne-days)",
+        "Science (billion years)"
+      ],
+      "rows": [
+        [
+          "Full creation heavens + Earth",
+          "6 days",
+          "13.8 bln yrs"
+        ],
+        [
+          "Earth's existence within creation",
+          "2 days",
+          "4.6 bln yrs"
+        ],
+        [
+          "Earth as a fraction of creation",
+          "2 ÷ 6 = ⅓",
+          "4.6 ÷ 13.8 = ⅓"
+        ],
+        [
+          "Period before Earth existed",
+          "4 days",
+          "9.2 bln yrs"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "Summary and recap.",
+      "html": "Cosmologists confirmed the 13.8-billion-year age of the universe in the 20th century. No human in 7th-century Arabia could have measured, calculated, or guessed that the correct ratio of Earth's age to the universe's age is precisely one third."
+    }
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "Universe full creation timeline: 13,800,000,000 years",
+      "html": "Cosmologists measure the universe at 13.8 billion years old, confirmed by cosmic microwave background radiation and the expansion rate of space. The Quran says everything heavens, Earth, and all that is between was created in 6 days measured at God's Throne (7:54, 50:38)."
+    },
+    {
+      "kind": "note",
+      "title": "Earth its share of creation: 4,600,000,000 years",
+      "html": "Earth formed 4.54 billion years ago when our solar system coalesced from gas and dust. The Quran says Earth was created in 2 days (41:9). The universe had been in existence for 4 days before Earth appeared. That makes Earth's share 2 out of 6 exactly one third."
+    },
+    {
+      "kind": "note",
+      "title": "Why expressing it as a ratio matters:",
+      "html": "The universe's age is measured differently depending on the observer's speed and gravitational field (Einstein's relativity). An observer measuring the universe as 3 billion years old also measures Earth as 1 billion years old still one third. By expressing it as a ratio rather than absolute numbers, the Quran's statement is correct for every possible observer in every frame of reference."
+    },
+    {
+      "kind": "note",
+      "title": "The Christian Bible comparison:",
+      "html": "Genesis places the creation of Earth on day one making Earth the same age as the universe. Modern cosmology refutes this. The Quran places Earth's formation as beginning on the fourth day after four days of prior cosmic history which matches what cosmologists measure."
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read the two verses yourself",
+    "subtitle": "7:54 says creation took 6 days · 41:9 says Earth took 2 of those days · ratio 2/6 = Earth's age / universe age",
+    "groups": [
+      {
+        "id": "sixdays",
+        "label": "Six days (full creation)",
+        "arabic": "سِتَّةِ أَيَّامٍ",
+        "color": "#c084fc",
+        "occurrences": [
+          [
+            7,
+            54
+          ]
+        ]
+      },
+      {
+        "id": "twodays",
+        "label": "Two days (Earth only)",
+        "arabic": "يَوْمَيْنِ",
+        "color": "#4ade80",
+        "occurrences": [
+          [
+            41,
+            9
+          ]
+        ]
+      }
+    ]
+  }
+}

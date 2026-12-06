@@ -1,0 +1,10 @@
+{ "scene": "brain", "params": {
+  "variant": "skin",
+  "caption": "Skin in cross-section: epidermis, dermis, hypodermis, laced with <b>nerve endings</b>. Burn it, then let it regrow.",
+  "skin": {
+    "labels": { "epi": "Epidermis", "dermis": "Dermis", "hypo": "Hypodermis", "nerve": "Pain receptors", "receptors": "Pain receptors working" },
+    "burn": { "initial": 0.3, "slider": "Burn depth", "label": "Burn reaches", "html": "As the burn goes deeper, the <b>nerve endings are destroyed</b>: charred receptors send no signal." },
+    "regrow": { "button": "Regrow the skin", "html": "New skin grows back over the wound, and the nerve endings return…" },
+    "memory": { "html": "<b>Your skin remembers.</b> New York University, 2024: non-neural cells, <b>including skin</b>, can store and retrieve memories. <i>“Their skins will testify against them”</i> (41:20)." }
+  }
+} }

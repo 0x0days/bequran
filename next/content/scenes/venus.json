@@ -1,0 +1,5 @@
+{ "scene": "orbits", "params": {
+  "variant": "venus",
+  "caption": "Scrub time. Watch where Venus sits beside the Sun as seen from Earth: <b>it rises, then sets</b> (6:76).",
+  "venus": { "planetWord": "كَوْكَب kawkab · planet, reflects light", "starWord": "نَجْم najm · star, makes its own light" }
+} }

@@ -1,0 +1,13 @@
+{
+  "scene": "helix",
+  "params": {
+    "mode": "human",
+    "human": {
+      "father": { "label": "Father", "n": 23, "color": "#7dd3fc" },
+      "mother": { "label": "Mother", "n": 23, "color": "#f9a8d4" },
+      "total": 46,
+      "totalLabel": "in every cell of the human body",
+      "year": 1955
+    }
+  }
+}

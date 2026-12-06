@@ -11,7 +11,7 @@ Quranic text: Uthmani script (public domain)
 Fonts: Playfair Display, Amiri, DM Sans (Google Fonts)
 
 /* SITE */
-Last update: 2026-07-04
+Last update: 2026-12-05
 Standards: HTML5, CSS3, vanilla JS
-Components: GSAP (animations)
-Software: Python, Netlify
+Components: WebGL (hero scenes), Canvas 2D, Service Worker
+Software: Node.js tooling, Netlify

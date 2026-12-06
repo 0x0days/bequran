@@ -1,0 +1,3 @@
+{ "scene": "swarm", "params": { "variant": "bees", "bees": { "bees": 36,
+  "commands": [ { "ar": "ٱتَّخِذِى", "tr": "ittakhidhī", "en": "Take houses" }, { "ar": "كُلِى", "tr": "kulī", "en": "Eat" }, { "ar": "فَٱسْلُكِى", "tr": "faslukī", "en": "Follow the ways" } ],
+  "male": { "ar": "كُلْ", "tr": "kul" }, "female": { "ar": "كُلِى", "tr": "kulī" } } } }

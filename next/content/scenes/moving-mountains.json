@@ -1,0 +1,1 @@
+{ "scene": "earth-interior", "params": { "variant": "plates", "plates": { "speed": 100, "unit": "mm per year", "plates": "7–8", "maxMyr": 10 } } }

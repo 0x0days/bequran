@@ -1,0 +1,172 @@
+{
+ "id": "dead-sea",
+ "eyebrow": "Quranic Numerics · Dead Sea",
+ "title": "The Quran described a battle at \"the lowest land\" 1,400 years before science could measure which land on Earth was actually the lowest.",
+ "subtitle": "The Quran uses the word <strong><span lang=\"ar\" dir=\"rtl\">أدنى</span> (adnā)</strong> the superlative form meaning <strong>\"lowest.\"</strong> The battle between the Romans and Persians occurred near the Dead Sea. Modern satellite altimetry reveals that the Dead Sea shore sits at <strong>430 meters below sea level</strong>, making it the single lowest land point on the entire planet. This precise geographical fact was only confirmed in the 20th century. No civilization in the 7th century possessed the instruments to measure it.",
+ "verses": [
+  {
+   "ref": "30:2–3",
+   "surah": "Ar-Rum",
+   "ar": "غُلِبَتِ الرُّومُ ۝ فِي <mark>أَدْنَى</mark> الْأَرْضِ وَهُمْ مِنْ بَعْدِ غَلَبِهِمْ سَيَغْلِبُونَ",
+   "en": "\"The Romans were defeated in <mark>the lowest land</mark>, and they, after this defeat, will be victorious.\""
+  }
+ ],
+ "claim": {
+  "label": "The Discovery",
+  "html": "<span lang=\"ar\" dir=\"rtl\">أَدْنَى</span> (Arabic for \"lowest\", a superlative form indicating the absolute lowest) = −430 meters, the Dead Sea shore, Earth's lowest land point."
+ },
+ "questions": [
+  {
+   "prompt": "The Quran used the word <span lang=\"ar\" dir=\"rtl\">أَدْنَى</span> meaning \"lowest\" to describe the battle site near the Dead Sea. Why is this considered remarkable?",
+   "options": [
+    {
+     "text": "Ancient civilizations had already measured the Dead Sea's depth",
+     "sub": "Greek and Roman surveyors were known to have mapped the region's elevation precisely"
+    },
+    {
+     "text": "The Dead Sea is only the lowest point in the Middle East, not globally",
+     "sub": "Several locations in Africa and Asia are actually lower than the Dead Sea"
+    },
+    {
+     "text": "Determining Earth's lowest land point required modern geodetic instruments",
+     "sub": "No 7th-century tool could measure below-sea-level elevation with global precision yet the Quran's word choice matches perfectly",
+     "correct": true
+    }
+   ],
+   "explain": "The Quran's word <span lang=\"ar\" dir=\"rtl\">أدنى</span> means \"lowest\" and the Dead Sea is indeed Earth's lowest land point. No 7th-century instrument could have measured this. The word choice is astonishingly precise."
+  },
+  {
+   "prompt": "What makes the Quran's use of the word <span lang=\"ar\" dir=\"rtl\">أَدْنَى</span> (\"lowest\") in verse 30:3 a striking geographical claim?",
+   "options": [
+    {
+     "text": "It was common knowledge in 7th-century Arabia that the Dead Sea was Earth's lowest point",
+     "sub": "Traders and travelers had long documented the region's unique topography"
+    },
+    {
+     "text": "Measuring absolute land elevation below sea level required instruments invented 1,300 years later",
+     "sub": "Satellite altimetry and precise geodetic surveying the only ways to confirm Earth's lowest point did not exist until the 20th century",
+     "correct": true
+    },
+    {
+     "text": "The Quran simply repeated information from earlier Greek geographical texts",
+     "sub": "The Dead Sea's status as Earth's lowest point was well-documented by Hellenistic scholars"
+    }
+   ],
+   "explain": "Measuring absolute below-sea-level elevation requires geodetic tools developed in the modern era. The Dead Sea's record depth of −430 m was precisely confirmed only with 20th-century satellite technology."
+  }
+ ],
+ "lab": {
+  "kind": "scale",
+  "prompt": "Explore Earth's lowest places. Tap each marker to reveal what lies at that elevation then discover which one the Quran pinpointed.",
+  "caption": "How far below sea level is the Dead Sea? Scan to measure.",
+  "params": {
+   "unit": "m below sea level",
+   "log": false,
+   "items": [
+    {
+     "label": "Death Valley (USA) · lowest in North America",
+     "value": 86,
+     "color": "#94a3b8"
+    },
+    {
+     "label": "Lake Assal (Djibouti) · lowest in Africa",
+     "value": 154,
+     "color": "#a78bfa"
+    },
+    {
+     "label": "Sea of Galilee shore",
+     "value": 214,
+     "color": "#38bdf8"
+    },
+    {
+     "label": "Sea of Galilee depths · lake bottom",
+     "value": 255,
+     "color": "#22d3ee"
+    },
+    {
+     "label": "DEAD SEA SHORE · Earth's lowest land point",
+     "value": 430,
+     "color": "#0ea5e9"
+    }
+   ],
+   "marker": {
+    "value": 430,
+    "label": "Dead Sea shore"
+   }
+  },
+  "result": {
+   "title": "−430 meters · #1 lowest land on Earth",
+   "html": "The Dead Sea's surface sits at <strong>430.5 metres below sea level</strong>, making its shores the lowest land-based elevation on Earth. This measurement required satellite altimetry and modern geodetic instruments technology entirely unknown in the 7th century. The Quran's word <span lang=\"ar\" dir=\"rtl\">أَدْنَى</span> (\"lowest\") describes this precise geographical reality."
+  }
+ },
+ "verdict": {
+  "title": "The Quran used <span lang=\"ar\" dir=\"rtl\">أَدْنَى</span> the Arabic word for \"lowest\" to describe a battle site that modern science confirms is Earth's lowest land point at −430 meters. This fact was absolutely unknown in the 7th century.",
+  "html": "<strong>The precision is in the word:</strong> <span lang=\"ar\" dir=\"rtl\">أدنى</span> is the superlative form in Arabic, specifically meaning \"lowest.\" The Quran used this exact word to describe a battle location that unknown to anyone at the time sits at Earth's absolute lowest land elevation. Confirming this required satellite altimetry and modern geodetic instruments developed in the 20th century. The word choice is surgically precise.",
+  "stats": [
+   {
+    "value": 430,
+    "prefix": "−",
+    "label": "meters below sea level"
+   }
+  ],
+  "table": {
+   "head": [
+    "Fact",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Arabic word used in Quran 30:3",
+     "<span lang=\"ar\" dir=\"rtl\">أَدْنَى</span>"
+    ],
+    [
+     "Meaning of <span lang=\"ar\" dir=\"rtl\">أدنى</span> (superlative form)",
+     "Lowest"
+    ],
+    [
+     "Dead Sea surface elevation",
+     "−430.5 m"
+    ],
+    [
+     "Rank among all land surfaces on Earth",
+     "Lowest (#1)"
+    ],
+    [
+     "Battle location (Roman defeat)",
+     "Near the Dead Sea"
+    ],
+    [
+     "When elevation was precisely confirmed",
+     "20th century (satellite altimetry)"
+    ]
+   ]
+  },
+  "takeaway": {
+   "title": "One word. The lowest land. Verified by science 14 centuries later.",
+   "html": "The battle near the Dead Sea occurred at Earth's lowest land point 430 metres below sea level. The Quran described it using the precise Arabic superlative <span lang=\"ar\" dir=\"rtl\">أَدْنَى</span> (\"lowest\"). Confirming this fact required instrumentation that did not exist until the 20th century."
+  }
+ },
+ "validator": {
+  "mode": "locate",
+  "title": "Read it yourself in the Quran",
+  "subtitle": "Find 30:2–3 - أَدْنَى means \"lowest.\" The battle site is Earth's lowest land at −430m.",
+  "groups": [
+   {
+    "id": "adna",
+    "label": "Lowest land",
+    "arabic": "أَدْنَى",
+    "color": "#0ea5e9",
+    "occurrences": [
+     [
+      30,
+      2
+     ],
+     [
+      30,
+      3
+     ]
+    ]
+   }
+  ]
+ }
+}

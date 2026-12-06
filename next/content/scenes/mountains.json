@@ -1,0 +1,1 @@
+{ "scene": "earth-interior", "params": { "variant": "roots", "roots": { "height": 8.8, "depth": 250, "unit": "km", "heightLabel": "Everest", "depthLabel": "Root below surface", "color": "#67e8f9" } } }

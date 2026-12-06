@@ -1,0 +1,14 @@
+{
+  "scene": "embryo",
+  "params": {
+    "start": 0,
+    "stages": [
+      { "shape": "drop", "ar": "النُّطْفَة", "name": "Nutfah", "en": "The drop", "caption": "Quran 23:14 begins with the drop: “Then We developed the semen into a leech.” Scrub forward or tap a stage." },
+      { "shape": "leech", "ar": "عَلَقَة", "name": "Alaqa", "en": "Leech · Days 23–24", "caption": "A <b>double accuracy</b>. Shape: the embryo curves into the elongated form of a leech. Behavior: it buries into the uterine wall and draws nutrients from the mother's blood, as a leech clings to a host and feeds." },
+      { "shape": "chewed", "ar": "مُضْغَة", "name": "Mudgha", "en": "Something chewed · Week 6", "caption": "<b>Somites</b>, paired blocks of tissue along the spine, leave a bumpy, indented surface like <b>teeth marks</b> pressed into soft flesh. Mudgha means exactly that: something chewed." },
+      { "shape": "bones", "ar": "عِظَامًا", "name": "Izam", "en": "Bones", "caption": "“Then We developed the lump into bones.”" },
+      { "shape": "flesh", "ar": "لَحْمًا", "name": "Lahm", "en": "Clothed with flesh", "caption": "“Then We clothed the bones with flesh. Then We produced it into another creature.”" }
+    ],
+    "doneCaption": "Each stage in the correct developmental order, written ~1,400 years before microscopy could confirm it."
+  }
+}

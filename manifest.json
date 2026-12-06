@@ -1,7 +1,7 @@
 {
-  "name": "BeQuran \u2014 Quran Scientific Miracles",
+  "name": "BeQuran — Quran Scientific Miracles",
   "short_name": "BeQuran",
-  "description": "53 interactive lessons exploring scientific and mathematical patterns in the Quran.",
+  "description": "52 interactive lessons exploring scientific and mathematical patterns in the Quran.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

@@ -1,0 +1,139 @@
+{
+  "id": "ants",
+  "eyebrow": "Zoology · Insect Societies",
+  "title": "Ants",
+  "subtitle": "The Quran described a wingless worker ant speaking in the female form. Modern zoology confirmed that worker ants outside the nest are females.",
+  "verses": [
+    {
+      "ref": "27:18",
+      "surah": "An-Naml",
+      "ar": "حَتَّىٰ إِذَا أَتَوْا عَلَىٰ وَادِ النَّمْلِ <mark>قَالَتْ نَمْلَةٌ</mark> يَا أَيُّهَا النَّمْلُ ادْخُلُوا مَسَاكِنَكُمْ",
+      "en": "\"Until, when they came upon the valley of the ants, <mark>a female ant said</mark>, 'O ants, enter your homes.'\""
+    }
+  ],
+  "claim": {
+    "label": "The Discovery",
+    "html": "The Quran used the female form <strong lang=\"ar\" dir=\"rtl\">قَالَتْ</strong> for the ant speaking outside the nest. Modern zoology confirmed that worker ants foraging outside the nest are females and do not have wings."
+  },
+  "questions": [
+    {
+      "prompt": "What detail did the Quran correctly identify about the ant outside the nest?",
+      "options": [
+        {
+          "text": "The ant was described as a flying male",
+          "sub": "Male ants usually have wings"
+        },
+        {
+          "text": "Worker ants outside the nest are females",
+          "sub": "The ant was described in the female form while foraging outside",
+          "correct": true
+        },
+        {
+          "text": "The ant was identified as a winged queen",
+          "sub": "Queens do not perform worker foraging"
+        }
+      ],
+      "explain": "Worker ants outside the nest are females. The Quran used the female grammatical form."
+    },
+    {
+      "prompt": "Why is the ant in the verse identified as female?",
+      "options": [
+        {
+          "text": "The verse uses the female form <span lang=\"ar\" dir=\"rtl\">قَالَتْ</span> and describes a worker outside the nest",
+          "sub": "Because worker foraging ants are <strong>female</strong>",
+          "correct": true
+        },
+        {
+          "text": "Male ants are the primary food gatherers",
+          "sub": "Modern zoology disproved this"
+        },
+        {
+          "text": "Winged queens leave the nest daily for food collection",
+          "sub": "Queens do not serve as worker scouts"
+        }
+      ],
+      "explain": "The worker ants outside the nest are females."
+    }
+  ],
+  "lab": {
+    "kind": "count",
+    "prompt": "Let's trigger the colony simulation.",
+    "caption": "Worker ants leave the nest and gather food. Winged males stay away from this role.",
+    "params": {
+      "mode": "total",
+      "items": [
+        {
+          "label": "Worker ants (female foragers)",
+          "value": 100,
+          "color": "#fbbf24"
+        },
+        {
+          "label": "Male ants (outside foraging)",
+          "value": 0,
+          "color": "#94a3b8"
+        }
+      ]
+    },
+    "result": {
+      "title": "Worker ants are female",
+      "html": "The ant in the verse was outside warning the colony to enter the nest. Modern zoology confirms that this role belongs to female worker ants."
+    }
+  },
+  "verdict": {
+    "title": "The Quran identified the ant correctly.",
+    "html": "The verse describes a wingless worker ant outside the nest warning the colony. It then uses the female grammatical form <span lang=\"ar\" dir=\"rtl\">قَالَتْ</span>. Modern zoology confirmed that worker ants performing this role are females.",
+    "stats": [
+      {
+        "value": 1400,
+        "label": "years before discovery"
+      },
+      {
+        "value": 0,
+        "label": "worker males outside nest"
+      }
+    ],
+    "table": {
+      "head": [
+        "Statement in Quran",
+        "Modern zoology confirms"
+      ],
+      "rows": [
+        [
+          "The ant outside warns the colony",
+          "Worker ants perform foraging and colony protection"
+        ],
+        [
+          "The ant is addressed in female form",
+          "Worker ants are female"
+        ],
+        [
+          "The ant enters the nest instead of flying away",
+          "Worker ants do not have wings"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "A wingless worker ant described correctly 1,400 years ago.",
+      "html": "Scientists only recently confirmed that worker ants outside the nest are female and wingless. The Quran described exactly that scenario with a single grammatical detail. This is impossible to dismiss as coincidence."
+    }
+  },
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Find 27:18 sقَالَتْ نَمْلَةٌ \"a female ant said.\" The feminine grammar confirms the worker ant is female.",
+    "groups": [
+      {
+        "id": "ant",
+        "label": "A female ant said",
+        "arabic": "نَمْلَةٌ",
+        "color": "#fbbf24",
+        "occurrences": [
+          [
+            27,
+            18
+          ]
+        ]
+      }
+    ]
+  }
+}

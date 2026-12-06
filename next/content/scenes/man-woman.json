@@ -1,0 +1,86 @@
+{
+ "scene": "balance",
+ "params": {
+  "variant": "balance",
+  "left": {
+   "label": "Man",
+   "ar": "رجل",
+   "color": "#60a5fa",
+   "refs": [
+    [2,282],
+    [4,12],
+    [6,9],
+    [7,63],
+    [7,69],
+    [7,155],
+    [10,2],
+    [11,78],
+    [17,47],
+    [18,37],
+    [23,25],
+    [23,38],
+    [25,8],
+    [28,20],
+    [33,4],
+    [34,7],
+    [34,43],
+    [36,20],
+    [39,29],
+    [39,29],
+    [39,29],
+    [40,28],
+    [40,28],
+    [43,31]
+   ]
+  },
+  "right": {
+   "label": "Woman",
+   "ar": "امرأة",
+   "color": "#f9a8d4",
+   "refs": [
+    [3,35],
+    [3,40],
+    [4,12],
+    [4,128],
+    [7,83],
+    [11,71],
+    [11,81],
+    [12,21],
+    [12,30],
+    [12,51],
+    [15,60],
+    [19,5],
+    [19,8],
+    [27,23],
+    [27,57],
+    [28,9],
+    [29,32],
+    [29,33],
+    [33,50],
+    [51,29],
+    [66,10],
+    [66,10],
+    [66,11],
+    [111,4]
+   ]
+  },
+  "extra": {
+   "button": "Semantic roles: −1 each",
+   "left": {
+    "refs": [
+     [39,29]
+    ]
+   },
+   "right": {
+    "refs": [
+     [66,10]
+    ]
+   },
+   "prompt": "<b>24 singular رجل · 24 singular امرأة.</b> Now count semantic roles: subtract 1 for 39:29 (3 occurrences, 2 roles) and 1 for 66:10. Press <b>Semantic roles</b>.",
+   "after": "<b>Man 23 · Woman 23.</b> 24 − 1 (39:29) and 24 − 1 (66:10): still perfectly level."
+  },
+  "captions": {
+   "start": "Press <b>Count</b>: every singular <b>رجل</b> (man) and <b>امرأة</b> (woman) falls onto the scale in reading order."
+  }
+ }
+}

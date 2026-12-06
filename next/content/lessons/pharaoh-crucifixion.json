@@ -1,0 +1,167 @@
+{
+  "id": "pharaoh-crucifixion",
+  "eyebrow": "Quran 89:10–12 · Surah Al-Fajr",
+  "title": "Pharaoh of the Stakes",
+  "subtitle": "Skeptics insisted the Quran made an error: crucifixion was a Roman invention of the 4th century BC it couldn't exist in Pharaoh's Egypt. But Egyptologists discovered papyrus and hieroglyphs depicting <strong>impalement on stakes</strong> in ancient Egypt millennia before Rome existed.",
+  "verses": [
+    {
+      "ref": "89:10–12",
+      "surah": "Al-Fajr",
+      "ar": "وَفِرْعَوْنَ ذِي الْأَوْتَادِ · الَّذِينَ طَغَوْا فِي الْبِلَادِ",
+      "en": "\"And Pharaoh of the Stakes who transgressed in the lands.\""
+    }
+  ],
+  "claim": {
+    "label": "The Discovered Mistake",
+    "html": "Skeptics insisted the Quran made an error: crucifixion was a Roman invention of the 4th century BC it couldn't exist in Pharaoh's Egypt. But Egyptologists discovered papyrus and hieroglyphs depicting <strong>impalement on stakes</strong> in ancient Egypt millennia before Rome existed. The Quran described this precisely. The skeptics were wrong. The Quran was right."
+  },
+  "questions": [
+    {
+      "prompt": "Quran 20:71 says Pharaoh threatened to crucify on \"trunks of palm trees.\" What does this tell us about Egyptian crucifixion?",
+      "options": [
+        {
+          "text": "It was identical to Roman T-shaped crucifixion hands nailed to a crossbeam"
+        },
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">فَلَأُصَلِّبَنَّكُمْ فِي جُذُوعِ النَّخْلِ</span>",
+          "sub": "20:71 · Surah Ta-Ha. Impalement on an upright trunk not a T-cross. The same verse says hands were cut off first, so no nailing was possible.",
+          "correct": true
+        },
+        {
+          "text": "Egyptians used crucifixion exactly like Assyrians tying to a post without impalement"
+        }
+      ],
+      "explain": "Quran 20:71 says \"on the trunks of palm trees\" an upright post, not a T-cross. And since the same verse says hands were cut off first, nailing was impossible. This is stake-impalement, the Assyrian-Babylonian-Egyptian method."
+    },
+    {
+      "prompt": "What is the difference between the cross everyone imagines and what the Quran and archaeology actually describe?",
+      "options": [
+        {
+          "text": "Roman cross (T-shape) victim hung from outstretched arms nailed to a crossbeam"
+        },
+        {
+          "text": "Egyptian stake the victim was impaled on an upright post. The Quran says \"palm trunks,\" the hieroglyph shows a body bent over a stake. Same method the Assyrians and Babylonians used confirmed by papyrus evidence.",
+          "correct": true
+        },
+        {
+          "text": "No difference crucifixion always meant a cross-shaped structure in all ancient cultures"
+        }
+      ],
+      "explain": "The Quran's word الأوتاد (autad) means stakes not cross. Quran 20:71 says palm-tree trunks. The hieroglyph shows a body bent over an upright stake. All consistent with pre-Roman Egyptian impalement practice."
+    },
+    {
+      "prompt": "What is Papyrus Boulaq 18 and why does it matter to this discovery?",
+      "options": [
+        {
+          "text": "A Roman document proving they taught crucifixion to the Egyptians"
+        },
+        {
+          "text": "An account claiming Moses himself ordered crucifixion on stakes"
+        },
+        {
+          "text": "An Egyptian papyrus from the 13th Dynasty that explicitly mentions \"the comrade was put on the stake\" proving stake-impalement existed in Egypt long before Rome, exactly as the Quran described",
+          "correct": true
+        }
+      ],
+      "explain": "Papyrus Boulaq 18 (13th Dynasty, ~1800 BC) records \"the comrade was put on the stake.\" This is over 1,400 years before Rome invented crucifixion and exactly what the Quran described."
+    }
+  ],
+  "lab": {
+    "kind": "facts",
+    "prompt": "What is the difference between the cross everyone imagines and what the Quran and archaeology actually describe?",
+    "params": {
+      "items": [
+        {
+          "label": "Roman cross",
+          "value": "T-shape",
+          "html": "Victim hung from outstretched arms nailed to a crossbeam."
+        },
+        {
+          "label": "Egyptian stake",
+          "value": "Upright post",
+          "html": "The victim was impaled on an upright post. The Quran says \"palm trunks,\" the hieroglyph shows a body bent over a stake. Same method the Assyrians and Babylonians used confirmed by papyrus evidence."
+        },
+        {
+          "label": "Papyrus Boulaq 18",
+          "value": "13th Dynasty (~1800 BC)",
+          "html": "The red-highlighted line reads: \"…the comrade was put on the stake…\" This predates Rome by over a thousand years."
+        }
+      ]
+    },
+    "result": {
+      "title": "Archaeological Evidence",
+      "html": "The Quran's word <em lang=\"ar\" dir=\"rtl\">الأوتاد</em> (autad = stakes) means stakes not cross."
+    }
+  },
+  "verdict": {
+    "title": "Years ago the Quran described Egyptian crucifixion",
+    "html": "When scholars read \"Pharaoh of the Stakes\" (Quran 89:10) and Joseph predicting crucifixion in Egypt (Quran 12:41), skeptics said the Quran made a historical error Rome invented crucifixion centuries after Joseph.<br><br>But Egyptologists found <strong>Papyrus Boulaq 18</strong> (13th Dynasty, ~1800 BC): \"the comrade was put on the stake.\" They found <strong>hieroglyphic dictionary entries</strong> for stake-impalement as punishment. And Quran 20:71 says \"crucify on the trunks of palm trees\" not a T-cross, but an upright trunk, exactly matching the hieroglyphic determinative of a body impaled and bent over a post.<br><br>The Quran used the word <em lang=\"ar\" dir=\"rtl\">الأوتاد</em> (autad = stakes) for Pharaoh not cross, not wood, specifically <strong>stakes</strong>. This archaeological precision, written by an illiterate man in 7th-century Arabia, could not have been guessed.",
+    "stats": [
+      {
+        "value": 1400,
+        "label": "Years ago the Quran described Egyptian crucifixion"
+      },
+      {
+        "value": 1800,
+        "label": "Years Rome had not yet invented the cross"
+      }
+    ]
+  },
+  "extras": [
+    {
+      "kind": "image",
+      "src": "pics/1.HIEROGLYPH-FOR-IMPALEMENT-ON-A-STAKE.webp",
+      "alt": "Hieroglyph for impalement on a stake",
+      "caption": "<strong>Hieroglyph determinative</strong> the bent figure on an upright stake. Egyptian word \"tp-ht\": \"to put on the stake as punishment.\" The body is bent forward impaled, not hanging by hands."
+    },
+    {
+      "kind": "image",
+      "src": "pics/2.Hieroglyph-writing-for-Pfahl.webp",
+      "alt": "Egyptian dictionary entry for Pfahl (Stake)",
+      "caption": "<strong>Egyptian lexicon entry</strong> for \"Pfahl\" (stake). Entry 3: \"auf den Pfahl legen als Strafe\" to put on the stake as punishment. Multiple hieroglyphic forms of impalement recorded."
+    },
+    {
+      "kind": "image",
+      "src": "pics/3.Mentioning-of-impalement-in-the-Theban-account-papyrus.webp",
+      "alt": "Papyrus Boulaq 18 with highlighted impalement reference",
+      "caption": "<strong>Papyrus Boulaq 18</strong> dated to the 13th Dynasty (Second Intermediate Period). The red-highlighted line reads: \"…the comrade was put on the stake…\" This predates Rome by over a thousand years."
+    },
+    {
+      "kind": "note",
+      "title": "13th (~1800 BC)",
+      "html": "Dynasty Papyrus Boulaq 18"
+    },
+    {
+      "kind": "note",
+      "title": "National Library of Medicine \"The History and Pathology of Crucifixion\"",
+      "html": "\"Probably originating with the Assyrians and Babylonians, crucifixion was first used systematically by the Persians. In its earliest form in Persia the victim was tied to a tree or post, or even impaled on an upright post, with feet clear of the ground. Only later was a cross used. In the 4th century BC Alexander the Great adopted crucifixion and brought it to the Mediterranean shores…\""
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Find 89:10–12 \"Pharaoh of the Stakes (الأوتاد).\" Egyptologists confirmed stake-impalement in ancient Egypt.",
+    "groups": [
+      {
+        "id": "stakes",
+        "label": "Pharaoh of the Stakes",
+        "arabic": "الْأَوْتَادِ",
+        "color": "#fb923c",
+        "occurrences": [
+          [
+            89,
+            10
+          ],
+          [
+            89,
+            11
+          ],
+          [
+            89,
+            12
+          ]
+        ]
+      }
+    ]
+  }
+}

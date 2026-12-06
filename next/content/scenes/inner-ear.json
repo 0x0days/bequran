@@ -1,0 +1,10 @@
+{ "scene": "brain", "params": {
+  "variant": "ear",
+  "caption": "The inner ear: a <b>cochlea</b> for hearing and <b>3 semicircular canals</b> for balance, wired to the brain by cranial nerve VIII.",
+  "ear": {
+    "labels": { "cochlea": "Cochlea · hearing", "canals": "3 semicircular canals · balance", "nerve": "Cranial nerve VIII", "drum": "Eardrum" },
+    "sound": { "button": "Play a sound", "html": "Sound waves shake the eardrum; the <b>cochlea</b>, the inner ear's organ of hearing, turns them into signals on <b>nerve VIII</b>." },
+    "turn": { "button": "Turn the head", "html": "<b>Dynamic balance:</b> anterior, posterior and lateral canals, one for each of the <b>3 axes</b> of space, sense rotation and acceleration." },
+    "strike": { "button": "Strike the ear", "reset": "Revive", "html": "<i>“We struck upon their ears”</i> (18:11). A blow to the inner ear disrupts all three canals: deep unconsciousness that <b>no sound can break</b>." }
+  }
+} }

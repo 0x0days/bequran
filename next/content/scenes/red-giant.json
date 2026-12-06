@@ -1,0 +1,6 @@
+{ "scene": "orbits", "params": {
+  "variant": "giant",
+  "caption": "The Sun today: 1.4 million km across, 5,778 K. Move time forward <b>~5 billion years</b> and watch it swell.",
+  "done": "Radius ~280 million km; Earth's orbit is only 150 million km out. Earth and the Moon are inside the Sun: <b>the sun and the moon joined together</b> (75:9).",
+  "giant": { "startGyr": 5, "engulfGyr": 7.5, "factor": 200, "todayMkm": 1.4, "giantMkm": 280, "earthMkm": 150 }
+} }

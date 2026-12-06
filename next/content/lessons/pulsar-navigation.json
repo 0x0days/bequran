@@ -1,0 +1,187 @@
+{
+  "id": "pulsar-navigation",
+  "eyebrow": "Quranic Numerics · Navigation & Astronomy",
+  "title": "The Quran says humans navigate by stars. Scientists recently discovered exactly which type of star makes that possible.",
+  "subtitle": "Pulsars are rapidly spinning neutron stars the collapsed cores of dead massive stars. They rotate hundreds of times per second and beam X-ray pulses with the precision of an atomic clock. These signals travel across the galaxy and can pinpoint a spacecraft's location without any satellite infrastructure. The Quran said \"by the star they guide themselves.\" The word <span lang=\"ar\" dir=\"rtl\">نَّجْمِ</span> (najm) means a star. Pulsars are stars.",
+  "verses": [
+    {
+      "ref": "16:16",
+      "surah": "An-Nahl",
+      "ar": "وَعَلَامَاتٍ ۚ <mark>وَبِالنَّجْمِ هُمْ يَهْتَدُونَ</mark>",
+      "en": "\"And landmarks. And <mark>by the star they guide themselves.</mark>\""
+    }
+  ],
+  "claim": {
+    "label": "Ordinary stars vs pulsars",
+    "html": "<strong>Ordinary stars:</strong> Drift slowly across the sky over thousands of years. Emit no regular signal. Useful for rough direction, but not precise enough to calculate an exact location.<br><strong>Pulsars:</strong> A type of star that spins up to 700 times per second, emitting X-ray pulses as regular as an atomic clock. NASA confirmed in 2018 that these pulses can navigate spacecraft to ±5 km."
+  },
+  "questions": [
+    {
+      "prompt": "Ordinary stars drift slowly across the sky over thousands of years. What specific property makes pulsars different and capable of precise navigation?",
+      "options": [
+        {
+          "text": "Pulsars are much closer to Earth",
+          "sub": "Their proximity keeps their position appearing fixed in the sky"
+        },
+        {
+          "text": "Pulsars spin hundreds of times per second and emit ultra-precise timing signals",
+          "sub": "Like a natural atomic clock the signal timing reveals exact position anywhere in space",
+          "correct": true
+        },
+        {
+          "text": "Pulsars always align with Earth's North Pole",
+          "sub": "This gives them a fixed direction that never changes"
+        }
+      ],
+      "explain": "Correct the timing precision is the key. A pulsar's rotation rate is so stable it rivals atomic clocks, making its signals usable as a cosmic positioning system."
+    },
+    {
+      "prompt": "How does XNAV (pulsar-based navigation) determine a spacecraft's exact position?",
+      "options": [
+        {
+          "text": "It measures the brightness of pulsars",
+          "sub": "Brighter = closer, so distance can be estimated"
+        },
+        {
+          "text": "It compares the timing of pulsar signals against a known database",
+          "sub": "Like GPS uses satellites, XNAV uses pulsar pulse timing to calculate exact 3D position",
+          "correct": true
+        },
+        {
+          "text": "It uses the direction pulsars are pointing",
+          "sub": "Pulsars rotate, so they point in different directions and map out a grid"
+        }
+      ],
+      "explain": "XNAV works exactly like GPS: compare received signals (pulsar pulses instead of satellite signals) against a database to calculate position mathematically."
+    }
+  ],
+  "lab": {
+    "kind": "timeline",
+    "prompt": "Compare regular stars with pulsars then see why only one can guide navigation.",
+    "caption": "First experimental demonstration of pulsar navigation",
+    "params": {
+      "unit": "CE",
+      "events": [
+        {
+          "year": 610,
+          "label": "Quran 16:16 written (~610 CE)",
+          "side": "quran"
+        },
+        {
+          "year": 1967,
+          "label": "Pulsars discovered",
+          "side": "science"
+        },
+        {
+          "year": 1968,
+          "label": "Pulsars identified as neutron stars",
+          "side": "science"
+        },
+        {
+          "year": 1981,
+          "label": "XNAV concept proposed",
+          "side": "science"
+        },
+        {
+          "year": 2018,
+          "label": "XNAV experimentally confirmed (NASA NICER)",
+          "side": "science"
+        }
+      ]
+    },
+    "result": {
+      "title": "Pulsars: the cosmic GPS",
+      "html": "NASA's NICER instrument on the International Space Station confirmed XNAV <strong>pulsar-based navigation works</strong>, accurate to ±5 km, with no satellite infrastructure required. NASA's 2018 XNAV demonstration proved that pulsar timing signals can navigate spacecraft to within ±5 km no satellites needed."
+    }
+  },
+  "verdict": {
+    "title": "The Quran said stars guide navigation. Science said that was impossible. Then science discovered pulsars.",
+    "html": "<strong>Why pulsars solve the \"moving stars\" objection:</strong> The skeptic was thinking of ordinary stars, whose slow drift makes precise navigation impossible. But pulsars are a specific class of star neutron stars whose rotation is so stable they function as natural atomic clocks. The Quran used the word <span lang=\"ar\" dir=\"rtl\">نَّجْمِ</span> (najm, \"star\") and pulsars are, by definition, stars.",
+    "stats": [
+      {
+        "value": 1408,
+        "label": "years before XNAV"
+      },
+      {
+        "value": 2018,
+        "label": "year confirmed by NASA"
+      }
+    ],
+    "table": {
+      "head": [
+        "Fact",
+        "Detail"
+      ],
+      "rows": [
+        [
+          "Quran 16:16 written",
+          "~610 CE"
+        ],
+        [
+          "Pulsars discovered",
+          "1967"
+        ],
+        [
+          "Pulsars identified as neutron stars",
+          "1968"
+        ],
+        [
+          "XNAV concept proposed",
+          "1981"
+        ],
+        [
+          "XNAV experimentally confirmed (NASA NICER)",
+          "2018"
+        ],
+        [
+          "Gap between Quran and confirmation",
+          "~1,408 years"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "\"By the star they guide themselves.\" Written in the 7th century. Dismissed as a mistake by skeptics. Confirmed as scientifically precise by NASA in 2018.",
+      "html": "No 7th-century human knew that stars could be classified into types let alone that one type would spin 700 times per second and emit signals precise enough to navigate by. The claim was either an extraordinary guess, or something else entirely."
+    }
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "Ordinary stars the problem",
+      "html": "~0.01° apparent drift / year; variable brightness &amp; position. Stars appear to drift slowly due to Earth's <strong>precession</strong> the wobble of Earth's axis over 26,000 years. They also vary in brightness, move relative to each other, and emit no regular timing signal. You can estimate a rough compass direction from them, but you <strong>cannot calculate an exact location</strong> the way GPS does."
+    },
+    {
+      "kind": "note",
+      "title": "Pulsars the cosmic GPS",
+      "html": "700×/s rotations per second; ±5 km navigation accuracy. A pulsar is a <strong>neutron star</strong> the dense remnant of a collapsed giant star spinning hundreds of times per second. Its rotating magnetic field sweeps two beams of X-ray radiation through space like a lighthouse. The pulse timing is so precise it rivals atomic clocks. A spacecraft compares received pulses against a database to calculate <strong>exact position anywhere in deep space</strong>."
+    },
+    {
+      "kind": "note",
+      "title": "Why pulsars matter for the future",
+      "html": "GPS satellites can be jammed, hacked, or destroyed in conflict. Pulsars cannot. They are free, permanent, and unreachable. XNAV works anywhere in deep space including regions no satellite signal reaches. Scientists call it the GPS of the universe."
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read it yourself in the Quran",
+    "subtitle": "Find 16:16 \"by the star they guide themselves.\" XNAV pulsar navigation first demonstrated 2017 1,407 years later.",
+    "groups": [
+      {
+        "id": "star-nav",
+        "label": "Navigate by the star",
+        "arabic": "بِالنَّجْمِ",
+        "color": "#38bdf8",
+        "occurrences": [
+          [
+            16,
+            16
+          ],
+          [
+            6,
+            97
+          ]
+        ]
+      }
+    ]
+  }
+}

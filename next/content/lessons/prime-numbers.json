@@ -1,0 +1,198 @@
+{
+  "id": "prime-numbers",
+  "eyebrow": "Quranic Numerics · Mathematics",
+  "title": "The Quran's opening chapter has three measurable properties. Every single one is a prime number.",
+  "subtitle": "A prime number is divisible only by 1 and itself it cannot be broken into smaller equal parts. Al-Fatiha's verse count, word count, and letter count are each independently prime. The word \"Allah\" appears exactly 2,699 times in the entire Quran also prime. And the total letter count of the Quran: 326,159 prime too.",
+  "verses": [
+    {
+      "ref": "1:1-2",
+      "surah": "Al-Fatiha",
+      "ar": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ · الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+      "en": "\"In the name of Allah, the Most Gracious, the Most Merciful. Praise be to Allah, Lord of the Worlds.\" The chapter Muslims recite in every prayer, 17 times daily."
+    }
+  ],
+  "claim": {
+    "label": "7, 29, and 139 are all prime numbers",
+    "html": "<strong>7</strong> Verses · <strong>29</strong> Words · <strong>139</strong> Letters"
+  },
+  "questions": [
+    {
+      "prompt": "Al-Fatiha has 7 verses, 29 words, and 139 letters. What do all three numbers have in common?",
+      "options": [
+        {
+          "text": "They are all odd numbers",
+          "sub": "Not divisible by 2"
+        },
+        {
+          "text": "They are all prime numbers",
+          "sub": "Each is divisible only by 1 and itself cannot be split evenly",
+          "correct": true
+        },
+        {
+          "text": "They are all multiples of 7",
+          "sub": "Related to the verse count"
+        }
+      ],
+      "explain": "All three are prime: 7 (verses), 29 (words), 139 (letters). Note that \"all odd\" is also true, but it's far less specific most odd numbers are not prime."
+    },
+    {
+      "prompt": "The Quran has 326,159 letters a prime number. Why is this especially hard to explain by chance?",
+      "options": [
+        {
+          "text": "Large numbers are often prime",
+          "sub": "So it's not surprising for any large text"
+        },
+        {
+          "text": "The author planned it mathematically",
+          "sub": "Someone calculated the letters while writing"
+        },
+        {
+          "text": "Five independent counts are all prime",
+          "sub": "Verses, words, letters of Al-Fatiha + \"Allah\" count + full Quran letters each a separate prime",
+          "correct": true
+        }
+      ],
+      "explain": "Five separate measurements all landing on primes is not a feature of random texts. Large primes are actually uncommon only ~7% of 6-digit numbers are prime."
+    }
+  ],
+  "lab": {
+    "kind": "facts",
+    "prompt": "Tap each property of Al-Fatiha to verify it's prime then discover the full Quran's count.",
+    "params": {
+      "items": [
+        {
+          "label": "Verses in Al-Fatiha",
+          "value": "7",
+          "html": "✓ Prime. 7 ÷ 1 = 7 · 7 ÷ 7 = 1 · No other divisors"
+        },
+        {
+          "label": "Words in Al-Fatiha",
+          "value": "29",
+          "html": "✓ Prime. Not divisible by 2, 3, 4, or 5 only by 1 and 29"
+        },
+        {
+          "label": "Letters in Al-Fatiha",
+          "value": "139",
+          "html": "✓ Prime. Not divisible by anything from 2 to 11 only by 1 and 139"
+        },
+        {
+          "label": "Now check the entire Quran: total letters",
+          "value": "326,159",
+          "html": "Total letters in the Quran — <strong>also a prime number</strong>. Add or remove even one letter anywhere and this stops being prime."
+        }
+      ]
+    },
+    "result": {
+      "title": "All prime",
+      "html": "All three Al-Fatiha counts are prime and so is the total letter count of the entire Quran: 326,159."
+    }
+  },
+  "verdict": {
+    "title": "Five independently measurable properties of the Quran every one is a prime number.",
+    "html": "Both are prime numbers",
+    "stats": [
+      {
+        "value": 2699,
+        "label": "times \"Allah\" appears"
+      },
+      {
+        "value": 326159,
+        "label": "total Quran letters"
+      }
+    ],
+    "table": {
+      "head": [
+        "Property",
+        "Count",
+        "Prime?"
+      ],
+      "rows": [
+        [
+          "Verses in Al-Fatiha",
+          "7",
+          "✓ Prime"
+        ],
+        [
+          "Words in Al-Fatiha",
+          "29",
+          "✓ Prime"
+        ],
+        [
+          "Letters in Al-Fatiha",
+          "139",
+          "✓ Prime"
+        ],
+        [
+          "Occurrences of \"Allah\" in the Quran",
+          "2,699",
+          "✓ Prime"
+        ],
+        [
+          "Total letters in the entire Quran",
+          "326,159",
+          "✓ Prime"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "Every structural number of Al-Fatiha is prime. The name of God is prime. The book itself is prime. A 7th-century text encoded properties that require 21st-century number theory to fully appreciate.",
+      "html": "Primes were not formally studied until the ancient Greeks, and a complete theory of prime distribution wasn't developed until the 19th century. The Quran's prime structure was identified using modern computational tools applied to a text fixed 1,400 years ago."
+    }
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "What \"indivisible\" means here",
+      "html": "A prime cannot be split into equal groups it only divides by 1 and itself. The word \"Allah\" cannot be broken up. The Quran describes itself in 39:23 using the word <em>Mathany</em> (paired / repeated), and Quran 15:87 calls Al-Fatiha's 7 verses by the same word. In mathematics, the group those numbers both belong to is the primes."
+    },
+    {
+      "kind": "note",
+      "title": "The preservation argument",
+      "html": "Because 326,159 is prime, the total letter count is exquisitely sensitive. Add or remove a single letter anywhere in the Quran and the count shifts breaking the prime property. This is a built-in integrity check that was not discovered until modern times, yet the count has held since the 7th century."
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Read Al-Fatiha yourself",
+    "subtitle": "Find Surah 1 7 verses (prime), 29 words (prime), 139 letters (prime). Every structural number is prime.",
+    "groups": [
+      {
+        "id": "fatiha",
+        "label": "Al-Fatiha all prime numbers",
+        "arabic": "الْحَمْدُ لِلَّهِ",
+        "whole": true,
+        "color": "#34d399",
+        "occurrences": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ]
+        ]
+      }
+    ]
+  }
+}

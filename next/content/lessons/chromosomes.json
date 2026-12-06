@@ -1,0 +1,163 @@
+{
+  "id": "chromosomes",
+  "eyebrow": "Pattern 2a · The Bee Surah",
+  "title": "The Quran's 16th chapter is named \"The Bee.\" The number 16 encodes exact bee chromosome biology.",
+  "subtitle": "Every surah has a number. The 16th surah is An-Nahl. That number 16 turns out to be the precise chromosome count of the male bee, and a root for every other biological number in the hive. No 7th-century human knew this.",
+  "claim": {
+    "label": "An-Nahl · The Bee",
+    "html": "<strong>16</strong> <span lang=\"ar\" dir=\"rtl\">النَّحْل</span> An-Nahl · The Bee"
+  },
+  "questions": [
+    {
+      "prompt": "The 16th chapter of the Quran has a unique name. Which of these is it?",
+      "options": [
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">البقرة</span>",
+          "sub": "Al-Baqara · The Cow"
+        },
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">النَّحْل</span>",
+          "sub": "An-Nahl · The Bee",
+          "correct": true
+        },
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">النَّمْل</span>",
+          "sub": "An-Naml · The Ant"
+        },
+        {
+          "text": "<span lang=\"ar\" dir=\"rtl\">الفيل</span>",
+          "sub": "Al-Fil · The Elephant"
+        }
+      ],
+      "explain": "Surah 16 is An-Nahl The Bee. It is the only Quranic chapter named after an insect."
+    },
+    {
+      "prompt": "How many chromosomes does a male honeybee (drone) have?",
+      "options": [
+        {
+          "text": "8"
+        },
+        {
+          "text": "16",
+          "correct": true
+        },
+        {
+          "text": "32"
+        },
+        {
+          "text": "46"
+        }
+      ],
+      "explain": "Drone bees are haploid with exactly 16 chromosomes the same number as the surah that bears their name."
+    }
+  ],
+  "lab": {
+    "kind": "count",
+    "prompt": "Watch how 16 multiplies through bee biology and through the surah itself.",
+    "caption": "Male bees develop from unfertilised eggs, making them haploid they carry only one set of chromosomes. This was confirmed by cytogeneticists in the 1950s.",
+    "params": {
+      "mode": "ratio",
+      "items": [
+        {
+          "label": "16 × 1 · Drone (male) chromosomes · Haploid · n",
+          "value": 16,
+          "color": "#c8dcf5"
+        },
+        {
+          "label": "16 × 2 · Worker & Queen chromosomes · Diploid · 2n",
+          "value": 32,
+          "color": "#f5b428"
+        },
+        {
+          "label": "16 × 8 · Verses in Surah An-Nahl",
+          "value": 128,
+          "color": "#fbbf24"
+        }
+      ]
+    },
+    "result": {
+      "title": "Every number is an exact multiple of 16",
+      "html": "16 drone chromosomes. 32 female chromosomes. 128 surah verses. Every number is an exact multiple of 16."
+    }
+  },
+  "verdict": {
+    "title": "The surah number is not a coincidence. It is the biological unit for the entire hive.",
+    "stats": [
+      {
+        "value": 16,
+        "label": "16 × 1 · Drone chromosomes"
+      },
+      {
+        "value": 32,
+        "label": "16 × 2 · Worker & Queen chromosomes"
+      },
+      {
+        "value": 128,
+        "label": "16 × 8 · Verses in Surah An-Nahl"
+      }
+    ],
+    "table": {
+      "head": [
+        "Product",
+        "Value",
+        "Meaning"
+      ],
+      "rows": [
+        [
+          "16 × 1",
+          "16",
+          "Drone chromosomes · Haploid · male bee · confirmed 1950s"
+        ],
+        [
+          "16 × 2",
+          "32",
+          "Worker & Queen chromosomes · Diploid · female bee · confirmed 1950s"
+        ],
+        [
+          "16 × 8",
+          "128",
+          "Verses in Surah An-Nahl · The Bee · Quran chapter 16"
+        ]
+      ]
+    },
+    "takeaway": {
+      "title": "16 = drone chromosomes. 32 = female bee chromosomes. 128 = verses in the surah. Every number is 16 × an integer and 16 is the surah's own number.",
+      "html": "Bee chromosome counts were established by cytogenetics in the 1950s. The surah was fixed in the 7th century. The surah number, verse count, and chromosome biology all resolve to the same unit. No rounding was used."
+    }
+  },
+  "extras": [
+    {
+      "kind": "note",
+      "title": "Count a bee's chromosomes - tap a bee",
+      "html": "Drone · male: 16 chromosomes. Queen · female: 32 chromosomes."
+    },
+    {
+      "kind": "note",
+      "title": "But there is a second miracle in this same surah",
+      "html": "The Quran addresses bees with three commands, all in the feminine. In 7th-century Arabia, hive workers were assumed to be male."
+    }
+  ],
+  "validator": {
+    "mode": "locate",
+    "title": "Find it yourself in the Quran",
+    "subtitle": "The word النحل (the bee) appears once in Surah 16, verse 68. Surah 16 = drone bee chromosomes.",
+    "groups": [
+      {
+        "id": "bee",
+        "label": "The Bee",
+        "arabic": "النحل",
+        "color": "#fbbf24",
+        "occurrences": [
+          [
+            16,
+            68
+          ],
+          [
+            16,
+            69
+          ]
+        ]
+      }
+    ]
+  }
+}

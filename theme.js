@@ -3,56 +3,101 @@
    The no-flash init runs inline in <head> on each page.
    Load this file: <script src="theme.js"></script> before </body>
 */
+/* Safe storage + media-query helpers shared by every block below.
+   localStorage throws in Safari private mode / when storage is blocked;
+   MediaQueryList.addEventListener is missing in Safari < 14. */
+var qnStore = window.qnStore || (window.qnStore = {
+  get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+  set: function (k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+});
+function qnMQ(q) {
+  try { return window.matchMedia ? window.matchMedia(q) : null; } catch (e) { return null; }
+}
+function qnMatches(q) { var m = qnMQ(q); return !!(m && m.matches); }
+function qnOnMQ(q, fn) {
+  var m = qnMQ(q); if (!m) return;
+  if (m.addEventListener) m.addEventListener('change', fn);
+  else if (m.addListener) m.addListener(fn);
+}
+function qnReduceMotion() { return qnMatches('(prefers-reduced-motion: reduce)'); }
+function qnOnReady(fn) {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+  else fn();
+}
+
 (function () {
   'use strict';
 
   var KEY = 'qn_theme';
+  var LABELS = { dark: 'Dark theme', light: 'Light theme', system: 'Use system theme' };
 
-  function getStored()       { return localStorage.getItem(KEY) || 'system'; }
-  function isSystemDark()    { return window.matchMedia('(prefers-color-scheme: dark)').matches; }
+  function getStored() {
+    var v = qnStore.get(KEY);
+    return (v === 'dark' || v === 'light' || v === 'system') ? v : 'system';
+  }
+  function isSystemDark()    { return qnMatches('(prefers-color-scheme: dark)'); }
   function resolve(pref)     { return pref === 'system' ? (isSystemDark() ? 'dark' : 'light') : pref; }
 
   function applyResolved(res, animate) {
     var html = document.documentElement;
-    if (!animate) {
+    if (html.getAttribute('data-theme') === res) return;
+    if (!animate || qnReduceMotion()) {
       html.setAttribute('data-theme', res);
       return;
     }
     /* View Transitions API - radial reveal from stored click coords */
     if (document.startViewTransition) {
-      document.startViewTransition(function () {
-        html.setAttribute('data-theme', res);
-      });
-    } else {
-      /* Fallback: class-based cross-fade */
-      html.classList.add('theme-fx');
-      html.setAttribute('data-theme', res);
-      setTimeout(function () { html.classList.remove('theme-fx'); }, 420);
+      try {
+        document.startViewTransition(function () {
+          html.setAttribute('data-theme', res);
+        });
+        return;
+      } catch (e) { /* fall through */ }
     }
+    /* Fallback: class-based cross-fade */
+    html.classList.add('theme-fx');
+    html.setAttribute('data-theme', res);
+    setTimeout(function () { html.classList.remove('theme-fx'); }, 420);
   }
 
   function syncButtons(pref) {
-    document.querySelectorAll('.tt-btn[data-theme-val]').forEach(function (btn) {
-      btn.classList.toggle('active', btn.dataset.themeVal === pref);
-    });
+    var btns = document.querySelectorAll('.tt-btn[data-theme-val]');
+    for (var i = 0; i < btns.length; i++) {
+      var btn = btns[i], val = btn.getAttribute('data-theme-val'), on = val === pref;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (btn.tagName === 'BUTTON' && !btn.hasAttribute('type')) btn.setAttribute('type', 'button');
+      if (!btn.hasAttribute('aria-label')) {
+        btn.setAttribute('aria-label', LABELS[val] || (btn.getAttribute('title') || val) + ' theme');
+      }
+    }
   }
 
   function setTheme(pref) {
-    localStorage.setItem(KEY, pref);
+    if (pref !== 'dark' && pref !== 'light' && pref !== 'system') return;
+    qnStore.set(KEY, pref);
     applyResolved(resolve(pref), true);
     syncButtons(pref);
   }
 
   /* React to OS-level dark/light changes when user chose "System" */
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+  qnOnMQ('(prefers-color-scheme: dark)', function () {
     if (getStored() === 'system') applyResolved(resolve('system'), true);
   });
 
-  document.addEventListener('DOMContentLoaded', function () {
+  /* Keep tabs in sync when the theme is changed in another tab */
+  window.addEventListener('storage', function (e) {
+    if (e.key !== KEY) return;
+    var pref = getStored();
+    applyResolved(resolve(pref), false);
+    syncButtons(pref);
+  });
+
+  qnOnReady(function () {
     syncButtons(getStored());
 
     document.addEventListener('click', function (e) {
-      var btn = e.target.closest('.tt-btn[data-theme-val]');
+      var btn = e.target && e.target.closest ? e.target.closest('.tt-btn[data-theme-val]') : null;
       if (!btn) return;
 
       /* Store click coords for the radial View Transition origin */
@@ -60,7 +105,7 @@
       document.documentElement.style.setProperty('--vt-x', (r.left + r.width  / 2) + 'px');
       document.documentElement.style.setProperty('--vt-y', (r.top  + r.height / 2) + 'px');
 
-      setTheme(btn.dataset.themeVal);
+      setTheme(btn.getAttribute('data-theme-val'));
     });
   });
 }());
@@ -71,27 +116,40 @@
    which ships its own inline motion, to avoid double-initialisation.
 ═══════════════════════════════════════════════════════════════ */
 (function () {
-  if (document.body && document.body.classList.contains('page-index')) return;
+  if (!document.body || document.body.classList.contains('page-index')) return;
 
-  var fine   = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var fine   = qnMatches('(hover:hover) and (pointer:fine)');
+  var reduce = qnReduceMotion();
 
-  /* scroll progress (inert on non-scrolling pages) */
+  /* scroll progress (inert on non-scrolling pages).
+     rAF-throttled: one layout read per frame at most. */
   var sp = document.createElement('div');
   sp.className = 'qn-scrollprog';
+  sp.setAttribute('aria-hidden', 'true');
   document.body.appendChild(sp);
-  window.addEventListener('scroll', function () {
+  var spQueued = false;
+  function spUpdate() {
+    spQueued = false;
     var h = document.documentElement.scrollHeight - window.innerHeight;
-    sp.style.width = h > 40 ? (window.scrollY / h * 100) + '%' : '0';
+    sp.style.width = h > 40 ? Math.min(100, (window.pageYOffset || 0) / h * 100) + '%' : '0';
+  }
+  window.addEventListener('scroll', function () {
+    if (!spQueued) { spQueued = true; requestAnimationFrame(spUpdate); }
   }, { passive: true });
 
-  /* spotlight: feed --mx/--my to hovered interactive surfaces */
+  /* spotlight: feed --mx/--my to hovered interactive surfaces (rAF-throttled) */
+  var spotEv = null;
   document.addEventListener('pointermove', function (e) {
-    var t = e.target.closest('.answer-card,.predict-choice,.cs-btn,.fb-panel');
-    if (!t) return;
-    var r = t.getBoundingClientRect();
-    t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    t.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    if (!spotEv) requestAnimationFrame(function () {
+      var ev = spotEv; spotEv = null;
+      var t = ev.target && ev.target.closest ? ev.target.closest('.answer-card,.predict-choice,.cs-btn,.fb-panel') : null;
+      if (!t) return;
+      var r = t.getBoundingClientRect();
+      t.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+      t.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+    });
+    spotEv = e;
   }, { passive: true });
 
   if (!fine || reduce) return;
@@ -104,7 +162,7 @@
       var y = e.clientY - (r.top + r.height / 2);
       el.style.transition = 'transform .1s linear';
       el.style.transform = 'translate(' + (x * str).toFixed(1) + 'px,' + (y * str).toFixed(1) + 'px)';
-    });
+    }, { passive: true });
     el.addEventListener('pointerleave', function () {
       el.style.transition = 'transform .4s cubic-bezier(.16,1,.3,1)';
       el.style.transform = '';
@@ -118,17 +176,22 @@
   var ring = document.createElement('div'); ring.className = 'qn-cur-ring';
   document.body.appendChild(dot); document.body.appendChild(ring);
   document.body.classList.add('qn-has-cursor');
-  var rx = 0, ry = 0, tx = 0, ty = 0;
+  dot.setAttribute('aria-hidden', 'true'); ring.setAttribute('aria-hidden', 'true');
+  var rx = 0, ry = 0, tx = 0, ty = 0, curRaf = null;
+  /* The ring easing loop only runs while it is catching up to the pointer;
+     it stops once settled (no idle 60fps loop burning battery). */
+  function curLoop() {
+    rx += (tx - rx) * 0.18; ry += (ty - ry) * 0.18;
+    if (Math.abs(tx - rx) < 0.1 && Math.abs(ty - ry) < 0.1) { rx = tx; ry = ty; curRaf = null; }
+    else curRaf = requestAnimationFrame(curLoop);
+    ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
+  }
   document.addEventListener('pointermove', function (e) {
     tx = e.clientX; ty = e.clientY;
     dot.style.transform = 'translate(' + tx + 'px,' + ty + 'px) translate(-50%,-50%)';
-    ring.classList.toggle('hot', !!e.target.closest('a,button,.answer-card,.predict-choice,.cs-btn,[data-magnetic]'));
+    ring.classList.toggle('hot', !!(e.target && e.target.closest && e.target.closest('a,button,.answer-card,.predict-choice,.cs-btn,[data-magnetic]')));
+    if (curRaf == null) curRaf = requestAnimationFrame(curLoop);
   }, { passive: true });
-  (function loop() {
-    rx += (tx - rx) * 0.18; ry += (ty - ry) * 0.18;
-    ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
-    requestAnimationFrame(loop);
-  })();
 }());
 
 /* ═══════════════════════════════════════════════════════════════
@@ -170,24 +233,35 @@
    REWARD ENGINE - cinematic verdict peak + variable reward + SFX/haptics.
    Lesson pages only (gated on #fbPanel). DOM-hooked, so it works on
    every page regardless of that page's own JS. Zero per-page edits.
-   Tune here → all 53 pages update.
+   Tune here → every lesson page updates.
 ═══════════════════════════════════════════════════════════════ */
 (function () {
   var fbPanel = document.getElementById('fbPanel');
   if (!fbPanel) return;                         /* lesson pages only */
   if (window.__qnReward) return; window.__qnReward = 1;
 
-  var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var reduce = qnReduceMotion();
   var accent = (getComputedStyle(document.body).getPropertyValue('--accent') || '').trim() || '#f59e0b';
   var lastPt = { x: window.innerWidth / 2, y: window.innerHeight * 0.45 };
   document.addEventListener('pointerdown', function (e) { lastPt = { x: e.clientX, y: e.clientY }; }, { passive: true });
 
   /* ── SOUND (Web Audio, no assets) ── */
-  var AC = null, muted = localStorage.getItem('qn_mute') === '1';
-  function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } 
-    if (AC && AC.state === 'suspended') { AC.resume(); } return AC; }
+  var AC = null, muted = qnStore.get('qn_mute') === '1';
+  function ac() {
+    if (!AC) {
+      var Ctor = window.AudioContext || window.webkitAudioContext;
+      if (!Ctor) return null;
+      try { AC = new Ctor(); } catch (e) { return null; }
+    }
+    if (AC.state === 'suspended') {
+      try { var pr = AC.resume(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+    }
+    return AC;
+  }
   function tone(freq, delay, dur, type, gain) {
-    var a = ac(); if (!a || muted) return;
+    if (muted || document.hidden) return;
+    var a = ac(); if (!a) return;
+    try {
     var o = a.createOscillator(), g = a.createGain();
     o.type = type || 'sine'; o.frequency.value = freq; o.connect(g); g.connect(a.destination);
     var n = a.currentTime + delay;
@@ -195,6 +269,7 @@
     g.gain.exponentialRampToValueAtTime(gain || 0.16, n + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, n + dur);
     o.start(n); o.stop(n + dur + 0.02);
+    } catch (e) {}
   }
   function sCorrect() { tone(523.25,0,.16,'sine',.15); tone(659.25,.05,.18,'sine',.13); tone(783.99,.10,.30,'sine',.12); }
   function sWrong()   { tone(207.65,0,.18,'sine',.13); tone(155.56,.06,.24,'triangle',.11); }
@@ -212,13 +287,14 @@
     if (fx) return;
     fx = document.createElement('canvas'); fx.className = 'qn-fx';
     fx.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9500;';
+    fx.setAttribute('aria-hidden', 'true');
     document.body.appendChild(fx); fctx = fx.getContext('2d'); sizeFx();
-    window.addEventListener('resize', sizeFx);
+    window.addEventListener('resize', sizeFx, { passive: true });
   }
   function sizeFx(){ if (!fx) return; dpr = Math.min(window.devicePixelRatio||1,2);
     FW = window.innerWidth; FH = window.innerHeight; fx.width = FW*dpr; fx.height = FH*dpr; fctx.setTransform(dpr,0,0,dpr,0,0); }
   function burst(x,y,n){
-    if (reduce) return; ensureFx();
+    if (reduce) return; ensureFx(); if (!fctx) return;
     var cols = [accent, '#fcd34d', '#f59e0b', '#ffffff'];
     for (var i=0;i<n;i++){ var a=Math.random()*6.283, sp=2+Math.random()*7;
       parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2,life:1,
@@ -250,13 +326,14 @@
   /* ── VARIABLE REWARD (idempotent per lesson) ── */
   function rollReward(){
     var key='qn_b_'+location.pathname.replace(/[^a-z0-9]/gi,'').slice(-32);
-    var already=localStorage.getItem(key);
+    var already=qnStore.get(key);
     var r=Math.random(), tier=r<0.68?1:r<0.92?2:3, bonus=0, label='Lesson complete';
     if (tier===2){ label='✦ Critical insight'; bonus=15; }
     if (tier===3){ label='⚡ Rare discovery';  bonus=30; }
     if (bonus && !already){
-      try { localStorage.setItem('qn_xp', String((parseInt(localStorage.getItem('qn_xp')||'0',10))+bonus));
-        localStorage.setItem(key,'1'); } catch(e){}
+      var xp = parseInt(qnStore.get('qn_xp') || '0', 10); if (!isFinite(xp) || xp < 0) xp = 0;
+      qnStore.set('qn_xp', String(xp + bonus));
+      qnStore.set(key, '1');
     } else if (already){ bonus=0; }
     return { tier:tier, bonus:bonus, label:label };
   }
@@ -278,6 +355,7 @@
       var last  = localStorage.getItem('qn_last');
       if (last === today) return;
       var s = parseInt(localStorage.getItem('qn_streak') || '0', 10);
+      if (!isFinite(s) || s < 0) s = 0;
       var y = new Date(); y.setDate(y.getDate() - 1);
       s = (last === y.toDateString()) ? s + 1 : 1;
       localStorage.setItem('qn_streak', String(s));
@@ -288,12 +366,12 @@
   /* ── EVENT HOOKS ── */
   /* selection tick */
   document.addEventListener('pointerdown', function(e){
-    if (e.target.closest('.answer-card,.predict-choice,.predict-submit,.fb-btn,.cs-btn,.pd-card,.pd-mag-item,.predict-slider')) sTick();
+    if (e.target && e.target.closest && e.target.closest('.answer-card,.predict-choice,.predict-submit,.fb-btn,.cs-btn,.pd-card,.pd-mag-item,.predict-slider')) sTick();
   }, { passive:true });
 
   /* wrong answer */
   document.addEventListener('click', function(e){
-    var card=e.target.closest('.answer-card'); if (!card) return;
+    var card=e.target && e.target.closest ? e.target.closest('.answer-card') : null; if (!card) return;
     requestAnimationFrame(function(){ if (card.classList.contains('ac-wrong')){ sWrong(); vibe([0,28,22,28]); } });
   });
 
@@ -331,16 +409,19 @@
 
   /* ── MUTE TOGGLE (tiny, bottom-left) ── */
   var mt=document.createElement('button');
-  mt.setAttribute('aria-label','Toggle sound');
+  mt.type='button';
+  mt.className='qn-mute-btn';
+  mt.setAttribute('aria-label','Sound effects');
   mt.style.cssText='position:fixed;bottom:14px;left:14px;z-index:90;width:34px;height:34px;'+
     'border-radius:50%;border:1px solid var(--border,rgba(255,255,255,.12));cursor:pointer;'+
     'background:var(--surface,#111e2e);color:var(--muted,#7a8fa3);display:flex;align-items:center;'+
     'justify-content:center;backdrop-filter:blur(8px);transition:color .2s,transform .15s;';
-  function mIcon(){ mt.innerHTML = muted
-    ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
-    : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>'; }
+  function mIcon(){ mt.setAttribute('aria-pressed', muted ? 'false' : 'true'); mt.title = muted ? 'Sound off' : 'Sound on';
+    mt.innerHTML = muted
+    ? '<svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
+    : '<svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>'; }
   mIcon();
-  mt.addEventListener('click', function(){ muted=!muted; localStorage.setItem('qn_mute', muted?'1':'0'); mIcon();
+  mt.addEventListener('click', function(){ muted=!muted; qnStore.set('qn_mute', muted?'1':'0'); mIcon();
     if(!muted) sCorrect(); });
   document.body.appendChild(mt);
 }());
@@ -354,19 +435,29 @@
 (function () {
   var s4 = document.getElementById('s4'), xb = document.getElementById('xpBadge');
   if (!s4 || !xb) return;
-  var TOTAL = 53, injected = false, modal = null;
+  /* Lesson count: a page may publish window.QN_TOTAL_LESSONS (or a
+     data-total attribute); otherwise the current catalogue size (52). */
+  var TOTAL = (function () {
+    var n = parseInt(window.QN_TOTAL_LESSONS, 10);
+    if (!(n > 0)) { var el = document.querySelector('[data-total-lessons]'); if (el) n = parseInt(el.getAttribute('data-total-lessons'), 10); }
+    return n > 0 ? n : 52;
+  }());
+  var injected = false, modal = null;
 
   function accent(){ return (getComputedStyle(document.body).getPropertyValue('--accent')||'').trim() || '#f59e0b'; }
   function hexA(h,a){ h=(h||'#f59e0b').replace('#',''); if(h.length===3) h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
     var n=parseInt(h,16); return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')'; }
   function gather(){
     var info = (window.Prediction && Prediction.shareInfo) ? Prediction.shareInfo() : null;
-    var done; try { done = new Set(JSON.parse(localStorage.getItem('qn_done')||'[]')); } catch(e){ done=new Set(); }
+    var done = 0;
+    try { var arr = JSON.parse(qnStore.get('qn_done') || '[]');
+      if (Array.isArray(arr)) { var seen = {}; for (var k = 0; k < arr.length; k++) seen[String(arr[k])] = 1; done = Object.keys(seen).length; }
+    } catch(e){ done = 0; }
     var topic = (document.title||'').split('·')[0].replace(/[—–-]\s*$/,'').trim();
     var ar='', arEl=document.querySelector('.iv-ar,.verse-ar,.hero-verse,.intro-verse .iv-ar,[class*="-ar"]');
     if(arEl){ ar=(arEl.textContent||'').replace(/\s+/g,' ').trim(); if(ar.length>72) ar=''; }
     return { topic:topic||'A Discovery', answer:info?info.answer:'', claim:info?info.question:'',
-      arabic:ar, n:Math.max(1,Math.min(TOTAL,done.size)), accent:accent() };
+      arabic:ar, n:Math.max(1,Math.min(TOTAL,done)), accent:accent() };
   }
   function fitFont(x,t,wt,fam,maxPx,maxW){ var px=maxPx; while(px>30){ x.font=wt+' '+px+'px '+fam; if(x.measureText(t).width<=maxW) break; px-=4; } return px; }
   function wrap(x,text,cx,y,maxW,lh,maxLines){
@@ -397,41 +488,78 @@
     x.fillStyle='#7a8fa3'; x.font='500 26px "DM Sans",sans-serif'; x.fillText('Discovery '+d.n+' of '+TOTAL+'  ·  learn it yourself - BeQuran', W/2, H-104);
     return c;
   }
-  function closeModal(){ if(modal) modal.classList.remove('show'); }
-  function onKey(e){ if(e.key==='Escape') closeModal(); }
+  var returnFocus = null, opening = false;
+  function closeModal(){
+    if(!modal) return;
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden','true');
+    document.removeEventListener('keydown',onKey);
+    if(returnFocus && returnFocus.focus){ try{ returnFocus.focus(); }catch(e){} }
+    returnFocus = null;
+  }
+  function onKey(e){
+    if(!modal || !modal.classList.contains('show')) return;
+    if(e.key==='Escape' || e.key==='Esc'){ e.preventDefault(); closeModal(); return; }
+    if(e.key==='Tab'){            /* keep focus inside the dialog */
+      var f=modal.querySelectorAll('button:not([disabled])'), vis=[];
+      for(var i=0;i<f.length;i++) if(f[i].offsetParent!==null) vis.push(f[i]);
+      if(!vis.length) return;
+      var first=vis[0], last=vis[vis.length-1];
+      if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+      else if(!modal.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
+    }
+  }
   function openShare(){
+    if(opening) return; opening = true;
     var d=gather();
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function(){
-      var canvas=renderCard(d);
-      if(!modal){ modal=document.createElement('div'); modal.className='qn-share-modal'; modal.setAttribute('role','dialog'); modal.setAttribute('aria-label','Share this discovery'); document.body.appendChild(modal); }
+    returnFocus = document.activeElement;
+    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    ready.catch(function(){}).then(function(){
+      opening = false;
+      var canvas; try { canvas=renderCard(d); } catch(e){ return; }
+      if(!modal){ modal=document.createElement('div'); modal.className='qn-share-modal'; modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true'); modal.setAttribute('aria-label','Share this discovery'); document.body.appendChild(modal); }
+      modal.removeAttribute('aria-hidden');
       modal.style.setProperty('--accent', d.accent);
       modal.innerHTML='<div class="qsm-back"></div><div class="qsm-panel">'+
         '<img class="qsm-img" alt="Your discovery card" src="'+canvas.toDataURL('image/png')+'">'+
         '<div class="qsm-actions">'+
-          '<button class="qsm-btn qsm-primary" data-act="share">Share</button>'+
-          '<button class="qsm-btn" data-act="save">Save image</button>'+
-          '<button class="qsm-btn qsm-ghost" data-act="close">Close</button>'+
+          '<button type="button" class="qsm-btn qsm-primary" data-act="share">Share</button>'+
+          '<button type="button" class="qsm-btn" data-act="save">Save image</button>'+
+          '<button type="button" class="qsm-btn qsm-ghost" data-act="close">Close</button>'+
         '</div></div>';
-      function save(blob){ function dl(b){ var u=URL.createObjectURL(b),a=document.createElement('a'); a.href=u; a.download='bequran-discovery.png'; a.click(); setTimeout(function(){URL.revokeObjectURL(u);},1500); } blob?dl(blob):canvas.toBlob(dl); }
+      function save(blob){ function dl(b){ if(!b) return; var u=URL.createObjectURL(b),a=document.createElement('a'); a.href=u; a.download='bequran-discovery.png'; a.click(); setTimeout(function(){URL.revokeObjectURL(u);},1500); } blob?dl(blob):canvas.toBlob(dl); }
       modal.querySelector('.qsm-actions').onclick=function(e){
-        var act=e.target.getAttribute('data-act'); if(!act) return;
+        var b=e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+        var act=b && b.getAttribute('data-act'); if(!act) return;
         if(act==='close'){ closeModal(); return; }
         if(act==='save'){ save(); return; }
         canvas.toBlob(function(blob){
-          var file=new File([blob],'bequran-discovery.png',{type:'image/png'});
-          if(navigator.canShare && navigator.canShare({files:[file]})){ navigator.share({files:[file],title:'A Quranic discovery',text:d.topic+' - '+d.answer}).catch(function(){}); }
+          if(!blob) return;
+          var file; try { file=new File([blob],'bequran-discovery.png',{type:'image/png'}); } catch(err){ save(blob); return; }
+          if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){ navigator.share({files:[file],title:'A Quranic discovery',text:d.topic+' - '+d.answer}).catch(function(){}); }
           else save(blob);
         });
       };
       modal.querySelector('.qsm-back').onclick=closeModal;
       if(!(navigator.canShare)){ var sb=modal.querySelector('[data-act="share"]'); if(sb) sb.style.display='none'; }
+      document.removeEventListener('keydown',onKey);
       document.addEventListener('keydown',onKey);
-      requestAnimationFrame(function(){ modal.classList.add('show'); });
+      function focusFirst(){
+        if(!modal.classList.contains('show') || modal.contains(document.activeElement)) return;
+        var first=modal.querySelector('.qsm-actions button:not([style*="display: none"])');
+        if(first){ try{ first.focus({preventScroll:true}); }catch(e){ first.focus(); } }
+      }
+      requestAnimationFrame(function(){
+        modal.classList.add('show');
+        focusFirst();
+        setTimeout(focusFirst, 350);   /* after the fade-in, if the first try was too early */
+      });
     });
   }
   /* ── Warm arc: sustained golden warmth on the page during the verdict ── */
   function startWarmArc() {
-    if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    if (qnReduceMotion()) return;
     if (document.getElementById('qn-warm-arc')) return;
     var acc = accent();
     var w = document.createElement('div');
@@ -463,14 +591,19 @@
     var el = document.createElement('p');
     el.id = 'qn-verdict-line';
     el.className = 'qn-verdict-line';
-    el.setAttribute('aria-live', 'polite');
-    el.setAttribute('aria-label', LINE);
+    /* The visual typewriter is hidden from assistive tech (it would be read
+       character by character); a visually-hidden copy carries the text. */
+    el.setAttribute('aria-hidden', 'true');
+    var sr = document.createElement('span');
+    sr.className = 'qn-sr-only';
+    sr.textContent = LINE;
     /* insert: before the constellation tie-in if it exists, else before curiositySeed */
     var tie = document.querySelector('.qn-verdict-tie');
     var seed = document.getElementById('curiositySeed');
     var anchor = tie || seed;
     if (anchor && anchor.parentNode === s4) s4.insertBefore(el, anchor);
     else s4.appendChild(el);
+    s4.insertBefore(sr, el);
     var i = 0;
     function type() {
       if (i < LINE.length) {
@@ -484,7 +617,7 @@
       }
     }
     /* delay so counters finish first (they run ~1.4s) */
-    var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var reduce = qnReduceMotion();
     if (reduce) { el.textContent = LINE; el.classList.add('done'); }
     else setTimeout(type, 1500);
   }
@@ -497,7 +630,7 @@
     box.innerHTML =
       '<div class="qvt-eyebrow">✦ Charted</div>'+
       (complete
-        ? '<div class="qvt-title">The map is complete.</div><div class="qvt-sub">All 53 discoveries illuminated - the whole constellation is yours.</div>'
+        ? '<div class="qvt-title">The map is complete.</div><div class="qvt-sub">All '+TOTAL+' discoveries illuminated - the whole constellation is yours.</div>'
         : '<div class="qvt-title">Discovery <b>'+n+'</b> of '+TOTAL+' illuminated</div><div class="qvt-sub">Your constellation just grew brighter.</div>')+
       '<div class="qvt-dots" aria-hidden="true">'+dots+'</div>'+
       '<div class="qvt-actions">'+
@@ -506,7 +639,7 @@
       '</div>';
     var seed=document.getElementById('curiositySeed');
     if(seed && seed.parentNode===s4) s4.insertBefore(box,seed); else s4.appendChild(box);
-    box.querySelector('.qvt-share').onclick=openShare;
+    box.querySelector('.qvt-share').addEventListener('click', openShare);
     requestAnimationFrame(function(){ box.classList.add('show'); });
 
     /* peak enhancements - staggered after the box appears */
@@ -526,25 +659,26 @@
 (function () {
   var s1 = document.getElementById('s1');
   if (!s1) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var reduce = qnReduceMotion();
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   setTimeout(function () {
     if (!(window.Prediction && Prediction.twinData)) return;
-    var d = Prediction.twinData();
+    var d; try { d = Prediction.twinData(); } catch (e) { d = null; }
     if (!d || s1.querySelector('.qn-twin')) return;
+    d.lc = +d.lc || 0; d.rc = +d.rc || 0;
     var box = document.createElement('div');
     box.className = 'qn-twin';
     box.innerHTML =
       '<div class="qn-twin-head">Don’t take our word - count them yourself</div>' +
       '<div class="qn-twin-cols">' +
-        '<div class="qn-twin-col"><div class="qn-twin-ar">'+esc(d.la)+'</div><div class="qn-twin-nm">'+esc(d.ll)+'</div>' +
-          '<div class="qn-twin-n" id="qtL" aria-live="polite">0</div><div class="qn-twin-bar"><i id="qtLb"></i></div></div>' +
+        '<div class="qn-twin-col"><div class="qn-twin-ar" lang="ar" dir="rtl">'+esc(d.la)+'</div><div class="qn-twin-nm">'+esc(d.ll)+'</div>' +
+          '<div class="qn-twin-n" id="qtL">0</div><div class="qn-twin-bar"><i id="qtLb"></i></div></div>' +
         '<div class="qn-twin-eq" id="qtEq">⚖</div>' +
-        '<div class="qn-twin-col"><div class="qn-twin-ar">'+esc(d.ra)+'</div><div class="qn-twin-nm">'+esc(d.rl)+'</div>' +
-          '<div class="qn-twin-n" id="qtR" aria-live="polite">0</div><div class="qn-twin-bar"><i id="qtRb"></i></div></div>' +
+        '<div class="qn-twin-col"><div class="qn-twin-ar" lang="ar" dir="rtl">'+esc(d.ra)+'</div><div class="qn-twin-nm">'+esc(d.rl)+'</div>' +
+          '<div class="qn-twin-n" id="qtR">0</div><div class="qn-twin-bar"><i id="qtRb"></i></div></div>' +
       '</div>' +
       '<button type="button" class="qn-twin-btn" id="qtGo">Tally every occurrence in the Quran →</button>' +
-      '<div class="qn-twin-res" id="qtRes"></div>';
+      '<div class="qn-twin-res" id="qtRes" role="status" aria-live="polite"></div>';
     s1.insertBefore(box, s1.firstChild);
     var mx = Math.max(d.lc, d.rc) || 1, done = false;
     function countTo(el, bar, to, ms, cb){
@@ -558,8 +692,10 @@
       if(done) return; done=true; this.disabled=true; this.textContent='Counting…';
       var L=document.getElementById('qtL'), R=document.getElementById('qtR'), Lb=document.getElementById('qtLb'), Rb=document.getElementById('qtRb');
       var btn=this;
+      if(!L || !R){ finish(); return; }
       function finish(){
         var eq=document.getElementById('qtEq'), res=document.getElementById('qtRes'), equal=(d.lc===d.rc);
+        if(!res) return;
         if(eq){ eq.textContent = equal ? '=' : '⚖'; if(equal) eq.classList.add('locked'); }
         box.classList.add(equal?'is-equal':'is-near');
         res.innerHTML = equal
@@ -582,7 +718,7 @@
    content classes, skips the prediction stage, lesson-pages only.
 ═══════════════════════════════════════════════════════════════ */
 (function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var reduce = qnReduceMotion();
   var stages = document.querySelectorAll('.stage');
   if (!stages.length || reduce) return;
 
@@ -590,22 +726,25 @@
             + '.claim-box,.insight-box,.word-root,.gold-box,.balance-eq,.match-eq';
   var SWEEP = '.verse-block,.hero-verse,.verse-box,.intro-verse';
 
+  /* Batch: remove all classes, force ONE reflow, then re-add - instead of
+     a forced synchronous layout per element. */
   function reveal(st) {
-    var i = 0;
-    st.querySelectorAll(SEL).forEach(function (el) {
-      if (i >= 6 || el.closest('.stage') !== st) return;
-      el.classList.remove('qn-reveal'); void el.offsetWidth;   /* restart */
+    var rev = [], sw = [];
+    var a = st.querySelectorAll(SEL), b = st.querySelectorAll(SWEEP), k;
+    for (k = 0; k < a.length && rev.length < 6; k++) if (a[k].closest('.stage') === st) rev.push(a[k]);
+    for (k = 0; k < b.length; k++) if (b[k].closest('.stage') === st) sw.push(b[k]);
+    if (!rev.length && !sw.length) return;
+    rev.forEach(function (el) { el.classList.remove('qn-reveal'); });
+    sw.forEach(function (v) { v.classList.remove('qn-sweep'); });
+    void st.offsetWidth;                                         /* restart */
+    rev.forEach(function (el, i) {
       el.style.animationDelay = (i * 0.09).toFixed(2) + 's';
       el.classList.add('qn-reveal');
-      i++;
     });
-    st.querySelectorAll(SWEEP).forEach(function (v) {
-      if (v.closest('.stage') !== st) return;
-      v.classList.remove('qn-sweep'); void v.offsetWidth; v.classList.add('qn-sweep');
-    });
+    sw.forEach(function (v) { v.classList.add('qn-sweep'); });
   }
 
-  stages.forEach(function (st) {
+  Array.prototype.forEach.call(stages, function (st) {
     if (st.id === 'sp') return;                 /* prediction stage: leave to prediction.js */
     new MutationObserver(function () {
       if (st.classList.contains('active')) reveal(st);
@@ -626,8 +765,8 @@
 (function () {
   var s0 = document.getElementById('s0');
   if (!s0) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var fired = false;
+  var reduce = qnReduceMotion();
+  var fired = false, watching = false;
 
   /* Read page accent for the pen glow */
   function accentCol() {
@@ -640,6 +779,7 @@
     var acc = accentCol();
     /* need a relative-positioned parent for absolute cursor */
     var par = el.parentElement;
+    if (!par) return;
     var prevPos = getComputedStyle(par).position;
     if (prevPos === 'static') par.style.position = 'relative';
 
@@ -695,11 +835,21 @@
 
     if (reduce) { found.classList.add('qn-arabic-visible'); return; }
 
+    /* keep the clip-path reveal in lock-step with the pen cursor */
+    found.style.setProperty('--qn-write-dur', duration + 'ms');
     found.classList.add('qn-arabic-write');
-    found.addEventListener('animationend', function () {
+    var settled = false;
+    function settle() {
+      if (settled) return; settled = true;
+      found.removeEventListener('animationend', onEnd);
       found.classList.remove('qn-arabic-write');
       found.classList.add('qn-arabic-visible');
-    }, { once: true });
+    }
+    function onEnd(e) { if (e.target === found) settle(); }
+    found.addEventListener('animationend', onEnd);
+    /* safety net: never leave the verse clipped if animationend is missed
+       (element hidden, animation overridden by page CSS, tab backgrounded) */
+    setTimeout(settle, duration + 600);
 
     runPen(found, duration);
   }
@@ -731,8 +881,10 @@
 
   /* S0 must be active (prediction submitted) AND verse in viewport */
   function onS0Active() {
+    if (watching || fired) return;
     var found = findVerse();
     if (!found) return;
+    watching = true;
     /* If already visible right now (desktop, short page) - watch immediately */
     watchVerse(found);
   }
@@ -748,4 +900,19 @@
   if (s0.classList.contains('active') && !s0.classList.contains('pred-landing')) {
     onS0Active();
   }
+}());
+
+/* ═══════════════════════════════════════════════════════════════
+   SERVICE WORKER - offline cache (sw.js at the site root).
+   HTTPS only (skips localhost/file previews); failures are silent.
+═══════════════════════════════════════════════════════════════ */
+(function () {
+  try {
+    if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
+    var reg = function () {
+      try { navigator.serviceWorker.register('/sw.js').catch(function () {}); } catch (e) {}
+    };
+    if (document.readyState === 'complete') reg();
+    else window.addEventListener('load', reg);
+  } catch (e) {}
 }());

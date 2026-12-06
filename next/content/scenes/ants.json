@@ -1,0 +1,1 @@
+{ "scene": "swarm", "params": { "variant": "ants", "ants": { "workers": 100, "males": 8, "workerColor": "#fbbf24", "maleColor": "#94a3b8", "workerLabel": "Worker ants (female) outside", "maleLabel": "Male ants foraging outside", "speech": "قَالَتْ نَمْلَةٌ" } } }
